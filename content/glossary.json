@@ -1,12 +1,2330 @@
 [
   {
-    "term": "Front matter",
-    "definition": "The block between --- lines at the top of a note: its title, description and sidebar icon.",
-    "href": "/docs/example",
-    "label": "Example topic"
+    "term": "7 Rs",
+    "definition": "The seven migration strategies: retire, retain, rehost, relocate, repurchase, replatform and refactor.",
+    "href": "/docs/migration/#the-7-rs-of-migration",
+    "label": "Migration & Transfer"
   },
   {
-    "term": "Static site",
-    "definition": "A website made of plain files, built ahead of time, so any file host can serve it with no server."
+    "term": "ABAC",
+    "definition": "Attribute-based access control: permissions based on attributes (tags) of the user and the resource, so access changes by changing tags instead of policies.",
+    "href": "/docs/identity/iam-identity-center#attribute-based-access-control-abac",
+    "label": "IAM Identity Center"
+  },
+  {
+    "term": "Access key",
+    "definition": "A long-term credential pair (access key ID and secret access key) that lets the AWS CLI or an SDK act as an IAM user. Treat it like a password; prefer short-term credentials.",
+    "href": "/docs/foundations/console-cli-sdk#access-keys",
+    "label": "Console, CLI and SDK"
+  },
+  {
+    "term": "Active Directory",
+    "definition": "Microsoft's directory service for Windows networks: it stores users, computers and groups and checks sign-ins through domain controllers.",
+    "href": "/docs/identity/directory-service",
+    "label": "AWS Directory Service"
+  },
+  {
+    "term": "AD Connector",
+    "definition": "A Directory Service proxy that forwards sign-in requests to an on-premises Active Directory, storing no users in AWS.",
+    "href": "/docs/identity/directory-service#ad-connector",
+    "label": "AWS Directory Service"
+  },
+  {
+    "term": "Alias record",
+    "definition": "A Route 53 A or AAAA record that points a name, even the zone apex, to an AWS resource such as a load balancer or CloudFront; free to query and follows the resource's IP changes.",
+    "href": "/docs/edge/route53-alias#alias-records",
+    "label": "CNAME vs alias"
+  },
+  {
+    "term": "Amazon API Gateway",
+    "definition": "A managed service to create, secure and publish REST, HTTP and WebSocket APIs, often in front of Lambda, HTTP backends or AWS services.",
+    "href": "/docs/serverless/api-gateway",
+    "label": "Amazon API Gateway"
+  },
+  {
+    "term": "Amazon AppFlow",
+    "definition": "A managed service that transfers data between SaaS applications such as Salesforce and AWS services such as S3 and Redshift, on a schedule, on events or on demand.",
+    "href": "/docs/integration/appflow",
+    "label": "Amazon AppFlow"
+  },
+  {
+    "term": "Amazon Athena",
+    "definition": "Serverless query service that runs standard SQL directly on files in S3 (CSV, JSON, Parquet, ORC…), charging per TB scanned.",
+    "href": "/docs/analytics/athena",
+    "label": "Amazon Athena"
+  },
+  {
+    "term": "Amazon Augmented AI",
+    "definition": "Amazon A2I: builds human review workflows for ML predictions, for example to review images Rekognition flags with low confidence.",
+    "href": "/docs/ml/vision-documents#rekognition-content-moderation",
+    "label": "Rekognition and Textract"
+  },
+  {
+    "term": "Amazon Aurora",
+    "definition": "AWS's MySQL- and PostgreSQL-compatible relational database engine, with compute separate from a shared storage volume that keeps six copies across three AZs.",
+    "href": "/docs/databases/aurora",
+    "label": "Amazon Aurora"
+  },
+  {
+    "term": "Amazon CloudFront",
+    "definition": "AWS's content delivery network: caches content at edge locations near users and fetches misses from an origin over the AWS network.",
+    "href": "/docs/edge/cloudfront",
+    "label": "Amazon CloudFront"
+  },
+  {
+    "term": "Amazon CloudWatch",
+    "definition": "AWS monitoring service for metrics, logs, alarms, dashboards and insights across AWS resources and applications.",
+    "href": "/docs/management/cloudwatch-metrics",
+    "label": "CloudWatch metrics"
+  },
+  {
+    "term": "Amazon Cognito",
+    "definition": "A service that gives users of web and mobile apps sign-up and sign-in (user pools) and temporary AWS credentials (identity pools).",
+    "href": "/docs/identity/cognito",
+    "label": "Amazon Cognito"
+  },
+  {
+    "term": "Amazon Comprehend",
+    "definition": "Serverless natural language processing service that finds language, entities, key phrases, sentiment, PII and topics in text.",
+    "href": "/docs/ml/speech-language#amazon-comprehend",
+    "label": "Transcribe, Polly, Translate and Comprehend"
+  },
+  {
+    "term": "Amazon Comprehend Medical",
+    "definition": "NLP service for unstructured clinical text that detects medical information and Protected Health Information (DetectPHI).",
+    "href": "/docs/ml/speech-language#amazon-comprehend-medical",
+    "label": "Transcribe, Polly, Translate and Comprehend"
+  },
+  {
+    "term": "Amazon Connect",
+    "definition": "Cloud contact center service (now Amazon Connect Customer) for calls, contact flows and chat, often with Lex bots.",
+    "href": "/docs/ml/lex-connect-kendra#amazon-connect",
+    "label": "Lex, Connect and Kendra"
+  },
+  {
+    "term": "Amazon Data Firehose",
+    "definition": "Formerly Kinesis Data Firehose: loads streaming data into S3, Redshift, OpenSearch, third-party tools or HTTP endpoints, buffering it in near real time, with no code.",
+    "href": "/docs/integration/kinesis#amazon-data-firehose",
+    "label": "Kinesis and Data Firehose"
+  },
+  {
+    "term": "Amazon Data Lifecycle Manager",
+    "definition": "An EBS feature that creates, copies and deletes EBS snapshots and EBS-backed AMIs on a defined schedule.",
+    "href": "/docs/storage/ebs-snapshots",
+    "label": "EBS snapshots"
+  },
+  {
+    "term": "Amazon Detective",
+    "definition": "Investigates the root cause of security findings with a behavior graph built from CloudTrail, VPC Flow Logs and GuardDuty data.",
+    "href": "/docs/security/detective-security-hub-artifact#amazon-detective",
+    "label": "Detective, Security Hub and Artifact"
+  },
+  {
+    "term": "Amazon DocumentDB",
+    "definition": "A managed document database compatible with MongoDB, deployed like Aurora with a cluster of up to 15 replicas over storage in three AZs.",
+    "href": "/docs/databases/documentdb-neptune-keyspaces#amazon-documentdb",
+    "label": "DocumentDB, Neptune and Keyspaces"
+  },
+  {
+    "term": "Amazon DynamoDB",
+    "definition": "A serverless NoSQL key-value database with single-digit millisecond performance at any scale, replicated across three AZs.",
+    "href": "/docs/databases/dynamodb",
+    "label": "Amazon DynamoDB"
+  },
+  {
+    "term": "Amazon EBS",
+    "definition": "Elastic Block Store: network block storage volumes for EC2 instances, each in one AZ and billed for its provisioned size.",
+    "href": "/docs/storage/ebs-volumes",
+    "label": "EBS volumes"
+  },
+  {
+    "term": "Amazon EC2",
+    "definition": "Elastic Compute Cloud: AWS's service for renting virtual servers, called instances, billed by the second.",
+    "href": "/docs/compute/ec2-basics",
+    "label": "EC2 basics"
+  },
+  {
+    "term": "Amazon ECR",
+    "definition": "Elastic Container Registry: private and public repositories for container images, with IAM access, scanning, lifecycle policies and replication.",
+    "href": "/docs/containers/ecr",
+    "label": "Amazon ECR"
+  },
+  {
+    "term": "Amazon ECS",
+    "definition": "Elastic Container Service: AWS's own platform for running containers as tasks and services on EC2, Fargate or ECS Managed Instances.",
+    "href": "/docs/containers/ecs",
+    "label": "Amazon ECS"
+  },
+  {
+    "term": "Amazon EFS",
+    "definition": "Elastic File System: a managed NFS file system for Linux that many instances in several AZs mount at once. Grows automatically; billing is for what's stored.",
+    "href": "/docs/storage/efs",
+    "label": "Amazon EFS"
+  },
+  {
+    "term": "Amazon EKS",
+    "definition": "Elastic Kubernetes Service: managed Kubernetes clusters on AWS, with EC2 nodes, Fargate or EKS Auto Mode.",
+    "href": "/docs/containers/eks",
+    "label": "Amazon EKS"
+  },
+  {
+    "term": "Amazon ElastiCache",
+    "definition": "Managed in-memory caches running Valkey, Redis OSS or Memcached, for sub-millisecond reads and session storage.",
+    "href": "/docs/databases/elasticache",
+    "label": "Amazon ElastiCache"
+  },
+  {
+    "term": "Amazon EMR",
+    "definition": "Managed big data platform (formerly Elastic MapReduce) that runs Hadoop, Spark, Hive and other frameworks on clusters of EC2 instances, or serverless.",
+    "href": "/docs/analytics/emr",
+    "label": "Amazon EMR"
+  },
+  {
+    "term": "Amazon EventBridge",
+    "definition": "A serverless event router (formerly CloudWatch Events): rules match events from AWS services, SaaS partners or custom apps, or run on schedules, and send them to targets.",
+    "href": "/docs/integration/eventbridge",
+    "label": "Amazon EventBridge"
+  },
+  {
+    "term": "Amazon FSx",
+    "definition": "Fully managed third-party file systems on AWS: FSx for Windows File Server, Lustre, NetApp ONTAP and OpenZFS.",
+    "href": "/docs/storage/fsx",
+    "label": "Amazon FSx"
+  },
+  {
+    "term": "Amazon GuardDuty",
+    "definition": "Threat detection that uses machine learning on CloudTrail events, VPC Flow Logs and DNS logs (and optional sources) to find malicious activity.",
+    "href": "/docs/security/guardduty-inspector-macie#amazon-guardduty",
+    "label": "GuardDuty, Inspector and Macie"
+  },
+  {
+    "term": "Amazon Inspector",
+    "definition": "Automated, continuous vulnerability scanning of EC2 instances, ECR container images and Lambda functions, with a risk score per finding.",
+    "href": "/docs/security/guardduty-inspector-macie#amazon-inspector",
+    "label": "GuardDuty, Inspector and Macie"
+  },
+  {
+    "term": "Amazon Kendra",
+    "definition": "ML-powered document search service that answers natural language questions from indexed documents.",
+    "href": "/docs/ml/lex-connect-kendra#amazon-kendra",
+    "label": "Lex, Connect and Kendra"
+  },
+  {
+    "term": "Amazon Keyspaces",
+    "definition": "A serverless, managed database compatible with Apache Cassandra, queried with CQL.",
+    "href": "/docs/databases/documentdb-neptune-keyspaces#amazon-keyspaces-for-apache-cassandra",
+    "label": "DocumentDB, Neptune and Keyspaces"
+  },
+  {
+    "term": "Amazon Kinesis Video Streams",
+    "definition": "Service that streams live video (and audio or other time-encoded data) from devices to AWS, stores it time-indexed, and feeds analytics, ML and playback.",
+    "href": "/docs/analytics/data-exchange-data-pipeline#amazon-kinesis-video-streams",
+    "label": "Data Exchange, Data Pipeline and Kinesis Video Streams"
+  },
+  {
+    "term": "Amazon Lex",
+    "definition": "Service for building voice and text chatbots with speech recognition and natural language understanding, the technology behind Alexa.",
+    "href": "/docs/ml/lex-connect-kendra#amazon-lex",
+    "label": "Lex, Connect and Kendra"
+  },
+  {
+    "term": "Amazon Macie",
+    "definition": "Uses machine learning and pattern matching to discover sensitive data, such as PII, in S3.",
+    "href": "/docs/security/guardduty-inspector-macie#amazon-macie",
+    "label": "GuardDuty, Inspector and Macie"
+  },
+  {
+    "term": "Amazon Managed Grafana",
+    "definition": "Fully managed Grafana workspaces for dashboards over metrics, logs and traces from many data sources.",
+    "href": "/docs/management/managed-grafana-prometheus#amazon-managed-grafana",
+    "label": "Managed Grafana and Managed Service for Prometheus"
+  },
+  {
+    "term": "Amazon Managed Service for Apache Flink",
+    "definition": "Managed service (formerly Kinesis Data Analytics) that runs Apache Flink applications to process streams from Kinesis Data Streams or Amazon MSK in real time.",
+    "href": "/docs/analytics/flink-msk",
+    "label": "Managed Flink and Amazon MSK"
+  },
+  {
+    "term": "Amazon Managed Service for Prometheus",
+    "definition": "Serverless, Prometheus-compatible service for container metrics, queried with PromQL.",
+    "href": "/docs/management/managed-grafana-prometheus#amazon-managed-service-for-prometheus",
+    "label": "Managed Grafana and Managed Service for Prometheus"
+  },
+  {
+    "term": "Amazon MQ",
+    "definition": "A managed message broker for Apache ActiveMQ and RabbitMQ, for applications that use open protocols such as MQTT, AMQP and STOMP.",
+    "href": "/docs/integration/amazon-mq",
+    "label": "Amazon MQ"
+  },
+  {
+    "term": "Amazon MSK",
+    "definition": "Amazon Managed Streaming for Apache Kafka: fully managed Kafka clusters in a customer VPC, or MSK Serverless; an alternative to Kinesis.",
+    "href": "/docs/analytics/flink-msk#amazon-msk",
+    "label": "Managed Flink and Amazon MSK"
+  },
+  {
+    "term": "Amazon Neptune",
+    "definition": "A managed graph database for highly connected data, queried with Gremlin, openCypher or SPARQL.",
+    "href": "/docs/databases/documentdb-neptune-keyspaces#amazon-neptune",
+    "label": "DocumentDB, Neptune and Keyspaces"
+  },
+  {
+    "term": "Amazon OpenSearch Service",
+    "definition": "Managed OpenSearch (successor to Amazon Elasticsearch Service) for full-text search on any field and log analytics, as managed domains or OpenSearch Serverless.",
+    "href": "/docs/analytics/opensearch",
+    "label": "Amazon OpenSearch Service"
+  },
+  {
+    "term": "Amazon Personalize",
+    "definition": "ML service for real-time personalized recommendations, based on the technology used by Amazon.com.",
+    "href": "/docs/ml/sagemaker-personalize#amazon-personalize",
+    "label": "SageMaker AI and Personalize"
+  },
+  {
+    "term": "Amazon Polly",
+    "definition": "Text-to-speech service that turns text into lifelike speech, customised with pronunciation lexicons and SSML.",
+    "href": "/docs/ml/speech-language#amazon-polly",
+    "label": "Transcribe, Polly, Translate and Comprehend"
+  },
+  {
+    "term": "Amazon QuickSight",
+    "definition": "Serverless business intelligence service for interactive dashboards, now AWS Quick Sight within AWS Quick.",
+    "href": "/docs/analytics/quicksight",
+    "label": "Amazon QuickSight"
+  },
+  {
+    "term": "Amazon RDS",
+    "definition": "Relational Database Service: managed MySQL, PostgreSQL, MariaDB, Oracle, SQL Server and Db2 databases, with backups, patching, replicas and Multi-AZ handled by AWS.",
+    "href": "/docs/databases/rds",
+    "label": "Amazon RDS"
+  },
+  {
+    "term": "Amazon Redshift",
+    "definition": "The AWS data warehouse: columnar, massively parallel, PostgreSQL-based, for OLAP analytics on up to petabytes; provisioned clusters or Redshift Serverless.",
+    "href": "/docs/analytics/redshift",
+    "label": "Amazon Redshift"
+  },
+  {
+    "term": "Amazon Rekognition",
+    "definition": "ML service that finds objects, people, text, scenes and unsafe content in images and videos, with facial analysis, face search and celebrity recognition.",
+    "href": "/docs/ml/vision-documents#amazon-rekognition",
+    "label": "Rekognition and Textract"
+  },
+  {
+    "term": "Amazon Route 53",
+    "definition": "AWS's authoritative DNS service and domain registrar, with routing policies and health checks; the only AWS service with a 100% availability SLA.",
+    "href": "/docs/edge/dns-basics#amazon-route-53",
+    "label": "DNS basics"
+  },
+  {
+    "term": "Amazon S3",
+    "definition": "Simple Storage Service: AWS object storage for files of any size, kept in buckets and read over HTTPS, with eleven 9s of durability.",
+    "href": "/docs/s3",
+    "label": "Amazon S3"
+  },
+  {
+    "term": "Amazon SageMaker AI",
+    "definition": "Fully managed service for building, training, tuning and deploying custom machine learning models.",
+    "href": "/docs/ml/sagemaker-personalize#amazon-sagemaker-ai",
+    "label": "SageMaker AI and Personalize"
+  },
+  {
+    "term": "Amazon SES",
+    "definition": "Simple Email Service: sends and receives email at scale from applications, with DKIM, SPF and delivery statistics.",
+    "href": "/docs/integration/ses-pinpoint#amazon-ses",
+    "label": "Amazon SES and Pinpoint"
+  },
+  {
+    "term": "Amazon SNS",
+    "definition": "Simple Notification Service: publish/subscribe messaging where one message published to a topic is pushed to every subscriber.",
+    "href": "/docs/integration/sns",
+    "label": "Amazon SNS"
+  },
+  {
+    "term": "Amazon SQS",
+    "definition": "Simple Queue Service: a fully managed message queue; producers send messages and consumers poll, process and delete them.",
+    "href": "/docs/integration/sqs",
+    "label": "Amazon SQS"
+  },
+  {
+    "term": "Amazon Textract",
+    "definition": "ML service that extracts printed text, handwriting, forms and tables from scanned documents, invoices and identity documents.",
+    "href": "/docs/ml/vision-documents#amazon-textract",
+    "label": "Rekognition and Textract"
+  },
+  {
+    "term": "Amazon Timestream",
+    "definition": "A serverless time series database; new customers now use Timestream for InfluxDB.",
+    "href": "/docs/databases/timestream",
+    "label": "Amazon Timestream"
+  },
+  {
+    "term": "Amazon Transcribe",
+    "definition": "Automatic speech recognition service that converts speech to text, in batch or streaming, with PII redaction and language identification.",
+    "href": "/docs/ml/speech-language#amazon-transcribe",
+    "label": "Transcribe, Polly, Translate and Comprehend"
+  },
+  {
+    "term": "Amazon Translate",
+    "definition": "Neural machine translation service for localising websites, apps and large volumes of text.",
+    "href": "/docs/ml/speech-language#amazon-translate",
+    "label": "Transcribe, Polly, Translate and Comprehend"
+  },
+  {
+    "term": "Amazon VPC",
+    "definition": "Virtual Private Cloud: a customer's own logically isolated private network in an AWS Region, defined by IPv4 (and IPv6) CIDR ranges.",
+    "href": "/docs/vpc/vpc-and-subnets#vpc-in-aws-ipv4",
+    "label": "VPC and subnets"
+  },
+  {
+    "term": "AMI",
+    "definition": "Amazon Machine Image: the template an EC2 instance launches from, with the OS, software and disk snapshots. AMIs are Regional and can be copied and shared.",
+    "href": "/docs/compute/ami",
+    "label": "AMIs"
+  },
+  {
+    "term": "Application Insights",
+    "definition": "CloudWatch feature that builds automated dashboards and finds problems in applications on EC2 and related AWS resources.",
+    "href": "/docs/management/cloudwatch-insights#application-insights",
+    "label": "CloudWatch Insights"
+  },
+  {
+    "term": "Application Load Balancer",
+    "definition": "The layer 7 Elastic Load Balancing type for HTTP, HTTPS, WebSocket and gRPC, routing by path, host, headers or query string to target groups.",
+    "href": "/docs/scaling/alb",
+    "label": "Application Load Balancer"
+  },
+  {
+    "term": "ARN",
+    "definition": "Amazon Resource Name: the unique name of an AWS resource, such as arn:aws:s3:::my-bucket.",
+    "href": "/docs/identity/users-groups-policies#the-parts-of-a-policy",
+    "label": "Users, groups and policies"
+  },
+  {
+    "term": "Athena Federated Query",
+    "definition": "Athena feature that queries data outside S3 (DynamoDB, RDS, Redshift, on-premises databases…) through data source connectors, often running on Lambda.",
+    "href": "/docs/analytics/athena#federated-query",
+    "label": "Amazon Athena"
+  },
+  {
+    "term": "Aurora cloning",
+    "definition": "Creating a new Aurora cluster from an existing one with copy-on-write, so the clone shares storage pages until either side changes them.",
+    "href": "/docs/databases/backups-restore-cloning#aurora-database-cloning",
+    "label": "Backups, restore and cloning"
+  },
+  {
+    "term": "Aurora Global Database",
+    "definition": "Aurora across Regions: one primary Region for writes and up to 10 read-only secondary Regions, with storage replication usually under a second.",
+    "href": "/docs/databases/aurora-advanced#aurora-global-database",
+    "label": "Aurora advanced"
+  },
+  {
+    "term": "Aurora Serverless",
+    "definition": "Aurora capacity that scales automatically in steps of 0.5 ACU, down to zero with auto-pause, billed per second.",
+    "href": "/docs/databases/aurora-advanced#aurora-serverless",
+    "label": "Aurora advanced"
+  },
+  {
+    "term": "Auto Scaling group",
+    "definition": "A group of EC2 instances that EC2 Auto Scaling keeps between a minimum and maximum size, adding, removing and replacing instances as needed. Free; the instances are billed.",
+    "href": "/docs/scaling/auto-scaling-groups",
+    "label": "Auto Scaling groups"
+  },
+  {
+    "term": "Availability Zone",
+    "definition": "One or more separate data centers inside a Region, with their own power, cooling and networking. Every Region has at least three. Short form: AZ.",
+    "href": "/docs/foundations/global-infrastructure#availability-zones",
+    "label": "Global infrastructure"
+  },
+  {
+    "term": "AWS Amplify",
+    "definition": "Tools and hosting for building and deploying full-stack web and mobile apps, with auth, storage, APIs and Git-based CI/CD to a global CDN.",
+    "href": "/docs/serverless/amplify",
+    "label": "AWS Amplify and Device Farm"
+  },
+  {
+    "term": "AWS Application Discovery Service",
+    "definition": "Collects inventory, utilization and dependency data about on-premises servers to plan a migration; closed to new customers.",
+    "href": "/docs/migration/application-discovery-mgn",
+    "label": "Application Discovery Service and MGN"
+  },
+  {
+    "term": "AWS Application Migration Service",
+    "definition": "MGN: rehosts physical, virtual and cloud servers to EC2 with continuous block-level replication and short cutovers.",
+    "href": "/docs/migration/application-discovery-mgn#aws-application-migration-service-mgn",
+    "label": "Application Discovery Service and MGN"
+  },
+  {
+    "term": "AWS Artifact",
+    "definition": "Self-service portal for AWS compliance reports (SOC, PCI, ISO) and agreements such as the HIPAA BAA.",
+    "href": "/docs/security/detective-security-hub-artifact#aws-artifact",
+    "label": "Detective, Security Hub and Artifact"
+  },
+  {
+    "term": "AWS Auto Scaling",
+    "definition": "A service for scaling plans that set up scaling for several related resources at once (Auto Scaling groups, ECS services, DynamoDB tables, Aurora replicas, Spot Fleets), separate from EC2 Auto Scaling.",
+    "href": "/docs/scaling/scaling-policies#aws-auto-scaling-and-application-auto-scaling",
+    "label": "Scaling policies"
+  },
+  {
+    "term": "AWS Backup",
+    "definition": "Fully managed service to centrally automate backups across AWS services, Regions and accounts with backup plans and vaults.",
+    "href": "/docs/dr/aws-backup",
+    "label": "AWS Backup"
+  },
+  {
+    "term": "AWS Backup Vault Lock",
+    "definition": "Makes the backups in an AWS Backup vault WORM, so nobody, even the root user, can delete them or shorten their retention.",
+    "href": "/docs/dr/aws-backup#aws-backup-vault-lock",
+    "label": "AWS Backup"
+  },
+  {
+    "term": "AWS Batch",
+    "definition": "A managed service that queues and runs batch jobs, packaged as Docker images, on EC2, Spot or Fargate capacity it scales automatically.",
+    "href": "/docs/compute/batch",
+    "label": "AWS Batch"
+  },
+  {
+    "term": "AWS Budgets",
+    "definition": "Sets cost, usage and RI/Savings Plans budgets that alert on actual or forecasted spend and can trigger actions such as applying an SCP.",
+    "href": "/docs/cost/budgets-cur-tags#aws-budgets",
+    "label": "Budgets, CUR and cost allocation tags"
+  },
+  {
+    "term": "AWS Certificate Manager",
+    "definition": "ACM: provisions public and private TLS certificates, free and automatically renewed for integrated services such as load balancers, CloudFront and API Gateway.",
+    "href": "/docs/security/acm",
+    "label": "AWS Certificate Manager (ACM)"
+  },
+  {
+    "term": "AWS CLI",
+    "definition": "The AWS Command Line Interface: a program that controls AWS services with commands typed in a terminal, using the same APIs as the console.",
+    "href": "/docs/foundations/console-cli-sdk#the-aws-cli",
+    "label": "Console, CLI and SDK"
+  },
+  {
+    "term": "AWS Client VPN",
+    "definition": "Managed OpenVPN-based VPN for individual users to reach a VPC and connected networks.",
+    "href": "/docs/vpc/site-to-site-vpn#aws-client-vpn",
+    "label": "Site-to-Site VPN and Client VPN"
+  },
+  {
+    "term": "AWS CloudFormation",
+    "definition": "Infrastructure as code: declarative templates that create, update and delete stacks of AWS resources in the right order.",
+    "href": "/docs/management/cloudformation",
+    "label": "AWS CloudFormation"
+  },
+  {
+    "term": "AWS CloudHSM",
+    "definition": "Dedicated, single-tenant hardware security modules in a customer VPC where the customer manages the keys and users.",
+    "href": "/docs/security/cloudhsm",
+    "label": "AWS CloudHSM"
+  },
+  {
+    "term": "AWS CloudShell",
+    "definition": "A browser-based terminal opened from the console, already signed in as the console user, with the AWS CLI installed and 1 GB of storage per Region. No extra charge.",
+    "href": "/docs/foundations/console-cli-sdk#aws-cloudshell",
+    "label": "Console, CLI and SDK"
+  },
+  {
+    "term": "AWS CloudTrail",
+    "definition": "Records API calls and account activity (who did what, when, from where) for governance, compliance and audit.",
+    "href": "/docs/management/cloudtrail",
+    "label": "AWS CloudTrail"
+  },
+  {
+    "term": "AWS Compute Optimizer",
+    "definition": "A free service that reads resources' CloudWatch metrics and recommends right-sized EC2 types, Auto Scaling groups, EBS volumes, Lambda memory and more.",
+    "href": "/docs/compute/compute-optimizer",
+    "label": "AWS Compute Optimizer"
+  },
+  {
+    "term": "AWS Config",
+    "definition": "Records resource configurations and their changes over time and evaluates them against compliance rules, per Region.",
+    "href": "/docs/management/config",
+    "label": "AWS Config"
+  },
+  {
+    "term": "AWS Control Tower",
+    "definition": "A service that sets up and governs a best-practice multi-account environment (landing zone) with Account Factory and controls.",
+    "href": "/docs/identity/control-tower",
+    "label": "AWS Control Tower"
+  },
+  {
+    "term": "AWS Cost and Usage Report",
+    "definition": "CUR: the most detailed cost and usage data, by hour and resource, delivered to S3 for Athena, Redshift or QuickSight.",
+    "href": "/docs/cost/budgets-cur-tags#cost-and-usage-report",
+    "label": "Budgets, CUR and cost allocation tags"
+  },
+  {
+    "term": "AWS Cost Anomaly Detection",
+    "definition": "Uses machine learning to spot unusual spend by service, account, tag or cost category and alerts with a root-cause analysis.",
+    "href": "/docs/cost/cost-explorer-anomaly#aws-cost-anomaly-detection",
+    "label": "Cost Explorer and Cost Anomaly Detection"
+  },
+  {
+    "term": "AWS Cost Explorer",
+    "definition": "Visualizes, filters and forecasts (up to 18 months) AWS costs and usage, with Savings Plans, Reserved Instance and rightsizing recommendations.",
+    "href": "/docs/cost/cost-explorer-anomaly",
+    "label": "Cost Explorer and Cost Anomaly Detection"
+  },
+  {
+    "term": "AWS Data Exchange",
+    "definition": "Service to find, subscribe to and use third-party datasets (files, APIs, Redshift, S3) published in the AWS Marketplace.",
+    "href": "/docs/analytics/data-exchange-data-pipeline#aws-data-exchange",
+    "label": "Data Exchange, Data Pipeline and Kinesis Video Streams"
+  },
+  {
+    "term": "AWS Data Pipeline",
+    "definition": "Older service that schedules data movement and processing on EC2 or EMR; closed to new customers and in maintenance mode.",
+    "href": "/docs/analytics/data-exchange-data-pipeline#aws-data-pipeline",
+    "label": "Data Exchange, Data Pipeline and Kinesis Video Streams"
+  },
+  {
+    "term": "AWS DataSync",
+    "definition": "Online service that copies and synchronizes data between on-premises or other-cloud storage and S3, EFS or FSx, preserving metadata.",
+    "href": "/docs/migration/datasync",
+    "label": "AWS DataSync"
+  },
+  {
+    "term": "AWS Device Farm",
+    "definition": "A service for testing Android, iOS and web apps on real phones and tablets hosted by AWS.",
+    "href": "/docs/serverless/amplify#aws-device-farm",
+    "label": "AWS Amplify and Device Farm"
+  },
+  {
+    "term": "AWS Direct Connect",
+    "definition": "A dedicated private network connection from an on-premises data center to AWS through a Direct Connect location.",
+    "href": "/docs/vpc/direct-connect",
+    "label": "AWS Direct Connect"
+  },
+  {
+    "term": "AWS Directory Service",
+    "definition": "Managed Microsoft Active Directory options on AWS: AWS Managed Microsoft AD, AD Connector and Simple AD.",
+    "href": "/docs/identity/directory-service",
+    "label": "AWS Directory Service"
+  },
+  {
+    "term": "AWS DMS",
+    "definition": "Database Migration Service: migrates databases with a full load and change data capture while the source stays available.",
+    "href": "/docs/migration/dms-sct",
+    "label": "DMS and schema conversion"
+  },
+  {
+    "term": "AWS Elastic Beanstalk",
+    "definition": "A service that deploys and runs web apps from uploaded code, creating and managing the EC2 instances, load balancer and scaling automatically. Free; the resources are billed.",
+    "href": "/docs/compute/elastic-beanstalk",
+    "label": "Elastic Beanstalk"
+  },
+  {
+    "term": "AWS Elastic Disaster Recovery",
+    "definition": "DRS (formerly CloudEndure Disaster Recovery): continuously replicates servers into a low-cost staging area for recovery in minutes.",
+    "href": "/docs/dr/elastic-disaster-recovery",
+    "label": "AWS Elastic Disaster Recovery"
+  },
+  {
+    "term": "AWS Fargate",
+    "definition": "Serverless compute for containers on ECS and EKS: CPU and memory are set per task or pod, with no servers to manage.",
+    "href": "/docs/containers/ecs#fargate-launch-type",
+    "label": "Amazon ECS"
+  },
+  {
+    "term": "AWS Firewall Manager",
+    "definition": "Applies WAF, Shield Advanced, security group and Network Firewall policies across all accounts of an AWS Organization, including new ones.",
+    "href": "/docs/security/waf-shield-firewall-manager#aws-firewall-manager",
+    "label": "WAF, Shield and Firewall Manager"
+  },
+  {
+    "term": "AWS Global Accelerator",
+    "definition": "Gives an application two static anycast IP addresses at the edge and carries TCP or UDP traffic over the AWS network to endpoints in one or more Regions.",
+    "href": "/docs/edge/global-accelerator",
+    "label": "AWS Global Accelerator"
+  },
+  {
+    "term": "AWS Glue",
+    "definition": "Serverless data integration service for ETL jobs, crawlers and the Glue Data Catalog.",
+    "href": "/docs/analytics/glue",
+    "label": "AWS Glue"
+  },
+  {
+    "term": "AWS Graviton",
+    "definition": "AWS's own Arm-based processors, used by instance types with a g in the name, such as m7g. Best price-performance for software built for Arm.",
+    "href": "/docs/compute/instance-types#processor-choices",
+    "label": "Instance types"
+  },
+  {
+    "term": "AWS Health Dashboard",
+    "definition": "Shows AWS service health and personalized events, such as issues and scheduled changes, that affect resources in the account.",
+    "href": "/docs/management/health-dashboard",
+    "label": "AWS Health Dashboard"
+  },
+  {
+    "term": "AWS KMS",
+    "definition": "Key Management Service: creates and controls encryption keys (symmetric and asymmetric), integrated with IAM, CloudTrail and most AWS services.",
+    "href": "/docs/security/kms",
+    "label": "AWS KMS"
+  },
+  {
+    "term": "AWS Lake Formation",
+    "definition": "Service built on Glue that sets up a data lake on S3 in days and centrally manages fine-grained (row, column, cell-level) access to it.",
+    "href": "/docs/analytics/lake-formation",
+    "label": "AWS Lake Formation"
+  },
+  {
+    "term": "AWS Lambda",
+    "definition": "Runs code as functions in response to events, with no servers to manage, billed per request and per GB-second.",
+    "href": "/docs/serverless/lambda",
+    "label": "AWS Lambda"
+  },
+  {
+    "term": "AWS License Manager",
+    "definition": "Tracks software licences (Microsoft, Oracle, SAP, IBM) across accounts and enforces limits, including for BYOL.",
+    "href": "/docs/management/service-catalog-proton-license-manager#aws-license-manager",
+    "label": "Service Catalog, Proton and License Manager"
+  },
+  {
+    "term": "AWS Management Console",
+    "definition": "The AWS website for managing resources with forms and buttons, signed in to with a password and MFA.",
+    "href": "/docs/foundations/console-cli-sdk#the-aws-management-console",
+    "label": "Console, CLI and SDK"
+  },
+  {
+    "term": "AWS microcredential",
+    "definition": "A hands-on AWS assessment taken in a live AWS environment, which complements the knowledge-based certification exams.",
+    "href": "/docs/exam-prep/certification-paths#the-certification-levels",
+    "label": "Exam Prep"
+  },
+  {
+    "term": "AWS Network Firewall",
+    "definition": "Managed stateful network firewall and intrusion prevention for a whole VPC, from layer 3 to layer 7.",
+    "href": "/docs/vpc/network-firewall",
+    "label": "AWS Network Firewall"
+  },
+  {
+    "term": "AWS Organizations",
+    "definition": "A global service that manages many AWS accounts as one group, with OUs, consolidated billing and organization policies such as SCPs.",
+    "href": "/docs/identity/organizations-scps",
+    "label": "AWS Organizations and SCPs"
+  },
+  {
+    "term": "AWS Outposts",
+    "definition": "AWS-managed racks installed in the customer's own data centre that run AWS services such as EC2, EBS and S3 with the same APIs, connected to a parent Region.",
+    "href": "/docs/compute/hybrid-edge-compute#aws-outposts",
+    "label": "Hybrid and edge compute"
+  },
+  {
+    "term": "AWS Parallel Computing Service (AWS PCS)",
+    "definition": "A managed Slurm service for running and scaling HPC clusters on AWS.",
+    "href": "/docs/architecture/hpc#automation-and-orchestration",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "AWS ParallelCluster",
+    "definition": "An open-source, AWS-supported tool that deploys and manages HPC clusters (scheduler, compute, shared storage) from a text configuration.",
+    "href": "/docs/architecture/hpc#automation-and-orchestration",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "AWS PrivateLink",
+    "definition": "Technology behind interface endpoints; also exposes a custom service behind an NLB to other VPCs privately.",
+    "href": "/docs/vpc/vpc-endpoints-privatelink#privatelink-endpoint-services",
+    "label": "VPC endpoints and PrivateLink"
+  },
+  {
+    "term": "AWS RAM",
+    "definition": "AWS Resource Access Manager: shares resources such as subnets, transit gateways and Resolver rules with other accounts.",
+    "href": "/docs/identity/ram",
+    "label": "AWS RAM"
+  },
+  {
+    "term": "AWS Schema Conversion Tool",
+    "definition": "SCT: converts a database schema from one engine to another, such as Oracle to Aurora PostgreSQL or Teradata to Redshift.",
+    "href": "/docs/migration/dms-sct#schema-conversion-sct",
+    "label": "DMS and schema conversion"
+  },
+  {
+    "term": "AWS SDK",
+    "definition": "A software development kit: libraries for a programming language (Python, Java, JavaScript and others) that call AWS APIs from application code.",
+    "href": "/docs/foundations/console-cli-sdk#the-aws-sdks",
+    "label": "Console, CLI and SDK"
+  },
+  {
+    "term": "AWS Secrets Manager",
+    "definition": "Stores secrets such as database credentials and rotates them automatically, with RDS integration and multi-Region replication.",
+    "href": "/docs/security/secrets-manager",
+    "label": "AWS Secrets Manager"
+  },
+  {
+    "term": "AWS Security Hub",
+    "definition": "Central view of security findings across accounts, with automated checks against standards such as CIS and the AWS Foundational Security Best Practices.",
+    "href": "/docs/security/detective-security-hub-artifact#aws-security-hub",
+    "label": "Detective, Security Hub and Artifact"
+  },
+  {
+    "term": "AWS Service Catalog",
+    "definition": "Lets organizations publish catalogs of approved CloudFormation-based products that users can launch themselves within constraints.",
+    "href": "/docs/management/service-catalog-proton-license-manager#aws-service-catalog",
+    "label": "Service Catalog, Proton and License Manager"
+  },
+  {
+    "term": "AWS Shield",
+    "definition": "DDoS protection: Standard is free and automatic for layer 3 and 4 attacks; Advanced adds layer 7 mitigation, a response team and cost protection.",
+    "href": "/docs/security/waf-shield-firewall-manager#aws-shield",
+    "label": "WAF, Shield and Firewall Manager"
+  },
+  {
+    "term": "AWS Site-to-Site VPN",
+    "definition": "An IPsec VPN over the internet between a customer gateway on premises and a virtual private gateway or transit gateway in AWS.",
+    "href": "/docs/vpc/site-to-site-vpn",
+    "label": "Site-to-Site VPN and Client VPN"
+  },
+  {
+    "term": "AWS Snowball Edge",
+    "definition": "Rugged devices for offline data migration of up to petabytes and for edge computing; closed to new customers, support ends 31 December 2026.",
+    "href": "/docs/migration/snow-family",
+    "label": "AWS Snowball Edge"
+  },
+  {
+    "term": "AWS Step Functions",
+    "definition": "Serverless visual workflows (state machines) that orchestrate Lambda functions and other services, with retries, branches and human approval.",
+    "href": "/docs/integration/step-functions",
+    "label": "AWS Step Functions"
+  },
+  {
+    "term": "AWS Storage Gateway",
+    "definition": "Hybrid service that gives on-premises applications access to AWS storage through S3 File Gateway, Volume Gateway or Tape Gateway.",
+    "href": "/docs/migration/storage-gateway",
+    "label": "AWS Storage Gateway"
+  },
+  {
+    "term": "AWS STS",
+    "definition": "AWS Security Token Service: issues temporary security credentials, for example when a role is assumed.",
+    "href": "/docs/identity/roles-and-sts",
+    "label": "Roles and STS"
+  },
+  {
+    "term": "AWS Systems Manager",
+    "definition": "Suite of tools to manage EC2 and on-premises servers at scale: Session Manager, Run Command, Patch Manager, Automation and more.",
+    "href": "/docs/management/systems-manager",
+    "label": "AWS Systems Manager"
+  },
+  {
+    "term": "AWS Transfer Family",
+    "definition": "Managed SFTP, FTPS, FTP and AS2 endpoints that store files in Amazon S3 or Amazon EFS.",
+    "href": "/docs/migration/transfer-family",
+    "label": "AWS Transfer Family"
+  },
+  {
+    "term": "AWS Transit Gateway",
+    "definition": "A Regional hub that connects thousands of VPCs and on-premises networks transitively, with route tables, peering and ECMP.",
+    "href": "/docs/vpc/transit-gateway",
+    "label": "AWS Transit Gateway"
+  },
+  {
+    "term": "AWS Trusted Advisor",
+    "definition": "A service that checks an account and recommends improvements for cost, performance, security, fault tolerance, service limits and operational excellence.",
+    "href": "/docs/architecture/well-architected#aws-trusted-advisor",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "AWS VPN CloudHub",
+    "definition": "Hub-and-spoke use of one virtual private gateway with several Site-to-Site VPN connections so the sites can talk to each other.",
+    "href": "/docs/vpc/site-to-site-vpn#aws-vpn-cloudhub",
+    "label": "Site-to-Site VPN and Client VPN"
+  },
+  {
+    "term": "AWS WAF",
+    "definition": "Web application firewall for layer 7: web ACL rules block SQL injection, XSS, IPs, countries and request floods on CloudFront, ALB, API Gateway and more.",
+    "href": "/docs/security/waf-shield-firewall-manager#aws-waf",
+    "label": "WAF, Shield and Firewall Manager"
+  },
+  {
+    "term": "AWS Well-Architected Framework",
+    "definition": "AWS best practices and review questions for building workloads, organized in six pillars: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability.",
+    "href": "/docs/architecture/well-architected",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "AWS Well-Architected Tool",
+    "definition": "A free console service to review a workload against the Well-Architected Framework, find high and medium risk issues and track an improvement plan.",
+    "href": "/docs/architecture/well-architected#aws-well-architected-tool",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "AWS X-Ray",
+    "definition": "Distributed tracing service that follows requests across services and shows a trace map with latency and errors.",
+    "href": "/docs/management/x-ray",
+    "label": "AWS X-Ray"
+  },
+  {
+    "term": "AZ ID",
+    "definition": "An identifier such as use1-az1 that always means the same physical Availability Zone in every account, unlike AZ names (us-east-1a), which can map differently in older accounts.",
+    "href": "/docs/foundations/global-infrastructure#az-names-and-az-ids",
+    "label": "Global infrastructure"
+  },
+  {
+    "term": "Babelfish",
+    "definition": "A feature of Aurora PostgreSQL that accepts SQL Server's wire protocol and T-SQL, so SQL Server apps run with few changes.",
+    "href": "/docs/databases/aurora-advanced#babelfish-for-aurora-postgresql",
+    "label": "Aurora advanced"
+  },
+  {
+    "term": "Bastion host",
+    "definition": "An EC2 instance in a public subnet used as a hardened SSH entry point to instances in private subnets.",
+    "href": "/docs/vpc/bastion-hosts",
+    "label": "Bastion hosts"
+  },
+  {
+    "term": "Block Public Access",
+    "definition": "S3 settings, on by default, that override bucket policies and ACLs to stop buckets and objects being made public; set per bucket, account or organization.",
+    "href": "/docs/s3/security-bucket-policies#block-public-access",
+    "label": "Security and bucket policies"
+  },
+  {
+    "term": "Block storage",
+    "definition": "Storage presented as a raw disk of fixed-size blocks that one server formats and uses, such as EBS volumes and instance store.",
+    "href": "/docs/storage/",
+    "label": "Storage: Block & File"
+  },
+  {
+    "term": "Blue/green deployment",
+    "definition": "A release method that runs the new version (green) beside the old one (blue) and switches traffic to it, keeping blue for an instant rollback.",
+    "href": "/docs/architecture/immutable-infrastructure#how-to-do-it-on-aws",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Bucket policy",
+    "definition": "A JSON resource-based policy on an S3 bucket that grants or denies access, including to the public and to other accounts.",
+    "href": "/docs/s3/security-bucket-policies#bucket-policies",
+    "label": "Security and bucket policies"
+  },
+  {
+    "term": "Burstable instance",
+    "definition": "A T-family EC2 instance with a baseline CPU level that earns credits while idle and spends them to burst higher. Cheap for spiky, low-average workloads.",
+    "href": "/docs/compute/instance-types#burstable-instances-the-t-family",
+    "label": "Instance types"
+  },
+  {
+    "term": "Canary deployment",
+    "definition": "A release method that sends a small share of traffic to the new version first, then rolls out further or rolls back based on errors.",
+    "href": "/docs/architecture/immutable-infrastructure#how-to-do-it-on-aws",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Capacity Reservation",
+    "definition": "An On-Demand Capacity Reservation: guaranteed EC2 capacity of one type in one AZ, billed at On-Demand rates whether used or not.",
+    "href": "/docs/compute/purchasing-options#capacity-reservations",
+    "label": "Purchasing options"
+  },
+  {
+    "term": "CIDR",
+    "definition": "Classless Inter-Domain Routing: a base IP plus a mask, such as 10.0.0.0/16, defining a range of IP addresses.",
+    "href": "/docs/vpc/cidr-ip-addressing",
+    "label": "CIDR and IP addressing"
+  },
+  {
+    "term": "Cloud computing",
+    "definition": "Renting IT resources such as servers, storage and databases over the internet, on demand, with pay-as-you-go pricing.",
+    "href": "/docs/foundations",
+    "label": "Cloud Foundations"
+  },
+  {
+    "term": "CloudFormation service role",
+    "definition": "An IAM role CloudFormation uses to manage stack resources, so users need only CloudFormation permissions and iam:PassRole.",
+    "href": "/docs/management/cloudformation#cloudformation-service-role",
+    "label": "AWS CloudFormation"
+  },
+  {
+    "term": "CloudFormation StackSets",
+    "definition": "Deploys a CloudFormation stack to many accounts and Regions in one operation.",
+    "href": "/docs/management/cloudformation#stacksets",
+    "label": "AWS CloudFormation"
+  },
+  {
+    "term": "CloudFront Functions",
+    "definition": "Lightweight JavaScript functions that run at CloudFront edge locations on viewer requests and responses, in under a millisecond, at millions of requests per second.",
+    "href": "/docs/edge/edge-functions#cloudfront-functions",
+    "label": "Edge functions"
+  },
+  {
+    "term": "CloudFront invalidation",
+    "definition": "A request that removes files from CloudFront edge caches before their TTL expires, by path or wildcard; the first 1,000 paths a month are free.",
+    "href": "/docs/edge/cloudfront#cache-invalidations",
+    "label": "Amazon CloudFront"
+  },
+  {
+    "term": "CloudTrail Insights",
+    "definition": "Detects unusual API call rates or error rates against a learned baseline and produces Insights events.",
+    "href": "/docs/management/cloudtrail#cloudtrail-insights",
+    "label": "AWS CloudTrail"
+  },
+  {
+    "term": "CloudTrail trail",
+    "definition": "A CloudTrail configuration that delivers events to S3 and optionally CloudWatch Logs, for all Regions or one, or for a whole organization.",
+    "href": "/docs/management/cloudtrail#what-it-is",
+    "label": "AWS CloudTrail"
+  },
+  {
+    "term": "CloudWatch agent",
+    "definition": "The unified agent that sends logs and system-level metrics (RAM, disk, processes) from EC2 instances and on-premises servers to CloudWatch.",
+    "href": "/docs/management/cloudwatch-logs#cloudwatch-agent-for-ec2-and-on-premises",
+    "label": "CloudWatch Logs"
+  },
+  {
+    "term": "CloudWatch alarm",
+    "definition": "Watches one metric and moves between OK, INSUFFICIENT_DATA and ALARM, triggering actions such as SNS, Auto Scaling, EC2 recovery or Lambda.",
+    "href": "/docs/management/cloudwatch-alarms",
+    "label": "CloudWatch alarms"
+  },
+  {
+    "term": "CloudWatch Logs",
+    "definition": "Stores and analyses log data in log groups and streams, with retention settings, Logs Insights, export to S3 and real-time subscriptions.",
+    "href": "/docs/management/cloudwatch-logs",
+    "label": "CloudWatch Logs"
+  },
+  {
+    "term": "CloudWatch Logs Insights",
+    "definition": "Query engine for searching and analysing CloudWatch Logs data with a purpose-built query language, across log groups and accounts.",
+    "href": "/docs/management/cloudwatch-logs#cloudwatch-logs-insights",
+    "label": "CloudWatch Logs"
+  },
+  {
+    "term": "CloudWatch Metric Streams",
+    "definition": "Continuously streams CloudWatch metrics in near real time to Firehose or third-party tools such as Datadog and Splunk.",
+    "href": "/docs/management/cloudwatch-metrics#cloudwatch-metric-streams",
+    "label": "CloudWatch metrics"
+  },
+  {
+    "term": "Cold start",
+    "definition": "The extra latency when Lambda creates a new execution environment and runs the function's initialization code before the first request.",
+    "href": "/docs/serverless/lambda-limits-concurrency#cold-starts-and-provisioned-concurrency",
+    "label": "Lambda limits and concurrency"
+  },
+  {
+    "term": "Composite alarm",
+    "definition": "A CloudWatch alarm whose state depends on other alarms combined with AND, OR and NOT, used to reduce alarm noise.",
+    "href": "/docs/management/cloudwatch-alarms#composite-alarms",
+    "label": "CloudWatch alarms"
+  },
+  {
+    "term": "Configuration drift",
+    "definition": "When resources slowly differ from their intended, version-controlled configuration because of manual changes.",
+    "href": "/docs/architecture/immutable-infrastructure",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Consolidated billing",
+    "definition": "One bill for all accounts in an AWS organization, with combined volume discounts and shared Reserved Instance and Savings Plans discounts.",
+    "href": "/docs/identity/organizations-scps#consolidated-billing",
+    "label": "AWS Organizations and SCPs"
+  },
+  {
+    "term": "Container",
+    "definition": "An application packaged with its libraries and settings so it runs the same anywhere, sharing the host's operating system.",
+    "href": "/docs/containers",
+    "label": "Containers"
+  },
+  {
+    "term": "Container Insights",
+    "definition": "CloudWatch feature that collects and summarizes metrics and logs from containers on ECS, EKS, Kubernetes on EC2 and Fargate.",
+    "href": "/docs/management/cloudwatch-insights#container-insights",
+    "label": "CloudWatch Insights"
+  },
+  {
+    "term": "Contributor Insights",
+    "definition": "CloudWatch feature that analyses log data to show the top-N contributors, such as the IP addresses sending the most traffic.",
+    "href": "/docs/management/cloudwatch-insights#contributor-insights",
+    "label": "CloudWatch Insights"
+  },
+  {
+    "term": "CORS",
+    "definition": "Cross-origin resource sharing: headers that let a browser page from one origin (scheme, host, port) read responses from another origin, such as a second S3 bucket.",
+    "href": "/docs/s3/cors",
+    "label": "CORS"
+  },
+  {
+    "term": "Cost allocation tag",
+    "definition": "A tag (AWS-generated aws: or user-defined) activated in Billing so costs can be grouped by it in Cost Explorer and the CUR.",
+    "href": "/docs/cost/budgets-cur-tags#cost-allocation-tags",
+    "label": "Budgets, CUR and cost allocation tags"
+  },
+  {
+    "term": "Credential report",
+    "definition": "An account-level CSV listing every IAM user and the status of their passwords, MFA and access keys.",
+    "href": "/docs/identity/security-tools-best-practices#credential-report",
+    "label": "Security tools and best practices"
+  },
+  {
+    "term": "Cross-zone load balancing",
+    "definition": "Letting each load balancer node send traffic to targets in every enabled AZ, so load stays even when AZs have different numbers of targets. On by default for ALB.",
+    "href": "/docs/scaling/sticky-sessions-cross-zone#cross-zone-load-balancing",
+    "label": "Sticky sessions and cross-zone"
+  },
+  {
+    "term": "Data lake",
+    "definition": "A central store, usually S3, holding all of an organization's structured and unstructured data in its original form for analytics.",
+    "href": "/docs/analytics/lake-formation",
+    "label": "AWS Lake Formation"
+  },
+  {
+    "term": "Data warehouse",
+    "definition": "A database built for analytics (OLAP) over large amounts of cleaned, structured history, such as Amazon Redshift.",
+    "href": "/docs/analytics/redshift",
+    "label": "Amazon Redshift"
+  },
+  {
+    "term": "DAX",
+    "definition": "DynamoDB Accelerator: a managed in-memory cache for DynamoDB with the same API, giving microsecond reads.",
+    "href": "/docs/databases/dynamodb-advanced#dynamodb-accelerator-dax",
+    "label": "DynamoDB advanced"
+  },
+  {
+    "term": "Dead-letter queue",
+    "definition": "A queue that receives messages a source queue couldn't process after a set number of receives (maxReceiveCount), so they can be analysed.",
+    "href": "/docs/integration/sqs-fifo-patterns#dead-letter-queues",
+    "label": "SQS FIFO and patterns"
+  },
+  {
+    "term": "Decoupling",
+    "definition": "Connecting applications through a queue, topic or stream instead of direct calls, so each can scale, fail and change on its own.",
+    "href": "/docs/integration",
+    "label": "Application Integration"
+  },
+  {
+    "term": "Dedicated Host",
+    "definition": "A physical EC2 server fully dedicated to one customer, with visibility of sockets and cores, so per-socket or per-core software licences can be brought over.",
+    "href": "/docs/compute/purchasing-options#dedicated-hosts",
+    "label": "Purchasing options"
+  },
+  {
+    "term": "Dedicated Instance",
+    "definition": "An EC2 instance on hardware dedicated to one account, with no control over placement. Billed per instance plus a per-Region fee.",
+    "href": "/docs/compute/purchasing-options#dedicated-instances",
+    "label": "Purchasing options"
+  },
+  {
+    "term": "Delete on termination",
+    "definition": "An EBS volume setting that decides whether the volume is deleted when its instance is terminated. On by default for root volumes, off for others.",
+    "href": "/docs/storage/ebs-volumes#delete-on-termination",
+    "label": "EBS volumes"
+  },
+  {
+    "term": "Deregistration delay",
+    "definition": "Time a load balancer lets a deregistering target finish in-flight requests (default 300 s, up to 3,600 s). Called connection draining on a Classic Load Balancer.",
+    "href": "/docs/scaling/ssl-tls-sni#deregistration-delay-connection-draining",
+    "label": "SSL/TLS, SNI and draining"
+  },
+  {
+    "term": "Direct Connect gateway",
+    "definition": "A global resource that connects a Direct Connect connection to VPCs in many Regions (and accounts) through their gateways.",
+    "href": "/docs/vpc/direct-connect#direct-connect-gateway",
+    "label": "AWS Direct Connect"
+  },
+  {
+    "term": "DNS",
+    "definition": "Domain Name System: translates names such as www.example.com into IP addresses, through a hierarchy of root, top-level domain and authoritative name servers.",
+    "href": "/docs/edge/dns-basics",
+    "label": "DNS basics"
+  },
+  {
+    "term": "Docker",
+    "definition": "A platform for building container images from a Dockerfile and running them as containers.",
+    "href": "/docs/containers",
+    "label": "Containers"
+  },
+  {
+    "term": "DynamoDB Streams",
+    "definition": "An ordered record of item-level changes in a DynamoDB table, kept for 24 hours, often processed by Lambda.",
+    "href": "/docs/databases/dynamodb-advanced#stream-processing",
+    "label": "DynamoDB advanced"
+  },
+  {
+    "term": "EBS snapshot",
+    "definition": "An incremental, point-in-time backup of an EBS volume, stored Regionally in S3, that can be restored to any AZ or copied to another Region.",
+    "href": "/docs/storage/ebs-snapshots",
+    "label": "EBS snapshots"
+  },
+  {
+    "term": "EBS Snapshots Archive",
+    "definition": "A snapshot storage tier up to 75% cheaper, for snapshots kept 90 days or more; restoring takes 24 to 72 hours.",
+    "href": "/docs/storage/ebs-snapshots#ebs-snapshots-archive",
+    "label": "EBS snapshots"
+  },
+  {
+    "term": "EC2 Fleet",
+    "definition": "An API that launches a target capacity of On-Demand and Spot Instances across many instance types and AZs in one request. Spot Fleet is the older, legacy version.",
+    "href": "/docs/compute/spot-instances#fleets-many-spot-instances-at-once",
+    "label": "Spot Instances"
+  },
+  {
+    "term": "EC2 Image Builder",
+    "definition": "A service that automates building, testing and distributing AMIs (golden images) on a schedule.",
+    "href": "/docs/compute/ami#golden-amis-and-fast-launches",
+    "label": "AMIs"
+  },
+  {
+    "term": "EC2 Instance Connect",
+    "definition": "A way to SSH to a Linux instance from the console or CLI without a key file: AWS pushes a temporary key for 60 seconds, and IAM controls access.",
+    "href": "/docs/compute/connecting-to-ec2#ec2-instance-connect",
+    "label": "Connecting to EC2"
+  },
+  {
+    "term": "ECS Anywhere",
+    "definition": "Running ECS tasks on customer-owned servers or VMs, registered as external instances, with the ECS control plane in AWS.",
+    "href": "/docs/containers/eks#running-containers-outside-aws-regions",
+    "label": "Amazon EKS"
+  },
+  {
+    "term": "ECS capacity provider",
+    "definition": "Manages the capacity ECS tasks run on, such as an Auto Scaling group that gets EC2 instances added when tasks can't be placed, or Fargate and Fargate Spot.",
+    "href": "/docs/containers/ecs-scaling-patterns#scaling-the-ec2-capacity",
+    "label": "ECS scaling and patterns"
+  },
+  {
+    "term": "ECS Service Auto Scaling",
+    "definition": "Changes the desired number of tasks in an ECS service on CPU, memory or ALB request metrics, using Application Auto Scaling.",
+    "href": "/docs/containers/ecs-scaling-patterns#ecs-service-auto-scaling",
+    "label": "ECS scaling and patterns"
+  },
+  {
+    "term": "ECS task role",
+    "definition": "An IAM role in a task definition that gives the containers in that task their own AWS permissions.",
+    "href": "/docs/containers/ecs#iam-roles-for-ecs",
+    "label": "Amazon ECS"
+  },
+  {
+    "term": "Edge location",
+    "definition": "A small AWS site in a city near users, used by CloudFront, Route 53 and a few other global services. It doesn't run customer servers. Also called a Point of Presence (PoP).",
+    "href": "/docs/foundations/global-infrastructure#edge-locations-points-of-presence",
+    "label": "Global infrastructure"
+  },
+  {
+    "term": "Egress-only internet gateway",
+    "definition": "Lets instances start outbound IPv6 connections to the internet while blocking inbound connections; the IPv6 equivalent of NAT.",
+    "href": "/docs/vpc/ipv6#egress-only-internet-gateway",
+    "label": "IPv6 in a VPC"
+  },
+  {
+    "term": "Elastic Fabric Adapter (EFA)",
+    "definition": "A network device for EC2 that adds OS-bypass, low-latency communication for tightly coupled HPC and machine learning workloads using MPI or NCCL, on Linux.",
+    "href": "/docs/architecture/hpc#compute-and-networking",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Elastic IP address",
+    "definition": "A static public IPv4 address the account owns until it is released, which can be attached to and moved between instances. Billed hourly, attached or not.",
+    "href": "/docs/compute/ip-addressing#elastic-ip-addresses",
+    "label": "IP addressing"
+  },
+  {
+    "term": "Elastic Load Balancing",
+    "definition": "AWS's managed load balancers (Application, Network, Gateway and the older Classic) that spread traffic over healthy targets in several AZs.",
+    "href": "/docs/scaling/elb-overview",
+    "label": "Elastic Load Balancing"
+  },
+  {
+    "term": "Elastic Network Adapter (ENA)",
+    "definition": "The enhanced networking interface of Nitro EC2 instances, supporting speeds of up to 100 Gbps.",
+    "href": "/docs/architecture/hpc#compute-and-networking",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Elastic Volumes",
+    "definition": "The EBS feature for increasing a volume's size or changing its type, IOPS or throughput while it stays attached and in use.",
+    "href": "/docs/storage/ebs-volumes#how-it-works",
+    "label": "EBS volumes"
+  },
+  {
+    "term": "Elasticity",
+    "definition": "Scaling resources out and in automatically as demand changes, so billing covers only what the current load needs.",
+    "href": "/docs/scaling/#horizontal-scalability-scale-out-and-in",
+    "label": "Load Balancing & Auto Scaling"
+  },
+  {
+    "term": "Enhanced networking",
+    "definition": "EC2 networking that uses SR-IOV for higher bandwidth, more packets per second and lower latency, through the Elastic Network Adapter (ENA) or the legacy Intel 82599 VF.",
+    "href": "/docs/architecture/hpc#compute-and-networking",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Enhanced VPC routing",
+    "definition": "Redshift setting that forces COPY and UNLOAD traffic between the cluster and data stores through the VPC instead of the internet.",
+    "href": "/docs/analytics/redshift#loading-data-into-redshift",
+    "label": "Amazon Redshift"
+  },
+  {
+    "term": "ENI",
+    "definition": "Elastic network interface: a virtual network card in a VPC that holds IP addresses, security groups and a MAC address. Secondary ENIs can move between instances in the same AZ.",
+    "href": "/docs/compute/eni",
+    "label": "Elastic network interfaces"
+  },
+  {
+    "term": "Envelope encryption",
+    "definition": "Encrypting data with a data key, then encrypting that data key with a KMS key and storing it with the data.",
+    "href": "/docs/security/#why-encryption",
+    "label": "Security & Encryption"
+  },
+  {
+    "term": "Ephemeral port",
+    "definition": "A random high port a client picks for the response to its connection; stateless NACLs must allow the range back.",
+    "href": "/docs/vpc/nacl-vs-security-groups#ephemeral-ports",
+    "label": "NACLs vs security groups"
+  },
+  {
+    "term": "ETL",
+    "definition": "Extract, transform, load: reading data from sources, reshaping or cleaning it, and writing it to a target such as a data warehouse or data lake.",
+    "href": "/docs/analytics/glue",
+    "label": "AWS Glue"
+  },
+  {
+    "term": "Exponential backoff",
+    "definition": "Retrying a failed request after waits that grow each time (for example 1, 2, 4 seconds), usually with random jitter added. The fix for throttling.",
+    "href": "/docs/foundations/service-quotas#retry-with-exponential-backoff-and-jitter",
+    "label": "Service quotas and throttling"
+  },
+  {
+    "term": "Fan-out",
+    "definition": "Publishing one message to an SNS topic so that several subscribed SQS queues each receive their own copy to process independently.",
+    "href": "/docs/integration/sns-fan-out#sns--sqs-fan-out",
+    "label": "SNS fan-out and filtering"
+  },
+  {
+    "term": "Fast Snapshot Restore",
+    "definition": "An EBS option that makes volumes created from a snapshot fully initialised at once, with no first-read latency. Billed per hour per snapshot per AZ.",
+    "href": "/docs/storage/ebs-snapshots#fast-snapshot-restore-fsr",
+    "label": "EBS snapshots"
+  },
+  {
+    "term": "FIFO queue",
+    "definition": "An SQS queue that keeps messages in order per message group ID and removes duplicates within 5 minutes; 300 messages a second, 3,000 with batching.",
+    "href": "/docs/integration/sqs-fifo-patterns#fifo-queues",
+    "label": "SQS FIFO and patterns"
+  },
+  {
+    "term": "File storage",
+    "definition": "Storage presented as a shared tree of folders and files over a network protocol such as NFS or SMB, used by many servers at once.",
+    "href": "/docs/storage/",
+    "label": "Storage: Block & File"
+  },
+  {
+    "term": "FSx for Lustre",
+    "definition": "A managed parallel file system for HPC and machine learning, with sub-millisecond latency and a link to S3; scratch or persistent deployments.",
+    "href": "/docs/storage/fsx#fsx-for-lustre",
+    "label": "Amazon FSx"
+  },
+  {
+    "term": "FSx for Windows File Server",
+    "definition": "A managed Windows file share (SMB, NTFS) integrated with Active Directory, in Single-AZ or Multi-AZ deployments.",
+    "href": "/docs/storage/fsx#fsx-for-windows-file-server",
+    "label": "Amazon FSx"
+  },
+  {
+    "term": "Game day",
+    "definition": "A planned exercise that simulates a failure or load event in production-like conditions to test the system and the team.",
+    "href": "/docs/architecture/well-architected#general-design-principles",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Gateway Load Balancer",
+    "definition": "The layer 3 load balancer that sends traffic transparently through a fleet of virtual appliances such as firewalls, using GENEVE on port 6081.",
+    "href": "/docs/scaling/gwlb",
+    "label": "Gateway Load Balancer"
+  },
+  {
+    "term": "Global table",
+    "definition": "A DynamoDB table replicated across Regions, where applications can read and write in every Region (active-active).",
+    "href": "/docs/databases/dynamodb-advanced#global-tables",
+    "label": "DynamoDB advanced"
+  },
+  {
+    "term": "Glue Data Catalog",
+    "definition": "Central metadata store (databases and tables describing data in S3 and databases), filled by Glue crawlers and used by Athena, Redshift Spectrum and EMR.",
+    "href": "/docs/analytics/glue#glue-data-catalog",
+    "label": "AWS Glue"
+  },
+  {
+    "term": "Golden AMI",
+    "definition": "An approved, pre-built AMI with the OS, patches, agents and application installed, so new instances start ready to work.",
+    "href": "/docs/compute/ami#golden-amis-and-fast-launches",
+    "label": "AMIs"
+  },
+  {
+    "term": "Health check",
+    "definition": "A regular test (a protocol, port and path) a load balancer runs against each target; failing targets stop getting traffic.",
+    "href": "/docs/scaling/elb-overview#health-checks",
+    "label": "Elastic Load Balancing"
+  },
+  {
+    "term": "Hibernation",
+    "definition": "Stopping an EC2 instance while saving its RAM to the encrypted EBS root volume, so on start it resumes with processes and caches intact.",
+    "href": "/docs/compute/hibernate",
+    "label": "EC2 Hibernate"
+  },
+  {
+    "term": "High availability",
+    "definition": "Running a system in at least two Availability Zones so it keeps working if one data centre fails.",
+    "href": "/docs/scaling/#high-availability",
+    "label": "Load Balancing & Auto Scaling"
+  },
+  {
+    "term": "Hosted zone",
+    "definition": "A Route 53 container for the DNS records of a domain and its subdomains; public for the internet, private for VPCs.",
+    "href": "/docs/edge/route53-records-zones#hosted-zones",
+    "label": "Records and hosted zones"
+  },
+  {
+    "term": "Hybrid cloud",
+    "definition": "A set-up that connects cloud resources to systems that stay in a company's own data center.",
+    "href": "/docs/foundations#deployment-models-where-things-run",
+    "label": "Cloud Foundations"
+  },
+  {
+    "term": "IaaS",
+    "definition": "Infrastructure as a Service: the provider runs the hardware and virtualisation; the customer manages the operating system and everything above it. Example: Amazon EC2.",
+    "href": "/docs/foundations#service-models-how-much-aws-manages",
+    "label": "Cloud Foundations"
+  },
+  {
+    "term": "IAM",
+    "definition": "AWS Identity and Access Management: the global, free service that controls who can sign in to an account and what they can do.",
+    "href": "/docs/identity",
+    "label": "Identity & Access"
+  },
+  {
+    "term": "IAM Access Analyzer",
+    "definition": "An IAM feature that finds resources shared outside the account or organization, finds unused access, and validates and generates policies.",
+    "href": "/docs/identity/security-tools-best-practices#iam-access-analyzer",
+    "label": "Security tools and best practices"
+  },
+  {
+    "term": "IAM condition",
+    "definition": "An optional part of a policy statement that makes it apply only when a test is true, such as the caller's IP address or Region.",
+    "href": "/docs/identity/policy-conditions-evaluation#iam-conditions",
+    "label": "Conditions and policy evaluation"
+  },
+  {
+    "term": "IAM database authentication",
+    "definition": "Connecting to RDS MySQL, MariaDB or PostgreSQL with a 15-minute token from an IAM identity instead of a password.",
+    "href": "/docs/databases/rds-security-proxy#authentication",
+    "label": "Security and RDS Proxy"
+  },
+  {
+    "term": "IAM group",
+    "definition": "A collection of IAM users that share the policies attached to the group. Groups can't contain other groups.",
+    "href": "/docs/identity/users-groups-policies",
+    "label": "Users, groups and policies"
+  },
+  {
+    "term": "IAM Identity Center",
+    "definition": "The successor to AWS Single Sign-On: one sign-in for the workforce to every account in an organization and to business apps.",
+    "href": "/docs/identity/iam-identity-center",
+    "label": "IAM Identity Center"
+  },
+  {
+    "term": "IAM policy",
+    "definition": "A JSON document that allows or denies actions on resources, attached to an identity or a resource.",
+    "href": "/docs/identity/users-groups-policies#policies",
+    "label": "Users, groups and policies"
+  },
+  {
+    "term": "IAM role",
+    "definition": "An identity with permissions but no long-term credentials; it is assumed to get temporary credentials.",
+    "href": "/docs/identity/roles-and-sts",
+    "label": "Roles and STS"
+  },
+  {
+    "term": "IAM user",
+    "definition": "A long-term identity in one AWS account for a person or application, with a password and optionally access keys.",
+    "href": "/docs/identity/users-groups-policies",
+    "label": "Users, groups and policies"
+  },
+  {
+    "term": "Identity pool",
+    "definition": "The Cognito feature that exchanges a user's token for temporary AWS credentials, so an app can call AWS services directly.",
+    "href": "/docs/identity/cognito#cognito-identity-pools",
+    "label": "Amazon Cognito"
+  },
+  {
+    "term": "Immutable infrastructure",
+    "definition": "A practice where running resources are never changed in place: a change means building new resources, switching traffic and deleting the old ones.",
+    "href": "/docs/architecture/immutable-infrastructure",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Inline policy",
+    "definition": "A policy embedded in one user, group or role and deleted with it, as opposed to a managed policy.",
+    "href": "/docs/identity/users-groups-policies#kinds-of-policies",
+    "label": "Users, groups and policies"
+  },
+  {
+    "term": "Instance profile",
+    "definition": "A container for an IAM role that attaches the role to an EC2 instance.",
+    "href": "/docs/identity/roles-and-sts#roles-for-aws-services",
+    "label": "Roles and STS"
+  },
+  {
+    "term": "Instance refresh",
+    "definition": "An Auto Scaling feature that replaces a group's instances in rolling batches, for example to roll out a new AMI, keeping a minimum healthy percentage.",
+    "href": "/docs/scaling/scaling-policies#instance-refresh",
+    "label": "Scaling policies"
+  },
+  {
+    "term": "Instance Scheduler on AWS",
+    "definition": "An AWS Solution (CloudFormation) that starts and stops EC2 and RDS instances on schedules using tags, Lambda and DynamoDB.",
+    "href": "/docs/cost/instance-scheduler",
+    "label": "Instance Scheduler on AWS"
+  },
+  {
+    "term": "Instance store",
+    "definition": "Temporary block storage on disks physically attached to the EC2 host: very high IOPS, included in the price, lost when the instance stops.",
+    "href": "/docs/storage/instance-store",
+    "label": "Instance store"
+  },
+  {
+    "term": "Instance type",
+    "definition": "The hardware profile of an EC2 instance (vCPUs, memory, network, storage), named like m7g.2xlarge: series, generation, options and size.",
+    "href": "/docs/compute/instance-types",
+    "label": "Instance types"
+  },
+  {
+    "term": "Internet gateway",
+    "definition": "A horizontally scaled, highly available VPC component that gives subnets with a route to it access to the internet; one per VPC.",
+    "href": "/docs/vpc/internet-gateway-route-tables",
+    "label": "Internet gateway and route tables"
+  },
+  {
+    "term": "IOPS",
+    "definition": "Input/output operations per second: how many separate reads and writes a disk handles each second. Key for databases.",
+    "href": "/docs/storage/ebs-volume-types",
+    "label": "EBS volume types"
+  },
+  {
+    "term": "Jitter",
+    "definition": "A small random amount added to each retry wait, so many clients that failed together don't all retry at the same moment.",
+    "href": "/docs/foundations/service-quotas#retry-with-exponential-backoff-and-jitter",
+    "label": "Service quotas and throttling"
+  },
+  {
+    "term": "Key pair",
+    "definition": "A public and private key used to log in to EC2 Linux instances over SSH. AWS stores the public key; the user keeps the private key file.",
+    "href": "/docs/compute/connecting-to-ec2#ssh-client-or-putty",
+    "label": "Connecting to EC2"
+  },
+  {
+    "term": "Kinesis Data Streams",
+    "definition": "A real-time streaming service: producers write records to shards, consumers read them, and records are kept 1 to 365 days for replay.",
+    "href": "/docs/integration/kinesis#kinesis-data-streams",
+    "label": "Kinesis and Data Firehose"
+  },
+  {
+    "term": "KMS multi-Region key",
+    "definition": "KMS keys in several Regions with the same key ID and key material, so data encrypted in one Region can be decrypted in another.",
+    "href": "/docs/security/kms-multi-region#multi-region-keys",
+    "label": "KMS multi-Region keys and encrypted sharing"
+  },
+  {
+    "term": "Kubernetes",
+    "definition": "An open-source, cloud-agnostic system for deploying, scaling and managing containers; run as a managed service by Amazon EKS.",
+    "href": "/docs/containers/eks",
+    "label": "Amazon EKS"
+  },
+  {
+    "term": "Lambda concurrency",
+    "definition": "The number of Lambda function instances running at once; 1,000 by default per Region, shared by all functions in the account.",
+    "href": "/docs/serverless/lambda-limits-concurrency#concurrency-and-throttling",
+    "label": "Lambda limits and concurrency"
+  },
+  {
+    "term": "Lambda Insights",
+    "definition": "CloudWatch feature, installed as a Lambda layer, that collects system-level metrics and cold-start diagnostics for Lambda functions.",
+    "href": "/docs/management/cloudwatch-insights#lambda-insights",
+    "label": "CloudWatch Insights"
+  },
+  {
+    "term": "Lambda@Edge",
+    "definition": "Lambda functions in Node.js or Python, created in us-east-1 and replicated to CloudFront locations, that run on viewer and origin requests and responses.",
+    "href": "/docs/edge/edge-functions#lambdaedge",
+    "label": "Edge functions"
+  },
+  {
+    "term": "Landing zone",
+    "definition": "The multi-account environment AWS Control Tower builds, with a log archive account, an audit account and baseline controls.",
+    "href": "/docs/identity/control-tower#how-it-works",
+    "label": "AWS Control Tower"
+  },
+  {
+    "term": "Launch template",
+    "definition": "A versioned template of instance settings (AMI, type, user data, security groups, IAM role and more) that Auto Scaling groups and EC2 use to launch instances.",
+    "href": "/docs/scaling/auto-scaling-groups#what-a-group-needs",
+    "label": "Auto Scaling groups"
+  },
+  {
+    "term": "Lazy loading",
+    "definition": "A caching strategy: read from the cache, and on a miss read from the database and write the result into the cache.",
+    "href": "/docs/databases/elasticache#caching-strategies",
+    "label": "Amazon ElastiCache"
+  },
+  {
+    "term": "Least privilege",
+    "definition": "Giving each identity only the permissions it needs for its job, and nothing more.",
+    "href": "/docs/identity/users-groups-policies#least-privilege",
+    "label": "Users, groups and policies"
+  },
+  {
+    "term": "Lifecycle hook",
+    "definition": "An Auto Scaling group feature that pauses an instance as it launches or terminates so custom actions can run, such as attaching a volume or taking a snapshot.",
+    "href": "/docs/architecture/highly-available-ec2#keeping-the-ebs-data",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Listener",
+    "definition": "The process on a load balancer that accepts connections on a protocol and port, with rules that send requests to target groups.",
+    "href": "/docs/scaling/elb-overview#how-it-works",
+    "label": "Elastic Load Balancing"
+  },
+  {
+    "term": "Local Zone",
+    "definition": "An extension of a Region placed in a large city, running selected services (such as EC2 and EBS) close to users for single-digit-millisecond latency.",
+    "href": "/docs/foundations/global-infrastructure#local-zones-and-wavelength-zones",
+    "label": "Global infrastructure"
+  },
+  {
+    "term": "Long polling",
+    "definition": "An SQS receive request that waits up to 20 seconds for a message to arrive, reducing empty responses and cost.",
+    "href": "/docs/integration/sqs#long-polling",
+    "label": "Amazon SQS"
+  },
+  {
+    "term": "Management account",
+    "definition": "The AWS account that creates an organization, pays its bill and manages it. SCPs don't apply to it.",
+    "href": "/docs/identity/organizations-scps",
+    "label": "AWS Organizations and SCPs"
+  },
+  {
+    "term": "Metric filter",
+    "definition": "A CloudWatch Logs filter that turns matching log events into a CloudWatch metric, so they can be graphed or alarmed on.",
+    "href": "/docs/management/cloudwatch-alarms#good-to-know",
+    "label": "CloudWatch alarms"
+  },
+  {
+    "term": "MFA",
+    "definition": "Multi-factor authentication: signing in with something the user knows (a password) and something the user has (an authenticator app or security key).",
+    "href": "/docs/identity/mfa-password-policy#mfa",
+    "label": "Root user, MFA and passwords"
+  },
+  {
+    "term": "MFA Delete",
+    "definition": "An S3 versioning setting, enabled only by the root user, that requires an MFA code to permanently delete a version or suspend versioning.",
+    "href": "/docs/s3/mfa-delete-access-logs#mfa-delete",
+    "label": "MFA Delete and access logs"
+  },
+  {
+    "term": "Microservices",
+    "definition": "An architecture where an application is made of small, independent services that each own their data and talk through APIs or messages.",
+    "href": "/docs/architecture/microservices",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Mount target",
+    "definition": "An EFS network interface with an IP address in one subnet of an AZ, through which instances in that AZ mount the file system over NFS.",
+    "href": "/docs/storage/efs#how-it-works",
+    "label": "Amazon EFS"
+  },
+  {
+    "term": "Multi-Attach",
+    "definition": "An io1/io2 EBS feature that attaches one volume to up to 16 Nitro instances in the same AZ, for clustered applications.",
+    "href": "/docs/storage/ebs-multi-attach",
+    "label": "EBS Multi-Attach"
+  },
+  {
+    "term": "Multi-AZ deployment",
+    "definition": "An RDS setup with a synchronous standby in another AZ and automatic failover behind one DNS name.",
+    "href": "/docs/databases/rds-read-replicas-multi-az#multi-az",
+    "label": "Read replicas and Multi-AZ"
+  },
+  {
+    "term": "Multi-site active/active",
+    "definition": "DR strategy where full production runs in two sites at once, giving near-zero RPO and RTO at the highest cost.",
+    "href": "/docs/dr/dr-strategies#multi-site--hot-site",
+    "label": "Disaster recovery strategies"
+  },
+  {
+    "term": "Multipart upload",
+    "definition": "Uploading one S3 object as parts in parallel; recommended above 100 MB and required above 5 GB.",
+    "href": "/docs/s3/performance#multipart-upload",
+    "label": "Performance"
+  },
+  {
+    "term": "Multiple-response question",
+    "definition": "An exam question with two or more correct answers out of five or more options; the question says how many to choose.",
+    "href": "/docs/exam-prep#answering-by-elimination",
+    "label": "Exam Prep"
+  },
+  {
+    "term": "NAT gateway",
+    "definition": "Managed NAT that gives instances in private subnets outbound-only internet access; zonal (one AZ) or Regional.",
+    "href": "/docs/vpc/nat-instance-nat-gateway#nat-gateway",
+    "label": "NAT instance and NAT gateway"
+  },
+  {
+    "term": "NAT instance",
+    "definition": "An EC2 instance in a public subnet that gives private instances outbound internet access; outdated, needs source/destination check off.",
+    "href": "/docs/vpc/nat-instance-nat-gateway#nat-instance",
+    "label": "NAT instance and NAT gateway"
+  },
+  {
+    "term": "Network ACL",
+    "definition": "A stateless firewall at the subnet level with numbered allow and deny rules evaluated in order.",
+    "href": "/docs/vpc/nacl-vs-security-groups#network-acls",
+    "label": "NACLs vs security groups"
+  },
+  {
+    "term": "Network Load Balancer",
+    "definition": "The layer 4 load balancer for TCP, UDP, TLS and QUIC: millions of requests per second, a static IP per AZ, and Elastic IP support.",
+    "href": "/docs/scaling/nlb",
+    "label": "Network Load Balancer"
+  },
+  {
+    "term": "NFS",
+    "definition": "Network File System: the protocol Linux machines use to share files over a network. EFS and FSx for OpenZFS use it.",
+    "href": "/docs/storage/efs",
+    "label": "Amazon EFS"
+  },
+  {
+    "term": "NoSQL",
+    "definition": "Databases that don't use the relational table model or SQL joins, such as key-value, document, graph and wide-column databases.",
+    "href": "/docs/databases#database-types",
+    "label": "Databases"
+  },
+  {
+    "term": "Object storage",
+    "definition": "Storage that keeps whole files as objects with a key and metadata, reached over HTTPS, scaling without limit. Amazon S3 is AWS's object storage.",
+    "href": "/docs/storage/",
+    "label": "Storage: Block & File"
+  },
+  {
+    "term": "OLAP",
+    "definition": "Online analytical processing: large analytical queries over lots of historical data, as in a data warehouse such as Redshift.",
+    "href": "/docs/databases#database-types",
+    "label": "Databases"
+  },
+  {
+    "term": "OLTP",
+    "definition": "Online transaction processing: many small, fast reads and writes with transactions, the typical workload of a relational database.",
+    "href": "/docs/databases#database-types",
+    "label": "Databases"
+  },
+  {
+    "term": "On-Demand Instance",
+    "definition": "An EC2 instance paid by the second with no commitment: the most flexible and most expensive purchasing option.",
+    "href": "/docs/compute/purchasing-options#on-demand-instances",
+    "label": "Purchasing options"
+  },
+  {
+    "term": "On-premises",
+    "definition": "Running IT in an organisation's own building or rented data center, on hardware it owns and manages, instead of in the cloud.",
+    "href": "/docs/foundations",
+    "label": "Cloud Foundations"
+  },
+  {
+    "term": "Opt-in Region",
+    "definition": "A Region launched after 20 March 2019 that is turned off for new accounts until an administrator enables it.",
+    "href": "/docs/foundations/global-infrastructure#regions",
+    "label": "Global infrastructure"
+  },
+  {
+    "term": "Organizational unit",
+    "definition": "A container for accounts (and other OUs) in AWS Organizations, used to apply policies to groups of accounts. Short form: OU.",
+    "href": "/docs/identity/organizations-scps",
+    "label": "AWS Organizations and SCPs"
+  },
+  {
+    "term": "Origin access control",
+    "definition": "OAC: lets CloudFront sign its requests to a private S3 bucket, whose bucket policy allows only that distribution; replaces the older origin access identity.",
+    "href": "/docs/edge/cloudfront#s3-as-an-origin-with-oac",
+    "label": "Amazon CloudFront"
+  },
+  {
+    "term": "PaaS",
+    "definition": "Platform as a Service: the provider runs everything up to the runtime; the customer brings the application and data. Example: AWS Elastic Beanstalk.",
+    "href": "/docs/foundations#service-models-how-much-aws-manages",
+    "label": "Cloud Foundations"
+  },
+  {
+    "term": "Partition key",
+    "definition": "The DynamoDB key attribute whose hashed value decides where an item is stored; alone or with a sort key, it forms the primary key.",
+    "href": "/docs/databases/dynamodb#tables-items-and-keys",
+    "label": "Amazon DynamoDB"
+  },
+  {
+    "term": "Password policy",
+    "definition": "Account-wide rules for IAM users' passwords: length, character types, expiry and reuse.",
+    "href": "/docs/identity/mfa-password-policy#password-policy",
+    "label": "Root user, MFA and passwords"
+  },
+  {
+    "term": "Patch Manager",
+    "definition": "Systems Manager tool that patches managed instances on demand or on a schedule and reports patch compliance.",
+    "href": "/docs/management/systems-manager#patch-manager",
+    "label": "AWS Systems Manager"
+  },
+  {
+    "term": "Permission set",
+    "definition": "In IAM Identity Center, a collection of policies that defines a level of access, assigned to users or groups for chosen accounts.",
+    "href": "/docs/identity/iam-identity-center#permission-sets-and-assignments",
+    "label": "IAM Identity Center"
+  },
+  {
+    "term": "Permissions boundary",
+    "definition": "A managed policy that sets the maximum permissions an IAM user or role can have. It never grants anything itself.",
+    "href": "/docs/identity/policy-conditions-evaluation#permissions-boundaries",
+    "label": "Conditions and policy evaluation"
+  },
+  {
+    "term": "Pilot light",
+    "definition": "DR strategy where the core (usually the database) runs and stays in sync in the DR site, while servers are started only on failover.",
+    "href": "/docs/dr/dr-strategies#pilot-light",
+    "label": "Disaster recovery strategies"
+  },
+  {
+    "term": "Placement group",
+    "definition": "A setting that controls how EC2 places instances on hardware: cluster (close together), spread (separate hardware) or partition (separate racks per partition).",
+    "href": "/docs/compute/placement-groups",
+    "label": "Placement groups"
+  },
+  {
+    "term": "Point-in-time recovery",
+    "definition": "Restoring a database to any second within a backup window, from continuous backups (up to 35 days for RDS, Aurora and DynamoDB).",
+    "href": "/docs/databases/backups-restore-cloning#rds-automated-backups",
+    "label": "Backups, restore and cloning"
+  },
+  {
+    "term": "POSIX",
+    "definition": "The standard Unix/Linux file system behaviour (permissions, owners, file locking) that EFS and FSx for Lustre provide.",
+    "href": "/docs/storage/efs",
+    "label": "Amazon EFS"
+  },
+  {
+    "term": "Presigned URL",
+    "definition": "A time-limited URL, signed with someone's credentials, that lets anyone holding it GET or PUT one object in a private bucket.",
+    "href": "/docs/s3/presigned-urls",
+    "label": "Presigned URLs"
+  },
+  {
+    "term": "Private hosted zone",
+    "definition": "A Route 53 hosted zone whose records are answered only inside the VPCs associated with it.",
+    "href": "/docs/edge/route53-records-zones#hosted-zones",
+    "label": "Records and hosted zones"
+  },
+  {
+    "term": "Private IP address",
+    "definition": "An address that identifies a machine only inside a private network, such as a VPC. It stays with an EC2 instance until it's terminated.",
+    "href": "/docs/compute/ip-addressing#private-vs-public-ip-addresses",
+    "label": "IP addressing"
+  },
+  {
+    "term": "Provisioned concurrency",
+    "definition": "Lambda execution environments initialized in advance, so requests have no cold start; paid.",
+    "href": "/docs/serverless/lambda-limits-concurrency#cold-starts-and-provisioned-concurrency",
+    "label": "Lambda limits and concurrency"
+  },
+  {
+    "term": "Public IP address",
+    "definition": "An address reachable from the internet, unique worldwide. An auto-assigned EC2 public IPv4 changes when the instance stops and starts.",
+    "href": "/docs/compute/ip-addressing#private-vs-public-ip-addresses",
+    "label": "IP addressing"
+  },
+  {
+    "term": "RCP",
+    "definition": "Resource control policy: an AWS Organizations policy that sets the maximum permissions on resources in member accounts, whoever calls.",
+    "href": "/docs/identity/organizations-scps#resource-control-policies-rcps",
+    "label": "AWS Organizations and SCPs"
+  },
+  {
+    "term": "RDS event notification",
+    "definition": "A notification about an RDS DB instance itself (created, stopped, failed over, snapshot), sent to SNS or EventBridge; not about the data.",
+    "href": "/docs/serverless/lambda-networking#rds-event-notifications",
+    "label": "Lambda networking and RDS"
+  },
+  {
+    "term": "RDS Proxy",
+    "definition": "A managed database proxy that pools and shares connections to RDS and Aurora, speeds up failover and can enforce IAM authentication.",
+    "href": "/docs/databases/rds-security-proxy#rds-proxy",
+    "label": "Security and RDS Proxy"
+  },
+  {
+    "term": "Read replica",
+    "definition": "A read-only, asynchronously updated copy of an RDS database with its own endpoint, used to scale reads.",
+    "href": "/docs/databases/rds-read-replicas-multi-az#read-replicas",
+    "label": "Read replicas and Multi-AZ"
+  },
+  {
+    "term": "Reader endpoint",
+    "definition": "The Aurora endpoint that balances connections across the cluster's replicas, for read-only queries.",
+    "href": "/docs/databases/aurora#endpoints",
+    "label": "Amazon Aurora"
+  },
+  {
+    "term": "Recycle Bin",
+    "definition": "A feature that keeps deleted EBS snapshots, EBS-backed AMIs and EBS volumes for a set time so they can be recovered.",
+    "href": "/docs/storage/ebs-snapshots#recycle-bin",
+    "label": "EBS snapshots"
+  },
+  {
+    "term": "Redshift Spectrum",
+    "definition": "Redshift feature that queries data in S3 without loading it, using thousands of Spectrum nodes; it needs a Redshift cluster or Serverless workgroup.",
+    "href": "/docs/analytics/redshift#redshift-spectrum",
+    "label": "Amazon Redshift"
+  },
+  {
+    "term": "Region",
+    "definition": "A separate geographic area where AWS has a cluster of data centers, grouped into at least three Availability Zones. Most AWS resources live in one Region.",
+    "href": "/docs/foundations/global-infrastructure#regions",
+    "label": "Global infrastructure"
+  },
+  {
+    "term": "Regional edge cache",
+    "definition": "A larger CloudFront cache between the Points of Presence and the origin, holding files that aren't popular enough to stay at every PoP.",
+    "href": "/docs/foundations/global-infrastructure#edge-locations-points-of-presence",
+    "label": "Global infrastructure"
+  },
+  {
+    "term": "Requester Pays",
+    "definition": "An S3 bucket setting where the authenticated requester, not the owner, pays for requests and data transfer.",
+    "href": "/docs/s3/requester-pays",
+    "label": "Requester Pays"
+  },
+  {
+    "term": "Reserved concurrency",
+    "definition": "A Lambda setting that both caps a function's concurrency and guarantees it that capacity; free.",
+    "href": "/docs/serverless/lambda-limits-concurrency#concurrency-and-throttling",
+    "label": "Lambda limits and concurrency"
+  },
+  {
+    "term": "Reserved Instance",
+    "definition": "A 1- or 3-year commitment to an instance configuration (type, Region, tenancy, OS) in exchange for up to 72% off. A billing discount, not a server.",
+    "href": "/docs/compute/purchasing-options#reserved-instances-ris",
+    "label": "Purchasing options"
+  },
+  {
+    "term": "Resolver endpoint",
+    "definition": "A Route 53 VPC Resolver network interface for hybrid DNS: inbound lets on-premises resolvers query AWS names, outbound forwards VPC queries to on-premises resolvers.",
+    "href": "/docs/edge/route53-registrar-hybrid-dns#resolver-endpoints",
+    "label": "Registrar and hybrid DNS"
+  },
+  {
+    "term": "Resource-based policy",
+    "definition": "A policy attached to a resource, such as an S3 bucket policy, with a Principal saying who may use it.",
+    "href": "/docs/identity/roles-vs-resource-policies",
+    "label": "Roles vs resource-based policies"
+  },
+  {
+    "term": "Root user",
+    "definition": "The identity created with an AWS account, signed in with its email address, with full access that IAM policies can't limit.",
+    "href": "/docs/identity/mfa-password-policy#the-root-user",
+    "label": "Root user, MFA and passwords"
+  },
+  {
+    "term": "Route 53 health check",
+    "definition": "A regular test of an endpoint, other health checks or a CloudWatch alarm; linked to records, it gives automated DNS failover.",
+    "href": "/docs/edge/route53-health-checks",
+    "label": "Health checks"
+  },
+  {
+    "term": "Route table",
+    "definition": "A set of routes deciding where traffic from the associated subnets goes, such as local, an internet gateway or a NAT gateway.",
+    "href": "/docs/vpc/internet-gateway-route-tables#route-tables",
+    "label": "Internet gateway and route tables"
+  },
+  {
+    "term": "Routing policy",
+    "definition": "How Route 53 chooses its answer to a DNS query: simple, weighted, latency, failover, geolocation, geoproximity, IP-based or multivalue answer.",
+    "href": "/docs/edge/route53-routing-policies",
+    "label": "Routing policies"
+  },
+  {
+    "term": "RPO",
+    "definition": "Recovery Point Objective: how much data the business can afford to lose, measured as the time between the last good copy and the disaster.",
+    "href": "/docs/dr/#rpo-and-rto",
+    "label": "Disaster Recovery & Backup"
+  },
+  {
+    "term": "RTO",
+    "definition": "Recovery Time Objective: how long the business can afford to be down, from the disaster until the workload is back online.",
+    "href": "/docs/dr/#rpo-and-rto",
+    "label": "Disaster Recovery & Backup"
+  },
+  {
+    "term": "Run Command",
+    "definition": "Systems Manager tool that runs a document or command on many managed instances at once, without SSH.",
+    "href": "/docs/management/systems-manager#run-command",
+    "label": "AWS Systems Manager"
+  },
+  {
+    "term": "S3 Access Point",
+    "definition": "A named entry point to an S3 bucket with its own DNS name, policy and network origin (internet or VPC).",
+    "href": "/docs/s3/access-points-object-lambda#s3-access-points",
+    "label": "Access Points and Object Lambda"
+  },
+  {
+    "term": "S3 Batch Operations",
+    "definition": "Runs one operation (copy, tag, encrypt, restore, invoke Lambda…) on millions of existing objects from a manifest, with retries and a report.",
+    "href": "/docs/s3/batch-operations-storage-lens#s3-batch-operations",
+    "label": "Batch Operations and Storage Lens"
+  },
+  {
+    "term": "S3 bucket",
+    "definition": "A Regional container for S3 objects; its name is unique worldwide, or within the account regional namespace.",
+    "href": "/docs/s3#buckets",
+    "label": "Amazon S3"
+  },
+  {
+    "term": "S3 event notification",
+    "definition": "A message S3 sends to SNS, SQS, Lambda or EventBridge when objects are created, deleted, restored or replicated.",
+    "href": "/docs/s3/event-notifications",
+    "label": "Event notifications"
+  },
+  {
+    "term": "S3 Express One Zone",
+    "definition": "A single-AZ S3 storage class in directory buckets, with single-digit millisecond latency and very high request rates.",
+    "href": "/docs/s3/storage-classes#s3-express-one-zone",
+    "label": "Storage classes"
+  },
+  {
+    "term": "S3 Glacier",
+    "definition": "The S3 archive storage classes: Glacier Instant Retrieval (milliseconds), Glacier Flexible Retrieval (minutes to hours) and Glacier Deep Archive (12 to 48 hours).",
+    "href": "/docs/s3/storage-classes#glacier-classes",
+    "label": "Storage classes"
+  },
+  {
+    "term": "S3 Intelligent-Tiering",
+    "definition": "A storage class that moves each object between access tiers automatically based on use, for a small monitoring fee and no retrieval fees.",
+    "href": "/docs/s3/storage-classes#s3-intelligent-tiering",
+    "label": "Storage classes"
+  },
+  {
+    "term": "S3 lifecycle rule",
+    "definition": "A rule that transitions objects to cheaper storage classes or expires (deletes) them after a number of days.",
+    "href": "/docs/s3/lifecycle-rules",
+    "label": "Lifecycle rules"
+  },
+  {
+    "term": "S3 Object Lock",
+    "definition": "Write-once-read-many protection for object versions, with compliance or governance retention and legal holds.",
+    "href": "/docs/s3/object-lock-vault-lock#s3-object-lock",
+    "label": "Object Lock and Vault Lock"
+  },
+  {
+    "term": "S3 prefix",
+    "definition": "The part of an object key before the object name, such as photos/2026/; S3 has no real folders, and request rates scale per prefix.",
+    "href": "/docs/s3#objects-and-keys",
+    "label": "Amazon S3"
+  },
+  {
+    "term": "S3 Replication",
+    "definition": "Automatic, asynchronous copying of new objects to another bucket in another Region (CRR) or the same Region (SRR); needs versioning on both.",
+    "href": "/docs/s3/versioning-replication#replication",
+    "label": "Versioning and replication"
+  },
+  {
+    "term": "S3 server access logs",
+    "definition": "Records of every request to a bucket, allowed or denied, written to another bucket in the same Region.",
+    "href": "/docs/s3/mfa-delete-access-logs#s3-server-access-logs",
+    "label": "MFA Delete and access logs"
+  },
+  {
+    "term": "S3 Standard-IA",
+    "definition": "S3 Standard-Infrequent Access: cheaper storage in several AZs for data read rarely but needed immediately, with a retrieval fee and a 30-day minimum.",
+    "href": "/docs/s3/storage-classes#infrequent-access-classes",
+    "label": "Storage classes"
+  },
+  {
+    "term": "S3 Storage Lens",
+    "definition": "Organization-wide S3 usage and activity metrics, dashboards and recommendations; free metrics kept 14 days, advanced 15 months.",
+    "href": "/docs/s3/batch-operations-storage-lens#s3-storage-lens",
+    "label": "Batch Operations and Storage Lens"
+  },
+  {
+    "term": "S3 Transfer Acceleration",
+    "definition": "Faster long-distance transfers to a bucket through the nearest CloudFront edge location and the AWS network.",
+    "href": "/docs/s3/performance#s3-transfer-acceleration",
+    "label": "Performance"
+  },
+  {
+    "term": "S3 Versioning",
+    "definition": "Keeping every version of every object in a bucket, so overwrites and deletes can be undone; deletes add a delete marker.",
+    "href": "/docs/s3/versioning-replication#versioning",
+    "label": "Versioning and replication"
+  },
+  {
+    "term": "SaaS",
+    "definition": "Software as a Service: a complete product run by the provider; the customer only uses it and supplies the data. Example: Amazon Rekognition.",
+    "href": "/docs/foundations#service-models-how-much-aws-manages",
+    "label": "Cloud Foundations"
+  },
+  {
+    "term": "Savings Plans",
+    "definition": "A 1- or 3-year commitment to spend an amount per hour on compute, for up to 66% off (Compute Savings Plans) or 72% off (EC2 Instance Savings Plans).",
+    "href": "/docs/compute/purchasing-options#savings-plans",
+    "label": "Purchasing options"
+  },
+  {
+    "term": "Scalability",
+    "definition": "A system's ability to handle more load by adapting: vertically (a bigger instance) or horizontally (more instances).",
+    "href": "/docs/scaling/#scalability-and-high-availability",
+    "label": "Load Balancing & Auto Scaling"
+  },
+  {
+    "term": "Scaled score",
+    "definition": "How AWS reports exam results: a number from 100 to 1,000, adjusted for the difficulty of the questions received; 720 passes an associate exam.",
+    "href": "/docs/exam-prep#how-the-exam-works",
+    "label": "Exam Prep"
+  },
+  {
+    "term": "SCP",
+    "definition": "Service control policy: an AWS Organizations policy that sets the maximum permissions for users and roles in member accounts. It never grants.",
+    "href": "/docs/identity/organizations-scps#service-control-policies-scps",
+    "label": "AWS Organizations and SCPs"
+  },
+  {
+    "term": "Security group",
+    "definition": "A stateful virtual firewall attached to instances' network interfaces, with allow rules for inbound and outbound traffic.",
+    "href": "/docs/compute/security-groups",
+    "label": "Security groups"
+  },
+  {
+    "term": "Serverless",
+    "definition": "Building on services with no servers to manage: code is deployed or managed services are used, billing is per use, and capacity scales by itself.",
+    "href": "/docs/serverless",
+    "label": "Serverless"
+  },
+  {
+    "term": "Serverless Application Repository",
+    "definition": "A catalogue for finding, deploying and sharing serverless applications defined with AWS SAM, publicly or within an organization.",
+    "href": "/docs/serverless/serverless-application-repository",
+    "label": "Serverless Application Repository"
+  },
+  {
+    "term": "Service quota",
+    "definition": "A limit on how much of a service an AWS account can use, such as 5 VPCs per Region. Usually per Region; many can be raised on request. Formerly called a limit.",
+    "href": "/docs/foundations/service-quotas",
+    "label": "Service quotas and throttling"
+  },
+  {
+    "term": "Service-linked role",
+    "definition": "An IAM role created and owned by an AWS service, with permissions the service defines.",
+    "href": "/docs/identity/roles-and-sts#roles-for-aws-services",
+    "label": "Roles and STS"
+  },
+  {
+    "term": "Session Manager",
+    "definition": "A Systems Manager feature that opens a shell on an instance through the SSM Agent, with no inbound port, SSH keys or public IP, controlled and logged by IAM.",
+    "href": "/docs/compute/connecting-to-ec2#session-manager",
+    "label": "Connecting to EC2"
+  },
+  {
+    "term": "Shared responsibility model",
+    "definition": "The split of security duties: AWS secures the cloud itself (hardware, facilities, managed software); the customer secures what they put in it (data, access, configuration).",
+    "href": "/docs/foundations/shared-responsibility",
+    "label": "Shared responsibility model"
+  },
+  {
+    "term": "SMB",
+    "definition": "Server Message Block: the protocol Windows uses for file shares. FSx for Windows File Server and FSx for NetApp ONTAP support it.",
+    "href": "/docs/storage/fsx#fsx-for-windows-file-server",
+    "label": "Amazon FSx"
+  },
+  {
+    "term": "SNI",
+    "definition": "Server Name Indication: the client names the website it wants in the TLS handshake, so one load balancer can serve many certificates. Works on ALB, NLB and CloudFront, not CLB.",
+    "href": "/docs/scaling/ssl-tls-sni#server-name-indication-sni",
+    "label": "SSL/TLS, SNI and draining"
+  },
+  {
+    "term": "SNS filter policy",
+    "definition": "A JSON policy on an SNS subscription that delivers only messages whose attributes or body match it.",
+    "href": "/docs/integration/sns-fan-out#message-filtering",
+    "label": "SNS fan-out and filtering"
+  },
+  {
+    "term": "Sort key",
+    "definition": "The second part of a DynamoDB composite primary key; items with the same partition key are stored sorted by it.",
+    "href": "/docs/databases/dynamodb#tables-items-and-keys",
+    "label": "Amazon DynamoDB"
+  },
+  {
+    "term": "SPICE",
+    "definition": "Super-fast, Parallel, In-memory Calculation Engine: the in-memory store QuickSight uses for imported data.",
+    "href": "/docs/analytics/quicksight",
+    "label": "Amazon QuickSight"
+  },
+  {
+    "term": "Spot Instance",
+    "definition": "An EC2 instance on spare capacity at up to 90% off, which AWS can interrupt with a 2-minute warning when it needs the capacity back.",
+    "href": "/docs/compute/spot-instances",
+    "label": "Spot Instances"
+  },
+  {
+    "term": "SSM Automation",
+    "definition": "Systems Manager tool that runs runbooks for routine tasks such as restarting instances, creating AMIs or remediating Config findings.",
+    "href": "/docs/management/systems-manager#automation",
+    "label": "AWS Systems Manager"
+  },
+  {
+    "term": "SSM Parameter Store",
+    "definition": "Systems Manager feature for storing configuration and secrets in a hierarchy, optionally encrypted with KMS (SecureString).",
+    "href": "/docs/security/ssm-parameter-store",
+    "label": "SSM Parameter Store"
+  },
+  {
+    "term": "SSML",
+    "definition": "Speech Synthesis Markup Language: tags that tell Polly how to say text, such as emphasis, pauses, whispering or phonetic pronunciation.",
+    "href": "/docs/ml/speech-language#lexicons-and-ssml",
+    "label": "Transcribe, Polly, Translate and Comprehend"
+  },
+  {
+    "term": "Stateless application",
+    "definition": "An application that keeps no client data between requests on its servers, so any server can handle any request and the fleet scales freely.",
+    "href": "/docs/architecture/stateless-web-app",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Sticky sessions",
+    "definition": "Load balancer session affinity: the same client keeps reaching the same target, using a cookie (ALB, CLB) or the source IP (NLB).",
+    "href": "/docs/scaling/sticky-sessions-cross-zone",
+    "label": "Sticky sessions and cross-zone"
+  },
+  {
+    "term": "Subnet",
+    "definition": "A range of IP addresses inside a VPC, tied to one Availability Zone; public if its route table points to an internet gateway.",
+    "href": "/docs/vpc/vpc-and-subnets#subnets",
+    "label": "VPC and subnets"
+  },
+  {
+    "term": "Tag policy",
+    "definition": "An AWS Organizations policy that defines allowed tag keys and values and can enforce them.",
+    "href": "/docs/identity/organizations-scps#tag-policies-and-other-policy-types",
+    "label": "AWS Organizations and SCPs"
+  },
+  {
+    "term": "Target group",
+    "definition": "A set of targets (instances, IP addresses, Lambda functions or an ALB) with the protocol, port and health check a load balancer uses to reach them.",
+    "href": "/docs/scaling/elb-overview#how-it-works",
+    "label": "Elastic Load Balancing"
+  },
+  {
+    "term": "Target tracking scaling",
+    "definition": "An Auto Scaling policy that keeps a metric, such as average CPU or requests per target, near a target value by adding and removing instances.",
+    "href": "/docs/scaling/scaling-policies#dynamic-scaling",
+    "label": "Scaling policies"
+  },
+  {
+    "term": "Three-tier architecture",
+    "definition": "An application split into a web tier (load balancer), an application tier (servers) and a data tier (databases and caches), each in its own subnets.",
+    "href": "/docs/architecture/wordpress#the-typical-3-tier-architecture",
+    "label": "Architecture Patterns"
+  },
+  {
+    "term": "Throttling",
+    "definition": "When a service rejects API requests because they arrive faster than the account's rate quota allows. Errors include ThrottlingException, RequestLimitExceeded and HTTP 429.",
+    "href": "/docs/foundations/service-quotas#throttling",
+    "label": "Service quotas and throttling"
+  },
+  {
+    "term": "Throughput",
+    "definition": "How much data a disk or file system moves per second, in MiB/s or GiB/s. Key for big sequential reads such as logs and video.",
+    "href": "/docs/storage/ebs-volume-types",
+    "label": "EBS volume types"
+  },
+  {
+    "term": "Time to live (TTL)",
+    "definition": "A DynamoDB setting that deletes items after the epoch timestamp in a chosen attribute, at no cost; also used for cache entries.",
+    "href": "/docs/databases/dynamodb-advanced#time-to-live-ttl",
+    "label": "DynamoDB advanced"
+  },
+  {
+    "term": "Token bucket",
+    "definition": "A rate-limiting method: each request takes a token from a bucket that refills at a steady rate, allowing short bursts but capping the average rate.",
+    "href": "/docs/foundations/service-quotas#throttling",
+    "label": "Service quotas and throttling"
+  },
+  {
+    "term": "Traffic Mirroring",
+    "definition": "Copies the packets of source ENIs to an ENI, NLB or Gateway Load Balancer for inspection by security appliances.",
+    "href": "/docs/vpc/flow-logs-traffic-mirroring#traffic-mirroring",
+    "label": "VPC Flow Logs and Traffic Mirroring"
+  },
+  {
+    "term": "Trust policy",
+    "definition": "The resource-based policy on an IAM role that says which principals may assume it.",
+    "href": "/docs/identity/roles-and-sts#two-policies-on-every-role",
+    "label": "Roles and STS"
+  },
+  {
+    "term": "User data",
+    "definition": "A script passed to an EC2 instance at launch that runs as root on its first start, used to install software and configure it (bootstrapping).",
+    "href": "/docs/compute/ec2-basics#user-data-bootstrapping-an-instance",
+    "label": "EC2 basics"
+  },
+  {
+    "term": "User pool",
+    "definition": "The Cognito user directory and sign-in service for an app; it issues JWT tokens after sign-in.",
+    "href": "/docs/identity/cognito#cognito-user-pools",
+    "label": "Amazon Cognito"
+  },
+  {
+    "term": "Visibility timeout",
+    "definition": "How long an SQS message stays hidden from other consumers after one receives it (30 seconds by default); if not deleted in time, it reappears.",
+    "href": "/docs/integration/sqs#visibility-timeout",
+    "label": "Amazon SQS"
+  },
+  {
+    "term": "VM Import/Export",
+    "definition": "Imports VM images from VMware, Hyper-V and other hypervisors into EC2 as AMIs, and exports EC2 instances back as VMs.",
+    "href": "/docs/migration/#on-premises-strategy-with-aws",
+    "label": "Migration & Transfer"
+  },
+  {
+    "term": "VPC endpoint",
+    "definition": "Private access from a VPC to AWS services without an internet gateway or NAT: interface endpoints (ENI) or gateway endpoints (S3, DynamoDB).",
+    "href": "/docs/vpc/vpc-endpoints-privatelink",
+    "label": "VPC endpoints and PrivateLink"
+  },
+  {
+    "term": "VPC Flow Logs",
+    "definition": "Records metadata about IP traffic (addresses, ports, ACCEPT or REJECT) at the VPC, subnet or ENI level, sent to S3, CloudWatch Logs or Firehose.",
+    "href": "/docs/vpc/flow-logs-traffic-mirroring",
+    "label": "VPC Flow Logs and Traffic Mirroring"
+  },
+  {
+    "term": "VPC peering",
+    "definition": "A private, non-transitive connection between two VPCs with non-overlapping CIDRs, in the same or different accounts and Regions.",
+    "href": "/docs/vpc/vpc-peering",
+    "label": "VPC peering"
+  },
+  {
+    "term": "Warm pool",
+    "definition": "Pre-initialised instances (stopped, hibernated or running) kept next to an Auto Scaling group so scale-out is fast for apps with long boot times.",
+    "href": "/docs/scaling/scaling-policies#warm-pools",
+    "label": "Scaling policies"
+  },
+  {
+    "term": "Warm standby",
+    "definition": "DR strategy where a full copy of the system runs at minimum size in the DR site and scales up on failover.",
+    "href": "/docs/dr/dr-strategies#warm-standby",
+    "label": "Disaster recovery strategies"
+  },
+  {
+    "term": "Wavelength Zone",
+    "definition": "AWS compute and storage placed inside a telecom carrier's 5G network, for apps that need very low latency to mobile devices.",
+    "href": "/docs/foundations/global-infrastructure#local-zones-and-wavelength-zones",
+    "label": "Global infrastructure"
+  },
+  {
+    "term": "Write-through",
+    "definition": "A caching strategy: every write to the database also updates the cache, so cached data is never stale.",
+    "href": "/docs/databases/elasticache#caching-strategies",
+    "label": "Amazon ElastiCache"
   }
 ]

@@ -1,0 +1,176 @@
+---
+title: The SAA-C03 exam
+description: Exam format and scoring, the four domains and their tasks, which notes cover each task, what the course doesn't cover, and how AWS keeps the exam current.
+icon: ClipboardCheck
+---
+
+## What the exam tests
+
+The SAA-C03 exam checks the ability to **design** solutions on AWS that follow the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html). In practice, most questions describe a company, its problem and a few constraints (cost, speed, security, effort), then ask for the best design.
+
+AWS aims the exam at people with about a year of hands-on experience. The labs in this handbook can make up for that: each one shows how the services behave, which is what the scenario questions test.
+
+## Format and scoring
+
+| Item | Detail |
+| --- | --- |
+| Questions | 65: 50 scored, 15 unscored (not marked as such) |
+| Time | 130 minutes |
+| Passing score | 720 out of 1,000 |
+| Price | 150 USD |
+| Valid for | 3 years |
+
+- **Two question types.** *Multiple choice* has one right answer out of four. *Multiple response* has two or more right answers out of five or more.
+- **Answer every question.** There's no penalty for guessing, and a blank answer counts as wrong.
+- **The pass is overall, not per domain.** The scoring is compensatory: a strong domain makes up for a weak one.
+- **Where:** a Pearson VUE test centre, or online with a remote proctor.
+- **Short names:** questions say *Amazon SNS*, not *Amazon Simple Notification Service*. The exam's Help screen lists the full names.
+- **Exam day:** booking, timing, results and retakes are on the [Exam Prep](/docs/exam-prep#how-the-exam-works) page.
+
+<Callout type="idea" title="Exam tip" icon="GraduationCap" color="purple">
+Wrong answers (AWS calls them *distractors*) are written to look right to someone with incomplete knowledge. They often name a real service that solves a *different* problem. When two answers both work, the question's constraint decides: "least operational overhead", "most cost-effective", "fastest to implement".
+</Callout>
+
+## The four domains
+
+<figure>
+
+![SAA-C03 domain weights: Secure 30%, Resilient 26%, High-Performing 24%, Cost-Optimized 20%](/diagrams/exam-domain-weights.light.svg)
+![SAA-C03 domain weights: Secure 30%, Resilient 26%, High-Performing 24%, Cost-Optimized 20%](/diagrams/exam-domain-weights.dark.svg)
+
+<figcaption>Share of scored questions per domain.</figcaption>
+</figure>
+
+Security is the biggest domain at 30%, about 15 of the 50 scored questions. Resilience is next at 26%, then performance at 24% and cost at 20%. Many questions touch two domains at once, such as "the most cost-effective *highly available* design".
+
+Each domain is split into task statements. Below, each task is summed up with the groups of notes that cover it. Group links are added as each group is written.
+
+### Domain 1: Design Secure Architectures
+
+**1.1 Secure access to AWS resources**
+- IAM users, groups, roles and policies; the root user and MFA; STS and cross-account roles; resource policies.
+- Many accounts: Organizations, SCPs, Control Tower; Identity Center and directory federation.
+- The global infrastructure and the shared responsibility model.
+- *Notes:* [Identity & Access](/docs/identity), [Cloud Foundations](/docs/foundations).
+
+**1.2 Secure workloads and applications**
+- Security groups, network ACLs, route tables, NAT gateways; public and private subnets.
+- VPN and Direct Connect for links to and from AWS.
+- Shield, WAF, Secrets Manager, Cognito, GuardDuty, Macie; threats such as DDoS and SQL injection.
+- *Notes:* [Networking: Amazon VPC](/docs/vpc) ([NACLs](/docs/vpc/nacl-vs-security-groups), [endpoints](/docs/vpc/vpc-endpoints-privatelink), [Network Firewall](/docs/vpc/network-firewall)), [Security groups](/docs/compute/security-groups), [Security & Encryption](/docs/security) ([WAF and Shield](/docs/security/waf-shield-firewall-manager), [GuardDuty](/docs/security/guardduty-inspector-macie)), [Identity & Access](/docs/identity).
+
+**1.3 Data security controls**
+- Encryption at rest (KMS) and in transit (ACM, TLS); key policies and rotation.
+- Backups and replication; data lifecycle, retention and classification; compliance.
+- *Notes:* [Security & Encryption](/docs/security) ([KMS](/docs/security/kms), [Secrets Manager](/docs/security/secrets-manager), [ACM](/docs/security/acm)), [EBS encryption](/docs/storage/ebs-encryption), [EBS snapshots](/docs/storage/ebs-snapshots), [Amazon S3](/docs/s3) ([encryption](/docs/s3/encryption), [Object Lock](/docs/s3/object-lock-vault-lock), [replication](/docs/s3/versioning-replication#replication)), [Disaster Recovery & Backup](/docs/dr) ([AWS Backup](/docs/dr/aws-backup)).
+
+### Domain 2: Design Resilient Architectures
+
+**2.1 Scalable, loosely coupled architectures**
+- API Gateway; SQS, SNS, EventBridge, Step Functions; event-driven and microservice designs.
+- Stateless vs stateful; horizontal vs vertical scaling; caching; CDNs.
+- Containers (ECS, EKS, Fargate), Lambda, read replicas, storage types.
+- *Notes:* [Application Integration](/docs/integration) ([SQS](/docs/integration/sqs), [SNS](/docs/integration/sns), [EventBridge](/docs/integration/eventbridge), [Step Functions](/docs/integration/step-functions)), [Serverless](/docs/serverless) ([Lambda](/docs/serverless/lambda), [API Gateway](/docs/serverless/api-gateway)), [Containers](/docs/containers) ([ECS](/docs/containers/ecs), [EKS](/docs/containers/eks)), [Load Balancing & Auto Scaling](/docs/scaling), [read replicas](/docs/databases/rds-read-replicas-multi-az), [Architecture Patterns](/docs/architecture).
+
+**2.2 Highly available and fault-tolerant architectures**
+- AZs, Regions and Route 53; failover; DR strategies with RPO and RTO.
+- Immutable infrastructure; RDS Proxy; durability and replication; [X-Ray](/docs/management/x-ray).
+- Service quotas and throttling, including in a standby environment.
+- *Notes:* [Disaster Recovery & Backup](/docs/dr) ([DR strategies](/docs/dr/dr-strategies)), [DNS & Content Delivery](/docs/edge) ([failover routing](/docs/edge/route53-routing-policies#failover-active-passive), [health checks](/docs/edge/route53-health-checks)), [Databases](/docs/databases) ([RDS Proxy](/docs/databases/rds-security-proxy#rds-proxy), [Multi-AZ](/docs/databases/rds-read-replicas-multi-az#multi-az)), [Service quotas](/docs/foundations/service-quotas), [Monitoring & Governance](/docs/management) ([CloudWatch alarms](/docs/management/cloudwatch-alarms), [X-Ray](/docs/management/x-ray)).
+
+### Domain 3: Design High-Performing Architectures
+
+**3.1 Storage:** S3, EFS and EBS; object vs file vs block; hybrid storage; storage that meets performance and growth needs.
+*Notes:* [Storage: Block & File](/docs/storage), [Amazon S3](/docs/s3), [Migration & Transfer](/docs/migration) ([Storage Gateway](/docs/migration/storage-gateway)).
+
+**3.2 Compute:** EC2 instance types, Auto Scaling, Batch, EMR, Fargate, Lambda memory sizing; decoupling; scaling metrics.
+*Notes:* [Compute](/docs/compute), [Load Balancing & Auto Scaling](/docs/scaling), [Serverless](/docs/serverless) ([Lambda limits](/docs/serverless/lambda-limits-concurrency)), [Containers](/docs/containers) ([Fargate](/docs/containers/ecs#fargate-launch-type)), [Analytics](/docs/analytics) ([EMR](/docs/analytics/emr)).
+
+**3.3 Databases:** engines and types (relational, key-value, in-memory, serverless); capacity planning; read replicas; RDS Proxy; ElastiCache.
+*Notes:* [Databases](/docs/databases).
+
+**3.4 Networking:** CloudFront and Global Accelerator; subnet tiers, routing and IP addressing; choosing a load balancer; VPN, Direct Connect, PrivateLink.
+*Notes:* [Networking: Amazon VPC](/docs/vpc) ([subnets](/docs/vpc/vpc-and-subnets), [VPN](/docs/vpc/site-to-site-vpn), [Direct Connect](/docs/vpc/direct-connect), [PrivateLink](/docs/vpc/vpc-endpoints-privatelink)), [DNS & Content Delivery](/docs/edge) ([CloudFront](/docs/edge/cloudfront), [Global Accelerator](/docs/edge/global-accelerator)), [Load Balancing & Auto Scaling](/docs/scaling).
+
+**3.5 Data ingestion and transformation:** Athena, Lake Formation, QuickSight; Kinesis; Glue; DataSync and Storage Gateway; data lakes; EMR; CSV to Parquet.
+*Notes:* [Analytics](/docs/analytics) ([Athena](/docs/analytics/athena), [Glue](/docs/analytics/glue), [Lake Formation](/docs/analytics/lake-formation), [QuickSight](/docs/analytics/quicksight), [EMR](/docs/analytics/emr)), [Application Integration](/docs/integration) ([Kinesis and Firehose](/docs/integration/kinesis)), [Migration & Transfer](/docs/migration) ([DataSync](/docs/migration/datasync), [Storage Gateway](/docs/migration/storage-gateway)).
+
+### Domain 4: Design Cost-Optimized Architectures
+
+**4.1 Storage costs:** S3 storage classes and lifecycle; Requester Pays; EBS volume types; FSx and EFS; backup strategy; the cheapest way to move data in.
+*Notes:* [Amazon S3](/docs/s3) ([storage classes](/docs/s3/storage-classes), [lifecycle rules](/docs/s3/lifecycle-rules), [Requester Pays](/docs/s3/requester-pays)), [Storage: Block & File](/docs/storage), [Migration & Transfer](/docs/migration) ([large data transfers](/docs/migration/large-data-transfer)), [Cost Management](/docs/cost).
+
+**4.2 Compute costs:** On-Demand, Reserved, Savings Plans, Spot; instance families and sizes; ALB vs NLB vs GWLB; hibernation; Outposts and Snowball Edge; Lambda vs EC2 vs Fargate.
+*Notes:* [Compute](/docs/compute), [Load Balancing & Auto Scaling](/docs/scaling), [Serverless](/docs/serverless) ([Lambda pricing](/docs/serverless/lambda#pricing)), [Cost Management](/docs/cost).
+
+**4.3 Database costs:** DynamoDB vs RDS; serverless options; capacity units; snapshot and retention policies; MySQL vs PostgreSQL; time-series and columnar formats; schema migration.
+*Notes:* [Databases](/docs/databases), [Migration & Transfer](/docs/migration) ([DMS and SCT](/docs/migration/dms-sct)).
+
+**4.4 Network costs:** NAT gateway vs NAT instance, shared or one per AZ; Direct Connect vs VPN vs internet; transfer between AZs and Regions; VPC endpoints; Transit Gateway vs peering; CDNs; throttling.
+*Notes:* [Networking: Amazon VPC](/docs/vpc) ([networking costs](/docs/vpc/networking-costs), [NAT gateways](/docs/vpc/nat-instance-nat-gateway), [Transit Gateway](/docs/vpc/transit-gateway)), [DNS & Content Delivery](/docs/edge), [Cost Management](/docs/cost).
+
+Every domain also lists the cost tools: AWS Cost Explorer, AWS Budgets, the Cost and Usage Report, cost allocation tags and consolidated billing. They're in the [Cost Management](/docs/cost) group.
+
+## What the course doesn't cover
+
+The course covers nearly all of the exam. These topics are in the exam guide but missing from the slides, or only named there. The notes add them from the AWS documentation, in the group shown:
+
+- **Cloud Foundations:** the [shared responsibility model](/docs/foundations/shared-responsibility), [service quotas and throttling](/docs/foundations/service-quotas), [Local Zones and Wavelength Zones](/docs/foundations/global-infrastructure#local-zones-and-wavelength-zones).
+- **[Identity & Access](/docs/identity):** [AWS STS, role switching and cross-account access](/docs/identity/roles-and-sts) in depth; [AWS Resource Access Manager (RAM)](/docs/identity/ram).
+- **[Compute](/docs/compute):** [AWS Compute Optimizer](/docs/compute/compute-optimizer); [Local Zones and Wavelength for compute](/docs/compute/hybrid-edge-compute).
+- **[Load Balancing & Auto Scaling](/docs/scaling):** [warm pools](/docs/scaling/scaling-policies#warm-pools), [instance refresh](/docs/scaling/scaling-policies#instance-refresh), and [AWS Auto Scaling](/docs/scaling/scaling-policies#aws-auto-scaling-and-application-auto-scaling) (scaling plans).
+- **[Containers](/docs/containers):** [ECS Anywhere, EKS Anywhere and EKS Distro](/docs/containers/eks#running-containers-outside-aws-regions).
+- **[Serverless](/docs/serverless):** [AWS Serverless Application Repository](/docs/serverless/serverless-application-repository), [AWS Device Farm](/docs/serverless/amplify#aws-device-farm).
+- **[Analytics](/docs/analytics):** [AWS Data Exchange, AWS Data Pipeline and Kinesis Video Streams](/docs/analytics/data-exchange-data-pipeline).
+- **[Monitoring & Governance](/docs/management):** [AWS X-Ray](/docs/management/x-ray), [AWS Health Dashboard](/docs/management/health-dashboard), [Service Catalog, Proton and License Manager](/docs/management/service-catalog-proton-license-manager), [Managed Grafana and Managed Service for Prometheus](/docs/management/managed-grafana-prometheus).
+- **[Security & Encryption](/docs/security):** [Amazon Detective, AWS Security Hub and AWS Artifact](/docs/security/detective-security-hub-artifact).
+- **[Networking: Amazon VPC](/docs/vpc):** [AWS Client VPN](/docs/vpc/site-to-site-vpn#aws-client-vpn).
+- **[Migration & Transfer](/docs/migration):** [migration strategies (the 7 Rs)](/docs/migration#the-7-rs-of-migration).
+- **[Cost Management](/docs/cost):** [AWS Budgets, the Cost and Usage Report and cost allocation tags](/docs/cost/budgets-cur-tags).
+- **Architecture Patterns:** [immutable infrastructure](/docs/architecture/immutable-infrastructure).
+
+It also works the other way. The course covers a few services the current in-scope list doesn't name: Amazon Timestream, Amazon SES, Amazon Pinpoint, Amazon Kendra, Amazon Connect, AWS Migration Hub and AWS Trusted Advisor. Amazon Personalize is on the **out-of-scope** list. The notes still cover them, marked with a *Not on the exam list* box.
+
+<Callout type="info" title="Which version of the guide">
+These notes use the online exam guide (version 1.1, 29 October 2026). An older PDF of the guide still lists Amazon Kendra, Amazon Forecast, Amazon Fraud Detector, Amazon QLDB, AWS AppSync, Amazon Pinpoint, AWS Trusted Advisor, AWS Migration Hub and AWS Audit Manager as in scope. The online list has dropped them, and version 1.1 also removed Amazon Elastic Transcoder.
+</Callout>
+
+## Out of scope
+
+AWS lists services that won't be tested. The most useful ones to know, because they show up as wrong answers or in other courses:
+
+- **Developer tools:** AWS CDK, CloudShell, CodeArtifact, CodeBuild, CodeCommit, CodeDeploy, Fault Injection Service, the AWS SDKs and tools.
+- **Compute:** Amazon Lightsail.
+- **Machine learning:** Amazon Personalize, deep learning AMIs and containers, AWS Inferentia, HealthLake.
+- **Media:** the AWS Elemental services, Amazon IVS.
+- **Other:** all IoT services, Amazon MWAA, Amazon Location Service, GameLift, AWS Cloud Map, Migration Evaluator, Amazon Braket, AWS Ground Station.
+
+Out of scope means there won't be a question *about* the service. The labs still use the AWS CLI and CloudShell.
+
+## How current is the exam?
+
+AWS keeps the exam in step with how AWS works today. The [AWS Certification FAQ](https://aws.amazon.com/certification/faqs/) says:
+
+- **When a service or feature changes,** the certification team **replaces the exam questions affected by the change**. So the current AWS documentation is the right thing to study, and that's what these notes follow. Where the course slides are out of date, an *Updated since the slides* box gives the current fact.
+- **A new service or feature** must be generally available for **3 months** before it can appear on any exam. Very new features may not be tested yet, but learning them never makes an older answer right.
+- **Questions rotate** in and out of the exam all the time, within the exam guide.
+- **Exam guide revisions** are published **at least one month** before they reach the exam. The guide's *Revisions* page lists each change; version 1.1 is the current one.
+- **If a question seems affected by a change,** choose the best available answer from the options given.
+
+Two more things to keep in mind:
+
+- **15 of the 65 questions are unscored trial questions**, mixed in without any marking. If a question feels odd or out of date, it may well be one of them: answer it and move on.
+- **Practice tests from other providers** can lag behind AWS. When a practice answer disagrees with the AWS documentation, trust the documentation.
+
+<Callout type="idea" title="Exam tip" icon="GraduationCap" color="purple">
+Questions rarely depend on an exact limit that has recently changed. If one does, the answer options are written so that only one fits: pick the option that matches current AWS behaviour.
+</Callout>
+
+## AWS documentation
+
+- [SAA-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html)
+- [In-scope AWS services](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html)
+- [Out-of-scope AWS services](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-out-of-scope-services.html)
+- [Exam guide revisions](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-revisions.html)
+- [AWS Certified Solutions Architect – Associate](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
+- [AWS Certification FAQs](https://aws.amazon.com/certification/faqs/)

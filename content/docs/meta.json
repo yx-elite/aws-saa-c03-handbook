@@ -1,3 +1,32 @@
 {
-  "pages": ["---Start here---", "index", "---Notes---", "...example", "...", "---Reference---", "glossary"]
+  "pages": [
+    "---Start here---",
+    "index",
+    "exam-guide",
+    "study-path",
+    "---Notes---",
+    "foundations",
+    "identity",
+    "compute",
+    "storage",
+    "scaling",
+    "databases",
+    "s3",
+    "edge",
+    "integration",
+    "containers",
+    "serverless",
+    "analytics",
+    "ml",
+    "management",
+    "security",
+    "vpc",
+    "migration",
+    "dr",
+    "cost",
+    "architecture",
+    "exam-prep",
+    "---Reference---",
+    "glossary"
+  ]
 }
