@@ -1,0 +1,82 @@
+---
+title: Monitoring & Governance
+description: Monitoring, auditing and compliance on AWS, the difference between CloudWatch, CloudTrail and AWS Config, a load balancer example, and the map of this group.
+---
+
+## Three questions, three services
+
+Running workloads on AWS means answering three kinds of question:
+
+- **Monitoring:** is it healthy and fast? Is something about to break?
+- **Auditing:** who did what, and when?
+- **Compliance:** is every resource configured the way the organization's rules say?
+
+<figure>
+
+![CloudWatch answers how resources are performing, with metrics, logs, alarms, dashboards and events; CloudTrail answers who did what and when, recording every API call in the account; AWS Config answers what changed and whether resources are compliant, with configuration history and rules](/diagrams/mon-three-services.light.svg)
+![CloudWatch answers how resources are performing, with metrics, logs, alarms, dashboards and events; CloudTrail answers who did what and when, recording every API call in the account; AWS Config answers what changed and whether resources are compliant, with configuration history and rules](/diagrams/mon-three-services.dark.svg)
+
+<figcaption>Performance, activity and configuration.</figcaption>
+</figure>
+
+- **[CloudWatch](/docs/management/cloudwatch-metrics):**
+  - performance monitoring (metrics, CPU, network…) and dashboards;
+  - events and alerting;
+  - log aggregation and analysis.
+- **[CloudTrail](/docs/management/cloudtrail):**
+  - records API calls made within the account by everyone;
+  - trails can be defined for specific resources;
+  - a global service.
+- **[AWS Config](/docs/management/config):**
+  - records configuration changes;
+  - evaluates resources against compliance rules;
+  - gives a timeline of changes and compliance.
+
+### Example: an Elastic Load Balancer
+
+- **CloudWatch:**
+  - monitor the incoming connections metric;
+  - visualize error codes as a percentage over time;
+  - build a dashboard of the load balancer's performance.
+- **Config:**
+  - track the security group rules of the load balancer;
+  - track its configuration changes;
+  - make sure an SSL certificate is always assigned to it (a compliance rule).
+- **CloudTrail:**
+  - track **who** made changes to the load balancer, with which API calls.
+
+## In this group
+
+<Cards>
+  <Card title="CloudWatch metrics" href="/docs/management/cloudwatch-metrics" description="Metrics, dimensions, custom metrics, metric streams." />
+  <Card title="CloudWatch Logs" href="/docs/management/cloudwatch-logs" description="Log groups, Logs Insights, export, subscriptions, agents." />
+  <Card title="CloudWatch alarms" href="/docs/management/cloudwatch-alarms" description="Alarm states, targets, composite alarms, EC2 recovery." />
+  <Card title="CloudWatch Insights" href="/docs/management/cloudwatch-insights" description="Container, Lambda, Contributor and Application Insights." />
+  <Card title="AWS CloudTrail" href="/docs/management/cloudtrail" description="API history, event types, Insights, retention." />
+  <Card title="AWS Config" href="/docs/management/config" description="Configuration history, compliance rules, remediation." />
+  <Card title="AWS CloudFormation" href="/docs/management/cloudformation" description="Infrastructure as code, service roles, StackSets." />
+  <Card title="AWS Systems Manager" href="/docs/management/systems-manager" description="Session Manager, Run Command, patching, automation." />
+  <Card title="AWS X-Ray" href="/docs/management/x-ray" description="Distributed tracing for applications." />
+  <Card title="AWS Health Dashboard" href="/docs/management/health-dashboard" description="AWS service events that affect the account." />
+  <Card title="Service Catalog, Proton, License Manager" href="/docs/management/service-catalog-proton-license-manager" description="Approved products, platform templates, licences." />
+  <Card title="Managed Grafana and Prometheus" href="/docs/management/managed-grafana-prometheus" description="Open-source monitoring, managed." />
+</Cards>
+
+[EventBridge](/docs/integration/eventbridge) (formerly CloudWatch Events) is in the Application Integration group.
+
+## Exam tips
+
+- **"Monitor performance", "metrics", "alarm when CPU is high", "logs"** → CloudWatch.
+- **"Who deleted the resource?", "audit API calls"** → CloudTrail.
+- **"Is the resource compliant?", "track configuration changes over time"** → AWS Config.
+
+## Common traps
+
+- **"CloudTrail shows CPU usage."** CloudTrail records API calls; metrics are in CloudWatch.
+- **"Config blocks non-compliant changes."** Config detects and reports (and can remediate); it doesn't prevent. To prevent, use IAM or SCPs.
+
+## AWS documentation
+
+- [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
+- [What is AWS CloudTrail?](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)
+- [What is AWS Config?](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html)

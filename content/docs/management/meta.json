@@ -1,0 +1,22 @@
+{
+  "title": "Monitoring & Governance",
+  "icon": "Activity",
+  "pages": [
+    "---Amazon CloudWatch---",
+    "cloudwatch-metrics",
+    "cloudwatch-logs",
+    "cloudwatch-alarms",
+    "cloudwatch-insights",
+    "---Audit and compliance---",
+    "cloudtrail",
+    "config",
+    "---Operations---",
+    "cloudformation",
+    "systems-manager",
+    "x-ray",
+    "health-dashboard",
+    "---Governance and open source---",
+    "service-catalog-proton-license-manager",
+    "managed-grafana-prometheus"
+  ]
+}

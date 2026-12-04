@@ -1,0 +1,44 @@
+---
+title: AWS Health Dashboard
+description: The AWS Health Dashboard for Service health and Your account health, scheduled changes, the organizational view, and automating responses with EventBridge and the Health API.
+---
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+The AWS Health Dashboard is on the exam guide's in-scope list but not in the course slides. This page is written from the AWS documentation.
+</Callout>
+
+## What it is
+
+The **[AWS Health Dashboard](/docs/glossary#term-aws-health-dashboard)** reports **AWS-side events** that can affect workloads. It has two views:
+
+- **Service health:** the public status of every AWS service in every Region (the old *Service Health Dashboard*). It shows general outages and is the same for everyone.
+- **Your account health** (formerly *Personal Health Dashboard*): **personalized** events for the resources **in the account**:
+  - issues that affect the account's resources (for example, an EBS volume on degraded hardware);
+  - **scheduled changes**, such as EC2 instance retirements, maintenance windows for RDS, or certificate and runtime end-of-life notices;
+  - account notifications.
+
+With **AWS Organizations**, the **organizational view** shows Health events for every account in one place.
+
+## Automating with Health events
+
+- **Amazon EventBridge** receives AWS Health events (free, for every customer). A rule can react automatically: notify a Slack channel through SNS and Lambda, or restart an instance scheduled for retirement before AWS does.
+- The **AWS Health API** lets in-house tools read Health events (it needs a Business or Enterprise support plan).
+
+## Real-world examples
+
+- **An operations team** has an EventBridge rule on `AWS_EC2_INSTANCE_RETIREMENT_SCHEDULED` that opens a ticket and emails the instance owner.
+- **During a Regional incident**, an engineer checks *Your account health* to see whether their own resources are affected, rather than reading the general status page.
+
+## Exam tips
+
+- **"Be notified of AWS maintenance or issues that affect resources in my account"** → AWS Health Dashboard (*Your account health*).
+- **"Automatically respond to an AWS Health event"** → AWS Health events in EventBridge.
+- **"Health events for all accounts in the organization"** → organizational view.
+
+## Common traps
+
+- **"CloudWatch alarms tell you about AWS scheduled maintenance."** Scheduled changes come from AWS Health.
+
+## AWS documentation
+
+- [What is AWS Health?](https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html)

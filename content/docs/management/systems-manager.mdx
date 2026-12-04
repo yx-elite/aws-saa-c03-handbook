@@ -1,0 +1,137 @@
+---
+title: AWS Systems Manager
+description: AWS Systems Manager for managing EC2 and on-premises servers, Session Manager, Run Command, Patch Manager, Maintenance Windows and Automation runbooks.
+---
+
+## What it is
+
+**[AWS Systems Manager](/docs/glossary#term-aws-systems-manager)** (SSM) manages **EC2 instances and on-premises servers** at scale.
+
+- A server becomes a **managed node** when the **SSM Agent** is installed (it's preinstalled on Amazon Linux and many AMIs) and it has **IAM permissions** to talk to Systems Manager (an instance role with `AmazonSSMManagedInstanceCore`).
+- Works on **Linux, macOS and Windows**, in AWS and on premises (hybrid).
+- It's a family of tools; the ones below are the most important for the exam. ([Parameter Store](/docs/security/ssm-parameter-store) is covered in the Security & Encryption group.)
+
+## Session Manager
+
+<figure>
+
+![Session Manager: a user with IAM permissions starts a session from the browser or CLI and gets a shell on an EC2 instance or on-premises server running the SSM Agent, with no SSH keys, no bastion and no inbound port 22; session logs go to S3 or CloudWatch Logs](/diagrams/mon-ssm-session.light.svg)
+![Session Manager: a user with IAM permissions starts a session from the browser or CLI and gets a shell on an EC2 instance or on-premises server running the SSM Agent, with no SSH keys, no bastion and no inbound port 22; session logs go to S3 or CloudWatch Logs](/diagrams/mon-ssm-session.dark.svg)
+
+<figcaption>A shell without SSH.</figcaption>
+</figure>
+
+**[Session Manager](/docs/glossary#term-session-manager)** starts a **secure shell** on EC2 instances and on-premises servers.
+
+- **No SSH access, bastion hosts or SSH keys needed.**
+- **No port 22 needed** (better security): close all inbound ports.
+- Supports Linux, macOS and Windows.
+- Access is controlled with **IAM**, and **session log data can be sent to S3 or CloudWatch Logs**.
+
+It appears in the [connecting to EC2 lab](/docs/compute/connecting-to-ec2#hands-on-lab-three-ways-in).
+
+## Run Command
+
+<figure>
+
+![Systems Manager Run Command: a maintenance window or an EventBridge rule runs a document or script on EC2 instances selected by tag and on on-premises servers with the SSM Agent; command output goes to S3 or CloudWatch Logs and status notifications to SNS](/diagrams/mon-ssm-run-command.light.svg)
+![Systems Manager Run Command: a maintenance window or an EventBridge rule runs a document or script on EC2 instances selected by tag and on on-premises servers with the SSM Agent; command output goes to S3 or CloudWatch Logs and status notifications to SNS](/diagrams/mon-ssm-run-command.dark.svg)
+
+<figcaption>One command, many servers, no SSH.</figcaption>
+</figure>
+
+**[Run Command](/docs/glossary#term-run-command)**:
+
+- executes a **document** (= script) or just runs a command;
+- runs it **across multiple instances** (selected by tags or resource groups);
+- **no need for SSH**;
+- shows **command output** in the console, or sends it to an **S3 bucket** or **CloudWatch Logs**;
+- sends **notifications to SNS** about command status (in progress, success, failed…);
+- is **integrated with IAM and CloudTrail**;
+- can be **invoked by EventBridge**.
+
+## Patch Manager
+
+**[Patch Manager](/docs/glossary#term-patch-manager)**:
+
+- **automates patching** of managed instances: OS updates, application updates, security updates;
+- supports **EC2 instances and on-premises servers**, on Linux, macOS and Windows;
+- patches **on demand** or **on a schedule** with **Maintenance Windows**;
+- **scans** instances and produces a **patch compliance report** (missing patches).
+
+Under the hood, it runs the `AWS-RunPatchBaseline` document through Run Command.
+
+## Maintenance Windows
+
+A **maintenance window** defines a **schedule** for when to perform actions on the instances: OS patching, updating drivers, installing software…
+
+A maintenance window contains:
+
+- a **schedule** (for example every Sunday at 02:00);
+- a **duration**;
+- a set of **registered instances**;
+- a set of **registered tasks** (Run Command, Automation, Lambda…).
+
+## Automation
+
+<figure>
+
+![Systems Manager Automation: started from the console, CLI or SDK, a maintenance window, EventBridge or an AWS Config remediation, a runbook restarts EC2 instances, creates AMIs or EBS snapshots, and acts on RDS and other resources](/diagrams/mon-ssm-automation.light.svg)
+![Systems Manager Automation: started from the console, CLI or SDK, a maintenance window, EventBridge or an AWS Config remediation, a runbook restarts EC2 instances, creates AMIs or EBS snapshots, and acts on RDS and other resources](/diagrams/mon-ssm-automation.dark.svg)
+
+<figcaption>Runbooks for routine operations.</figcaption>
+</figure>
+
+**[SSM Automation](/docs/glossary#term-ssm-automation)** simplifies common **maintenance and deployment tasks** of EC2 instances and other AWS resources.
+
+- Examples: restart instances, create an AMI, take an EBS snapshot.
+- An **Automation runbook** is an SSM document that defines actions on EC2 instances or AWS resources (pre-defined by AWS, such as `AWS-RestartEC2Instance`, or custom).
+- Can be triggered:
+  - manually, with the AWS console, CLI or SDK;
+  - by **EventBridge**;
+  - on a schedule with **Maintenance Windows**;
+  - by **AWS Config** for rule remediations.
+
+## Real-world examples
+
+- **A company** closes port 22 on every instance and gives engineers shell access only through Session Manager, with every session logged to S3.
+- **An operations team** patches 500 Windows and Linux servers every Sunday night with Patch Manager in a maintenance window, and checks the compliance report on Monday.
+
+## Exam tips
+
+- **"Shell access without SSH, bastion hosts, keys or port 22"** → Session Manager.
+- **"Run a script on many instances at once"** → Run Command.
+- **"Patch EC2 and on-premises servers, compliance report"** → Patch Manager (+ Maintenance Windows).
+- **"Automate routine tasks: restart, AMI, snapshot"** → SSM Automation runbooks.
+- **"Instance doesn't appear in Systems Manager"** → check the SSM Agent and the instance's IAM role (and network access to SSM endpoints).
+
+## Common traps
+
+- **"Session Manager needs port 22 open."** It needs no inbound ports at all.
+- **"Systems Manager only works on EC2."** It also manages on-premises servers.
+
+## Check yourself
+
+The Session Manager lab is on the connecting to EC2 page; the rest needs several instances, so instead:
+
+<Accordions>
+<Accordion title="Auditors require that nobody connects to servers over SSH, and every interactive session is recorded.">
+
+Use Session Manager with no inbound ports open, IAM to control who can start sessions, and session logging to S3 or CloudWatch Logs.
+
+</Accordion>
+<Accordion title="A fleet of 200 EC2 instances and 50 on-premises servers must get security patches every Saturday night, with a report of missing patches.">
+
+Install the SSM Agent (hybrid activation for on premises), then use Patch Manager with a patch baseline, scheduled by a maintenance window, and read the patch compliance report.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is AWS Systems Manager?](https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html)
+- [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html)
+- [Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html)
+- [Patch Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html)
+- [Maintenance Windows](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows.html)
+- [Automation](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html)

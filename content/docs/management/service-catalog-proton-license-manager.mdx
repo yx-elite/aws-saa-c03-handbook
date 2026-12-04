@@ -1,0 +1,53 @@
+---
+title: Service Catalog, Proton and License Manager
+description: AWS Service Catalog for self-service approved products, AWS Proton and its end of support, and AWS License Manager for tracking software licences and BYOL.
+---
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+These three services are on the exam guide's in-scope list but not in the course slides. This page is written from the AWS documentation.
+</Callout>
+
+## AWS Service Catalog
+
+**[AWS Service Catalog](/docs/glossary#term-aws-service-catalog)** lets an organization create **catalogs of IT services approved for AWS**, so users can launch what they need **on their own**, within the rules.
+
+- **Products:** CloudFormation templates (for example "approved web server", "standard VPC", "data science notebook").
+- **Portfolios:** collections of products, shared with **IAM users, groups or roles**, or with other accounts (and the whole organization).
+- **Constraints:** limit how a product can be launched (allowed instance types, Regions, tags). A **launch constraint** gives the product an IAM role, so users can launch it **without having permissions on the underlying services**.
+- Users browse the catalog and launch a product as a **provisioned product**.
+
+**Use case:** developers launch a pre-approved, tagged and encrypted environment in minutes, without broad IAM permissions and without waiting for the platform team.
+
+## AWS Proton
+
+**AWS Proton** let platform teams publish versioned templates for container and serverless applications, which developers used to deploy their services.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+**AWS ended support for Proton on 7 October 2026.** The console and Proton resources are no longer accessible; infrastructure that Proton deployed keeps running. The exam guide still lists Proton, but AWS replaces exam questions about features that change, so expect few or none. If one appears, the idea is "self-service templates for platform teams to standardise container and serverless deployments".
+</Callout>
+
+## AWS License Manager
+
+**[AWS License Manager](/docs/glossary#term-aws-license-manager)** manages **software licences** from vendors such as **Microsoft, SAP, Oracle and IBM** across AWS accounts and Regions, and on premises.
+
+- **BYOL (bring your own licence):** reuse already-owned licences on AWS (for example with Dedicated Hosts).
+- **License rules:** count licences by vCPU, cores, sockets or instances, and set **hard or soft limits**. A hard limit **stops launches** that would break the licence agreement.
+- **Tracking and reporting:** see licence usage across the organization, for audits.
+
+**Use case:** a company with 100 Windows Server licences sets a hard limit, so an engineer can't launch a 101st licensed instance by mistake.
+
+## Exam tips
+
+- **"Let users self-provision only approved, compliant resources", "catalog of approved products"** → AWS Service Catalog.
+- **"Users launch products without permissions on the underlying services"** → Service Catalog launch constraint.
+- **"Track software licences, BYOL, prevent licence overuse"** → AWS License Manager.
+
+## Common traps
+
+- **"Service Catalog creates the templates."** Administrators write CloudFormation templates; Service Catalog governs who can launch them and how.
+
+## AWS documentation
+
+- [What is AWS Service Catalog?](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html)
+- [What is AWS Proton?](https://docs.aws.amazon.com/proton/latest/userguide/Welcome.html)
+- [What is AWS License Manager?](https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html)

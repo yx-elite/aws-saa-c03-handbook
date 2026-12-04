@@ -1,0 +1,56 @@
+---
+title: Managed Grafana and Managed Service for Prometheus
+description: Amazon Managed Service for Prometheus for container metrics with PromQL, Amazon Managed Grafana for dashboards over many data sources, and when to choose them over CloudWatch.
+---
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+These two services are on the exam guide's in-scope list but not in the course slides. This page is written from the AWS documentation.
+</Callout>
+
+## Open-source monitoring, managed
+
+**Prometheus** (metrics) and **Grafana** (dashboards) are popular open-source monitoring tools, especially for Kubernetes. Running them self-managed means sizing servers, storage and high availability. AWS runs both as managed services.
+
+<figure>
+
+![Amazon Managed Service for Prometheus and Amazon Managed Grafana: an EKS cluster writes container metrics to Managed Prometheus; Managed Grafana queries them with PromQL, alongside other data sources such as CloudWatch, X-Ray and OpenSearch, and the team signs in with SSO to view the dashboards](/diagrams/mon-grafana-prometheus.light.svg)
+![Amazon Managed Service for Prometheus and Amazon Managed Grafana: an EKS cluster writes container metrics to Managed Prometheus; Managed Grafana queries them with PromQL, alongside other data sources such as CloudWatch, X-Ray and OpenSearch, and the team signs in with SSO to view the dashboards](/diagrams/mon-grafana-prometheus.dark.svg)
+
+<figcaption>Prometheus stores metrics; Grafana shows them.</figcaption>
+</figure>
+
+## Amazon Managed Service for Prometheus
+
+**[Amazon Managed Service for Prometheus](/docs/glossary#term-amazon-managed-service-for-prometheus)** is a **serverless, Prometheus-compatible monitoring service for container metrics**.
+
+- Use the same **Prometheus data model** and **PromQL** query language already in use.
+- **Automatically scales** ingestion, storage and queries.
+- **Highly available:** data is replicated across **three AZs**.
+- Collects metrics from **EKS**, ECS and self-managed Kubernetes (with a managed collector or a self-run Prometheus server writing to it).
+
+## Amazon Managed Grafana
+
+**[Amazon Managed Grafana](/docs/glossary#term-amazon-managed-grafana)** is a **fully managed Grafana** for querying, correlating and **visualizing metrics, logs and traces** from many sources.
+
+- The customer creates **workspaces** (logically isolated Grafana servers); AWS handles provisioning, scaling and patching.
+- **Data sources:** Managed Prometheus, **CloudWatch**, **X-Ray**, **OpenSearch**, Timestream, Athena and third-party tools.
+- Users sign in with **IAM Identity Center** or a **SAML** identity provider.
+
+## Real-world examples
+
+- **A platform team** moves from self-hosted Prometheus on EC2 to Managed Prometheus for 30 EKS clusters, and builds one Grafana dashboard that also shows CloudWatch metrics for RDS.
+
+## Exam tips
+
+- **"Prometheus-compatible", "PromQL", "monitor container metrics at scale without managing servers"** → Amazon Managed Service for Prometheus.
+- **"Grafana dashboards", "visualize metrics from several sources, managed"** → Amazon Managed Grafana.
+- **"Already use Prometheus and Grafana on premises, move to AWS with the least operational overhead"** → both managed services.
+
+## Common traps
+
+- **"Managed Grafana stores your metrics."** Grafana visualizes; Prometheus (or CloudWatch) stores the data.
+
+## AWS documentation
+
+- [What is Amazon Managed Service for Prometheus?](https://docs.aws.amazon.com/prometheus/latest/userguide/what-is-Amazon-Managed-Service-Prometheus.html)
+- [What is Amazon Managed Grafana?](https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html)

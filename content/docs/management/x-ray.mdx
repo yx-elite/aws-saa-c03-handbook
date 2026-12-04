@@ -1,0 +1,65 @@
+---
+title: AWS X-Ray
+description: AWS X-Ray for distributed tracing, traces, segments and the trace map, sampling, the services it integrates with, and the move to OpenTelemetry.
+---
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+AWS X-Ray is on the exam guide's in-scope list (and named in task 2.2) but not in the course slides. This page is written from the AWS documentation.
+</Callout>
+
+## What it is
+
+<figure>
+
+![AWS X-Ray: a request passes through API Gateway, Lambda and DynamoDB; API Gateway and Lambda send trace segments to X-Ray, which builds a trace map showing the time spent in each service, here revealing a slow DynamoDB call](/diagrams/mon-x-ray.light.svg)
+![AWS X-Ray: a request passes through API Gateway, Lambda and DynamoDB; API Gateway and Lambda send trace segments to X-Ray, which builds a trace map showing the time spent in each service, here revealing a slow DynamoDB call](/diagrams/mon-x-ray.dark.svg)
+
+<figcaption>Follow one request through every service.</figcaption>
+</figure>
+
+**[AWS X-Ray](/docs/glossary#term-aws-x-ray)** gives **distributed tracing**: it follows each request through an application, across services, to show **where time is spent and where errors happen**.
+
+In a microservices or serverless application, one click can call API Gateway, three Lambda functions, DynamoDB and an external API. Logs show each piece separately; X-Ray connects them.
+
+- **Trace:** the whole journey of one request, with a trace ID passed along in a **tracing header**.
+- **Segments:** the work done by each service (host, request, response, start and end times, errors). **Subsegments** break it down further, such as a call to DynamoDB or an HTTP API.
+- **Trace map** (service graph): a visual map of the services and their connections, with latency and error rates on each.
+- **Sampling:** X-Ray records a sample of requests (for example the first request each second and 5% of the rest), to keep cost and overhead low.
+- **Annotations:** key-value pairs added to traces, to search them (for example `customer_id`).
+
+**Integrations:** Lambda (turn on active tracing), API Gateway, Elastic Beanstalk, ECS, EKS, EC2, SNS, SQS, Step Functions and more.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+On **25 February 2026**, the **X-Ray SDKs and daemon entered maintenance mode** (security fixes only). AWS now recommends instrumenting applications with **OpenTelemetry** (for example the AWS Distro for OpenTelemetry or the CloudWatch agent), which still sends traces to X-Ray. The service itself and the exam idea are unchanged.
+</Callout>
+
+## Real-world examples
+
+- **An e-commerce API** is slow at checkout. The X-Ray trace map shows 90% of the time is spent in a call from Lambda to a third-party payment API.
+- **A team** filters traces by the annotation `customer_id = 4711` to see exactly what happened to one customer's failed request.
+
+## Exam tips
+
+- **"Trace requests across microservices", "find the bottleneck", "service map", "debug distributed applications"** → AWS X-Ray.
+- **"Troubleshoot latency in a serverless application end to end"** → X-Ray (with Lambda active tracing).
+
+## Common traps
+
+- **"CloudTrail traces application requests."** CloudTrail records AWS API calls for auditing; X-Ray traces the application's requests.
+- **"X-Ray records every request."** It samples them.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="Users report that a microservices application is sometimes slow, but every service's metrics look normal on their own.">
+
+Instrument the services with X-Ray (or OpenTelemetry sending to X-Ray) and use the trace map and traces to find which downstream call adds the latency.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is AWS X-Ray?](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html)
+- [AWS X-Ray concepts](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html)
+- [Migrating from X-Ray instrumentation to OpenTelemetry](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html)
