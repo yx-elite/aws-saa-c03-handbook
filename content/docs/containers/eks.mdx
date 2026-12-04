@@ -1,0 +1,126 @@
+---
+title: Amazon EKS
+description: Amazon EKS as managed Kubernetes, how a cluster is laid out, node types including EKS Auto Mode, storage with CSI drivers, and running containers on premises with ECS Anywhere, EKS Anywhere and EKS Distro.
+---
+
+## What it is
+
+**[Amazon EKS](/docs/glossary#term-amazon-eks)** (Elastic Kubernetes Service) launches **managed Kubernetes clusters** on AWS.
+
+- **[Kubernetes](/docs/glossary#term-kubernetes)** is an **open-source** system for the automatic deployment, scaling and management of containerized (usually Docker) applications.
+- It's an **alternative to ECS**: a similar goal, but a different API.
+- EKS supports **EC2** worker nodes, or **Fargate** for serverless containers.
+- **Use case:** a company already uses Kubernetes on premises or in another cloud, and wants to move to AWS while keeping Kubernetes.
+- **Kubernetes is cloud-agnostic:** it runs on any cloud (Azure, Google Cloud…), so the same tools and manifests work everywhere.
+- For **multiple Regions**, deploy **one EKS cluster per Region**.
+- Collect logs and metrics with **CloudWatch Container Insights**.
+
+AWS runs the **control plane** (the Kubernetes API servers and their database) across several AZs; the customer runs workloads as **pods** on the worker capacity. A typical cluster puts worker nodes in **private subnets** in several AZs, with load balancers in public subnets for internet traffic and NAT gateways for outbound access.
+
+## Node types
+
+<figure>
+
+![Ways to run EKS worker capacity under the AWS-managed control plane: managed node groups of EC2 instances in an Auto Scaling group run by EKS; self-managed nodes on customer-managed EC2 instances using the EKS-optimized AMI; Fargate with no nodes to manage, each pod isolated; and EKS Auto Mode, where AWS runs the nodes, scaling and patching](/diagrams/containers-eks-nodes.light.svg)
+![Ways to run EKS worker capacity under the AWS-managed control plane: managed node groups of EC2 instances in an Auto Scaling group run by EKS; self-managed nodes on customer-managed EC2 instances using the EKS-optimized AMI; Fargate with no nodes to manage, each pod isolated; and EKS Auto Mode, where AWS runs the nodes, scaling and patching](/diagrams/containers-eks-nodes.dark.svg)
+
+<figcaption>Four ways to provide the capacity pods run on.</figcaption>
+</figure>
+
+- **Managed node groups:**
+  - EKS **creates and manages the nodes** (EC2 instances);
+  - nodes are part of an **ASG managed by EKS**;
+  - supports **On-Demand** or **Spot** Instances.
+- **Self-managed nodes:**
+  - nodes **the customer creates** and registers to the EKS cluster, managed by an ASG;
+  - a prebuilt AMI is available: the **Amazon EKS-optimized AMI**;
+  - supports On-Demand or Spot Instances.
+- **AWS Fargate:**
+  - **no maintenance required; no nodes managed.**
+- **EKS Auto Mode:**
+  - AWS manages the nodes too: **compute autoscaling**, OS **patching**, pod networking, **load balancer** integration and **storage** drivers;
+  - the customer looks after the application containers.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+**EKS Auto Mode** is newer than the course slides. It sits between managed node groups and Fargate: EC2-based, but with AWS running the nodes. On the exam, "least operational overhead for Kubernetes" still most often points to **Fargate** or **managed node groups**.
+</Callout>
+
+## Data volumes
+
+- A **StorageClass** manifest is specified on the EKS cluster.
+- It uses a **Container Storage Interface (CSI)**-compliant driver.
+- Supported storage includes:
+  - **Amazon EBS**;
+  - **Amazon EFS** (the one that **works with Fargate**);
+  - **Amazon FSx for Lustre**;
+  - **Amazon FSx for NetApp ONTAP**;
+  - also Amazon S3, S3 Files and File Cache.
+
+## Running containers outside AWS Regions
+
+<figure>
+
+![Running AWS container tools outside AWS Regions: ECS Anywhere keeps the ECS control plane in AWS and runs tasks on the customer's own servers; EKS Anywhere runs a whole Kubernetes cluster in the customer's data centre; EKS Distro is the Kubernetes distribution that EKS uses, which the customer runs](/diagrams/containers-anywhere.light.svg)
+![Running AWS container tools outside AWS Regions: ECS Anywhere keeps the ECS control plane in AWS and runs tasks on the customer's own servers; EKS Anywhere runs a whole Kubernetes cluster in the customer's data centre; EKS Distro is the Kubernetes distribution that EKS uses, which the customer runs](/diagrams/containers-anywhere.dark.svg)
+
+<figcaption>The same tools in an on-premises data centre.</figcaption>
+</figure>
+
+- **[ECS Anywhere](/docs/glossary#term-ecs-anywhere):** run ECS tasks on **the customer's own servers or VMs** (registered as *external instances* through the Systems Manager agent), with the **ECS control plane in AWS**. Manage on-premises and cloud containers the same way.
+- **EKS Anywhere:** run **whole Kubernetes clusters in the customer's own data centre** (VMware vSphere, bare metal, Nutanix and more), with the control plane and nodes on the customer's hardware. It can even run **disconnected** (air-gapped).
+- **EKS Distro (EKS-D):** the **open-source Kubernetes distribution** that EKS itself uses, with the same versions and patches. The customer installs and runs it, with their own tools; AWS support plans don't cover it.
+- **EKS Hybrid Nodes** (newer) lets on-premises machines join an EKS cluster whose control plane runs in AWS.
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+ECS Anywhere, EKS Anywhere and EKS Distro are on the exam guide's in-scope list but not in the course slides. This section is written from the AWS documentation.
+</Callout>
+
+## Real-world examples
+
+- **A retailer** runs Kubernetes in its data centre and on Google Cloud; it moves to EKS with the same Helm charts and manifests.
+- **A bank** runs managed node groups on Spot for batch jobs and Fargate for small internal services.
+- **A factory** needs containers next to its machines with no internet link; it runs EKS Anywhere on site.
+
+## Exam tips
+
+- **"Already using Kubernetes", "migrate Kubernetes workloads", "cloud-agnostic containers"** → EKS.
+- **"Kubernetes without managing nodes"** → EKS on Fargate (or EKS Auto Mode).
+- **"Nodes managed by AWS, On-Demand or Spot"** → managed node groups.
+- **"Persistent storage for EKS pods on Fargate"** → EFS.
+- **"Manage on-premises containers with the ECS control plane"** → ECS Anywhere.
+- **"Kubernetes in our own data centre, supported by AWS, even disconnected"** → EKS Anywhere.
+- **"Same Kubernetes as EKS, self-managed anywhere"** → EKS Distro.
+
+## Common traps
+
+- **"EKS uses the ECS API."** EKS uses the standard Kubernetes API.
+- **"EBS volumes for Fargate pods."** Fargate pods use EFS.
+- **"One EKS cluster can span Regions."** Use one cluster per Region.
+
+## Check yourself
+
+An EKS cluster costs $0.10 an hour for the control plane alone, before any nodes, so instead of a lab:
+
+<Accordions>
+<Accordion title="A company runs 200 microservices on Kubernetes on premises and wants to move them to AWS with the fewest changes.">
+
+Amazon EKS: it's certified Kubernetes-conformant, so existing manifests and tools work; use managed node groups or Fargate for the workers.
+
+</Accordion>
+<Accordion title="A team wants to run some containers on servers in its own data centre but manage them from the ECS console with the rest.">
+
+ECS Anywhere: register the on-premises servers as external instances; the ECS control plane in AWS schedules tasks on them.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is Amazon EKS?](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html)
+- [Manage compute resources by using nodes](https://docs.aws.amazon.com/eks/latest/userguide/eks-compute.html)
+- [Automate cluster infrastructure with EKS Auto Mode](https://docs.aws.amazon.com/eks/latest/userguide/automode.html)
+- [Simplify node lifecycle with managed node groups](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html)
+- [Simplify compute management with AWS Fargate](https://docs.aws.amazon.com/eks/latest/userguide/fargate.html)
+- [Use application data storage for your cluster](https://docs.aws.amazon.com/eks/latest/userguide/storage.html)
+- [Deploy Amazon EKS clusters across cloud and on-premises environments](https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html)
+- [Amazon ECS Anywhere](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html)

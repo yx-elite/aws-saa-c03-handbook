@@ -1,0 +1,12 @@
+{
+  "title": "Containers",
+  "icon": "Container",
+  "pages": [
+    "---Amazon ECS---",
+    "ecs",
+    "ecs-scaling-patterns",
+    "---Images and Kubernetes---",
+    "ecr",
+    "eks"
+  ]
+}
