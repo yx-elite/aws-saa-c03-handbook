@@ -1,0 +1,87 @@
+---
+title: SQS vs SNS vs Kinesis
+description: How the queue, pub/sub and streaming models compare, and how to pick between SQS, SNS and Kinesis on the exam.
+---
+
+## The three models
+
+<figure>
+
+![SQS versus SNS versus Kinesis: SQS is a queue where consumers pull messages that are deleted once processed, with many workers and ordering only with FIFO queues; SNS is publish/subscribe, pushing to subscribers without storing messages, so undelivered messages are lost, and it fans out to SQS; Kinesis Data Streams is a stream where consumers pull or receive pushed records that are kept 1 to 365 days, can be replayed and are ordered per shard](/diagrams/integration-sqs-sns-kinesis.light.svg)
+![SQS versus SNS versus Kinesis: SQS is a queue where consumers pull messages that are deleted once processed, with many workers and ordering only with FIFO queues; SNS is publish/subscribe, pushing to subscribers without storing messages, so undelivered messages are lost, and it fans out to SQS; Kinesis Data Streams is a stream where consumers pull or receive pushed records that are kept 1 to 365 days, can be replayed and are ordered per shard](/diagrams/integration-sqs-sns-kinesis.dark.svg)
+
+<figcaption>Queue, pub/sub and stream.</figcaption>
+</figure>
+
+### Amazon SQS
+
+- Consumers **pull** data.
+- Data is **deleted** after being consumed.
+- **As many workers** (consumers) as needed; each message goes to one of them.
+- **No need to provision throughput.**
+- **Ordering** guaranteed only with **FIFO** queues.
+- Individual message **delay** is possible.
+
+### Amazon SNS
+
+- **Pushes** data to many subscribers (up to 12,500,000 per topic).
+- Data is **not persisted**: lost if not delivered.
+- **Pub/sub**, up to 100,000 topics.
+- **No need to provision throughput.**
+- Integrates with SQS for the **fan-out** pattern.
+- **FIFO** topics for ordering, with SQS FIFO.
+
+### Amazon Kinesis Data Streams
+
+- **Standard:** consumers **pull** data, 2 MB/s per shard shared.
+- **Enhanced fan-out:** data is **pushed**, 2 MB/s per shard **per consumer**.
+- Data can be **replayed**.
+- Built for **real-time big data**, analytics and ETL.
+- **Ordering** at the **shard** level.
+- Data **expires** after a set number of days (1 to 365).
+- **Provisioned** or **on-demand** capacity.
+
+## How to choose
+
+- **One message, one worker, at its own pace** → SQS.
+- **One message, many different receivers** → SNS (with SQS queues behind it if they must not miss anything).
+- **A continuous stream that several consumers read, maybe again later** → Kinesis Data Streams.
+
+## Exam tips
+
+- **"Decouple and buffer work"** → SQS. **"Notify many systems"** → SNS. **"Real-time analytics on a stream"** → Kinesis.
+- **"Replay messages from yesterday"** → Kinesis (or an SNS FIFO topic archive, or EventBridge archive); SQS deletes processed messages.
+- **"Several consumers each need every record"** → SNS fan-out or Kinesis, not one SQS queue.
+- **"No capacity planning at all"** → SQS or SNS (or Kinesis on-demand).
+
+## Common traps
+
+- **"SQS for broadcasting to several services."** Each SQS message is processed by one consumer; use SNS fan-out.
+- **"SNS for durable buffering."** SNS doesn't store messages.
+- **"Kinesis needs no capacity decisions in provisioned mode."** The customer chooses and scales the shards.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="IoT sensors send readings every second. Three teams must analyse the same data in real time, and a fourth wants to reprocess last week's data.">
+
+Kinesis Data Streams: many consumers can read the same records, and retention (up to 365 days) allows replay.
+
+</Accordion>
+<Accordion title="An order must trigger a confirmation email, a warehouse job and an invoice, handled by separate services that may be down for maintenance.">
+
+SNS topic with SQS queues subscribed for each service (fan-out): every service gets its own copy, kept in its queue until it's back.
+
+</Accordion>
+<Accordion title="A web tier sends image-processing jobs that EC2 workers should handle one at a time, scaling with the backlog.">
+
+An SQS queue with an Auto Scaling group of workers scaling on the queue length.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [Amazon SQS FAQs: SQS vs SNS vs Kinesis](https://aws.amazon.com/sqs/faqs/)
+- [What is Amazon SNS?](https://docs.aws.amazon.com/sns/latest/dg/welcome.html)
+- [What is Amazon Kinesis Data Streams?](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)

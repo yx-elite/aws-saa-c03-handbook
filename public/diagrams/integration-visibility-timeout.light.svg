@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="178" viewBox="0 0 700 178" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The visibility timeout: when a consumer receives a message, it is hidden from other consumers for the visibility timeout, 30 seconds by default, so other receive requests do not return it; if it is not deleted before the timeout ends, it becomes visible and is returned again</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<line x1="24" y1="90" x2="644" y2="90" stroke="#6B7280" stroke-width="1.5"/>
+<text x="644" y="112" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="end">time</text>
+<rect x="104" y="50" width="340" height="32" rx="8" fill="#DB2777" fill-opacity="0.12" stroke="#DB2777" stroke-opacity="0.6" stroke-width="1"/>
+<text x="274" y="71" font-size="12" font-weight="600" fill="#DB2777" text-anchor="middle">visibility timeout, 30 s default</text>
+<line x1="104" y1="30" x2="104" y2="98" stroke="#16A34A" stroke-width="1.5"/>
+<text x="104" y="24" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="middle">receive</text>
+<text x="104" y="120" font-size="11" font-weight="600" fill="#16A34A" text-anchor="middle">message returned</text>
+<line x1="234" y1="30" x2="234" y2="46" stroke="#5B5B66" stroke-width="1.5"/>
+<line x1="234" y1="86" x2="234" y2="98" stroke="#5B5B66" stroke-width="1.5"/>
+<text x="234" y="24" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="middle">receive</text>
+<text x="234" y="120" font-size="11" font-weight="600" fill="#5B5B66" text-anchor="middle">not returned</text>
+<line x1="354" y1="30" x2="354" y2="46" stroke="#5B5B66" stroke-width="1.5"/>
+<line x1="354" y1="86" x2="354" y2="98" stroke="#5B5B66" stroke-width="1.5"/>
+<text x="354" y="24" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="middle">receive</text>
+<text x="354" y="120" font-size="11" font-weight="600" fill="#5B5B66" text-anchor="middle">not returned</text>
+<line x1="544" y1="30" x2="544" y2="98" stroke="#B45309" stroke-width="1.5"/>
+<text x="544" y="24" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="middle">receive</text>
+<text x="544" y="120" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">returned again</text>
+<rect x="187.4" y="143" width="293.2" height="18" rx="9" fill="#B45309" fill-opacity="0.16" stroke="#B45309" stroke-opacity="0.45" stroke-width="1"/><text x="334" y="155.8" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">not deleted in time? another consumer gets it</text>
+</svg>

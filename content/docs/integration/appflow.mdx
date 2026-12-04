@@ -1,0 +1,54 @@
+---
+title: Amazon AppFlow
+description: Amazon AppFlow for moving data between SaaS applications such as Salesforce and AWS services such as S3 and Redshift, on a schedule, on events or on demand.
+---
+
+## What it is
+
+**[Amazon AppFlow](/docs/glossary#term-amazon-appflow)** is a fully managed integration service that **securely transfers data between Software-as-a-Service (SaaS) applications and AWS**, without writing integration code.
+
+<figure>
+
+![Amazon AppFlow: data from SaaS sources such as Salesforce, SAP, Zendesk, Slack and ServiceNow flows through AppFlow, which can filter and validate it, into destinations such as Amazon S3, Redshift, Snowflake or Salesforce; flows run on a schedule, on an event or on demand, optionally over PrivateLink](/diagrams/integration-appflow.light.svg)
+![Amazon AppFlow: data from SaaS sources such as Salesforce, SAP, Zendesk, Slack and ServiceNow flows through AppFlow, which can filter and validate it, into destinations such as Amazon S3, Redshift, Snowflake or Salesforce; flows run on a schedule, on an event or on demand, optionally over PrivateLink](/diagrams/integration-appflow.dark.svg)
+
+<figcaption>SaaS data into AWS, with no code.</figcaption>
+</figure>
+
+- **Sources:** Salesforce, SAP, Zendesk, Slack, ServiceNow and many more.
+- **Destinations:** AWS services like **Amazon S3** and **Amazon Redshift**, or non-AWS ones such as **Snowflake** and **Salesforce**.
+- **Frequency:** on a **schedule**, in response to **events**, or **on demand**.
+- **Data transformation:** filtering and validation.
+- **Encrypted** over the public internet, or sent privately over **AWS PrivateLink**.
+- No time goes into writing integrations: the SaaS APIs are used straight away. Data written to S3 can be catalogued in the Glue Data Catalog.
+
+## Real-world examples
+
+- **A sales team** syncs new Salesforce opportunities into Redshift every hour for dashboards.
+- **A support team** exports Zendesk tickets to S3 each night to analyse them with Athena.
+
+## Exam tips
+
+- **"Transfer data from Salesforce (or another SaaS app) to S3 or Redshift with no code"** → Amazon AppFlow.
+- **"SaaS data transfer that must not cross the public internet"** → AppFlow with PrivateLink.
+
+## Common traps
+
+- **"Write a Lambda function to call the Salesforce API on a schedule."** It works, but AppFlow does it without code.
+- **"AppFlow moves data between AWS services."** It's for SaaS applications and AWS.
+
+## Check yourself
+
+AppFlow needs an account with a SaaS application to connect, so instead of a lab:
+
+<Accordions>
+<Accordion title="Marketing wants Salesforce contact records copied to Amazon S3 every day for analysis, with the least development effort.">
+
+Amazon AppFlow with Salesforce as the source and S3 as the destination, on a daily schedule.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is Amazon AppFlow?](https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html)

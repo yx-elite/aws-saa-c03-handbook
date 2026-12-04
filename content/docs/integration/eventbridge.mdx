@@ -1,0 +1,147 @@
+---
+title: Amazon EventBridge
+description: EventBridge schedules and event rules, the default, partner and custom event buses, archive and replay, the schema registry, cross-account resource policies, and catching API calls through CloudTrail.
+---
+
+## What it is
+
+**[Amazon EventBridge](/docs/glossary#term-amazon-eventbridge)** (formerly *CloudWatch Events*) is a serverless **event router**. Things happen in AWS and in the customer's applications ("an instance stopped", "a file was uploaded", "an order was placed"); EventBridge receives those **events** and sends them to the services that should react.
+
+Two basic uses:
+
+- **Schedules:** cron jobs (scheduled scripts), for example run a Lambda function **every hour**.
+- **Event patterns:** rules that react to a service doing something, for example **when the root user signs in**, send a message to an **SNS topic** that emails the security team.
+
+Targets include triggering Lambda functions and sending SQS or SNS messages, among many others.
+
+## Rules
+
+<figure>
+
+![EventBridge rules: events from sources such as an EC2 state change, an S3 object created, a CloudTrail API call, a schedule or SaaS partners arrive on an event bus; a rule with an event pattern matches them and sends them to targets such as Lambda, SQS, SNS, Step Functions, Kinesis, an ECS task, Batch or Systems Manager](/diagrams/integration-eventbridge-rules.light.svg)
+![EventBridge rules: events from sources such as an EC2 state change, an S3 object created, a CloudTrail API call, a schedule or SaaS partners arrive on an event bus; a rule with an event pattern matches them and sends them to targets such as Lambda, SQS, SNS, Step Functions, Kinesis, an ECS task, Batch or Systems Manager](/diagrams/integration-eventbridge-rules.dark.svg)
+
+<figcaption>Events in, a matching rule, targets out.</figcaption>
+</figure>
+
+1. A **source** produces an event, a small JSON document. Examples: an **EC2 instance** starts or stops; **CodeBuild** reports a failed build; **S3** has a new object; **Trusted Advisor** has a new finding; **CloudTrail** records any API call; or a **schedule** fires (for example every 4 hours).
+2. A **rule** on the event bus matches events with an **event pattern** (a filter on the event's fields).
+3. EventBridge sends matching events to the rule's **targets** (up to five per rule):
+   - **compute:** Lambda, AWS Batch, ECS tasks;
+   - **integration:** SQS, SNS, Kinesis Data Streams;
+   - **orchestration:** Step Functions, CodePipeline, CodeBuild;
+   - **maintenance:** Systems Manager, EC2 actions.
+
+For schedules, AWS now recommends **EventBridge Scheduler**: it handles millions of schedules, one-time or recurring (cron and rate), with time zones and retries, and can call over 270 AWS services directly.
+
+## Event buses
+
+<figure>
+
+![Three kinds of EventBridge event bus: the default bus receives events from AWS services; partner buses receive events from SaaS partners such as Zendesk and Datadog; custom buses receive events from the customer's applications through the PutEvents API; buses support archive and replay, a schema registry and resource-based policies for cross-account access](/diagrams/integration-eventbridge-buses.light.svg)
+![Three kinds of EventBridge event bus: the default bus receives events from AWS services; partner buses receive events from SaaS partners such as Zendesk and Datadog; custom buses receive events from the customer's applications through the PutEvents API; buses support archive and replay, a schema registry and resource-based policies for cross-account access](/diagrams/integration-eventbridge-buses.dark.svg)
+
+<figcaption>One bus for AWS, one per SaaS partner, and the customer's own.</figcaption>
+</figure>
+
+- **Default event bus:** events from **AWS services**.
+- **Partner event bus:** events from **SaaS partners**, such as Zendesk, Datadog or Auth0.
+- **Custom event bus:** events from **the customer's own applications**, sent with the `PutEvents` API.
+
+Other features:
+
+- **Resource-based policies:** event buses can be used by **other AWS accounts**.
+- **Archive** events (all or filtered) sent to a bus, **indefinitely or for a set period**, and **replay** archived events, for example after fixing a bug in a consumer.
+- **Schema registry:** EventBridge can **analyse the events** on a bus and **infer their schema**. It can then **generate code** for the application that knows in advance how the event data is structured. Schemas are **versioned**.
+- **EventBridge Pipes:** point-to-point integrations from one source (such as an SQS queue or a DynamoDB stream) to one target, with optional filtering and enrichment.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+AWS now offers a new **Custom Event Bus** that delivers events to **subscribers** created by consumers, keeps events for a set period, and supports ordered delivery and replay. The rules-and-targets buses described above are now called **Custom Event Bus - Classic**, and remain available. This change is newer than the exam material; the rules model is what questions use.
+</Callout>
+
+## Resource-based policies
+
+A resource-based policy manages permissions for a specific event bus: for example, **allow or deny events from another AWS account or Region**.
+
+**Use case:** aggregate all events from an **AWS Organization** into **one central account** or Region. The central bus's policy allows `events:PutEvents` from the other accounts (or the whole organization), and each account forwards its events there.
+
+## Intercepting API calls
+
+<figure>
+
+![Intercepting API calls: a user calls DynamoDB DeleteTable; CloudTrail logs the API call; an EventBridge rule matching that event sends an alert through Amazon SNS to the team](/diagrams/integration-eventbridge-cloudtrail.light.svg)
+![Intercepting API calls: a user calls DynamoDB DeleteTable; CloudTrail logs the API call; an EventBridge rule matching that event sends an alert through Amazon SNS to the team](/diagrams/integration-eventbridge-cloudtrail.dark.svg)
+
+<figcaption>Any API call can become an alert.</figcaption>
+</figure>
+
+**CloudTrail** records API calls and sends them to EventBridge as events, so a rule can react to **any API call** in the account:
+
+- a user calls DynamoDB **`DeleteTable`** → alert through SNS;
+- a user calls **`AssumeRole`** on an IAM role → alert;
+- a user edits security group inbound rules (**`AuthorizeSecurityGroupIngress`**) → alert.
+
+CloudTrail is covered in the Monitoring & Governance group.
+
+## Real-world examples
+
+- **A nightly report** runs as a Lambda function on an EventBridge schedule at 02:00 UTC.
+- **A security team** gets an SNS alert within seconds whenever someone opens port 22 to the internet, through CloudTrail and an EventBridge rule.
+- **A support team** routes new Zendesk tickets from a partner event bus to a Lambda function that classifies them.
+- **A company with 40 accounts** forwards all GuardDuty findings to a central security account's event bus.
+
+## Exam tips
+
+- **"Run a function on a schedule", "cron in AWS"** → EventBridge schedule (or EventBridge Scheduler).
+- **"React when an EC2 instance stops", "when an S3 object is created"** → EventBridge rule.
+- **"Alert when someone calls a specific API"** → CloudTrail + EventBridge rule + SNS.
+- **"Receive events from a SaaS application"** → partner event bus.
+- **"Centralize events from all accounts"** → event bus resource-based policy (allow the organization).
+- **"Reprocess past events after a bug fix"** → archive and replay.
+- **"Generate code bindings for event structures"** → schema registry.
+
+## Common traps
+
+- **"Use SNS to react to an EC2 state change."** The event comes through EventBridge; SNS can be the target.
+- **"EventBridge needs a running server for cron jobs."** Schedules are serverless.
+
+## Hands-on lab: a scheduled rule and an event rule
+
+**Goal:** send an email whenever an EC2 instance changes state.
+
+<Callout type="warn" title="Costs money">
+EventBridge rules on AWS service events are free; SNS email is free for 1,000 messages a month. Starting and stopping a `t3.micro` for a minute costs **under a cent**. Any Region works.
+</Callout>
+
+**Before you start:** have an SNS topic with a confirmed email subscription, as in the [SNS lab](/docs/integration/sns#hands-on-lab-an-email-notification).
+
+<Steps>
+<Step>
+
+### Create the rule
+
+**EventBridge → Rules → Create rule**. Name `saa-ec2-state`, event bus **default**, rule type **Rule with an event pattern**. Event source **AWS services → EC2 → EC2 Instance State-change Notification**, any state. Target **SNS topic** → your topic. Create.
+
+</Step>
+<Step>
+
+### Trigger it
+
+Stop (or start) any EC2 instance, such as `saa-web`. Within a minute you receive an email containing the event JSON, with the instance ID and the new state.
+
+</Step>
+</Steps>
+
+**Expected result:** an email for every EC2 state change, without writing code.
+
+**Clean up:** delete the `saa-ec2-state` rule (and the SNS topic if you no longer need it).
+
+## AWS documentation
+
+- [What is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)
+- [Amazon EventBridge event buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html)
+- [Archiving and replaying events](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html)
+- [Amazon EventBridge schema registry](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-schema-registry.html)
+- [Sending and receiving events between AWS accounts](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html)
+- [Amazon EventBridge Pipes](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html)
+- [What is Amazon EventBridge Scheduler?](https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html)

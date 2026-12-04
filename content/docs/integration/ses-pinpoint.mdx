@@ -1,0 +1,53 @@
+---
+title: Amazon SES and Pinpoint
+description: Amazon SES for sending email at scale, Amazon Pinpoint for marketing messages, and what replaced Pinpoint after its end of support.
+---
+
+<Callout type="info" title="Not on the exam list" icon="CircleSlash" color="slate">
+SES and Pinpoint are in the course but not on the current SAA-C03 list of in-scope services. Read this page to recognize them, especially in wrong answers.
+</Callout>
+
+## Amazon SES
+
+**[Amazon SES](/docs/glossary#term-amazon-ses)** (Simple Email Service) is a fully managed service to **send emails** securely, globally and at scale.
+
+- **Inbound and outbound** email.
+- **Reputation dashboard**, performance insights and anti-spam feedback.
+- **Statistics:** deliveries, bounces, feedback loop results, email opens.
+- Supports **DKIM** (DomainKeys Identified Mail) and **SPF** (Sender Policy Framework), which prove the emails really come from the sender's domain.
+- **Flexible IP deployment:** shared, dedicated, or customer-owned IP addresses.
+- Applications send email using the **console, the APIs or SMTP**.
+- **Use cases:** transactional emails (receipts, password resets), marketing and bulk emails.
+
+SNS can also send email, but only simple notifications to subscribers of a topic; SES is for proper application email at scale.
+
+## Amazon Pinpoint
+
+**Amazon Pinpoint** was a scalable **two-way** (outbound and inbound) **marketing communications** service:
+
+- email, SMS, push, voice and in-app messaging;
+- **segments** and personalized content for the right customers;
+- receiving **replies**;
+- scaling to billions of messages a day;
+- **use cases:** marketing, bulk and transactional SMS campaigns.
+
+**Compared with SNS and SES:** with SNS and SES the application manages each message's audience, content and delivery schedule itself. Pinpoint provides message **templates**, delivery **schedules**, highly targeted **segments** and full **campaigns**.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+**AWS ended support for Amazon Pinpoint on 30 October 2026.** Its SMS, voice, mobile push and one-time-password APIs carry on as **AWS End User Messaging**; email moves to **Amazon SES**; segments, campaigns and journeys move to **Amazon Connect**.
+</Callout>
+
+## Exam tips
+
+- **"Send transactional or marketing email from an application"** → SES.
+- **"Simple notifications to subscribers (email, SMS)"** → SNS.
+- **"Marketing campaigns with segments and templates"** → was Pinpoint; now Amazon Connect and End User Messaging.
+
+## Common traps
+
+- **"Use SES to fan out messages to SQS queues."** That's SNS.
+
+## AWS documentation
+
+- [What is Amazon SES?](https://docs.aws.amazon.com/ses/latest/dg/Welcome.html)
+- [Amazon Pinpoint end of support](https://docs.aws.amazon.com/pinpoint/latest/userguide/migrate.html)

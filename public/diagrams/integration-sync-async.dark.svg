@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Synchronous versus asynchronous communication: with synchronous calls the buying service calls the shipping service directly, so the shipping service must keep up; with asynchronous messaging the buying service sends work to a queue and moves on, and the shipping service processes it at its own pace</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<text x="16" y="28" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#A1A1A6" text-anchor="start">SYNCHRONOUS: APP TO APP</text>
+<rect x="16" y="40" width="200" height="56" rx="12" fill="#60A5FA" fill-opacity="0.1" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1"/>
+<text x="116" y="65" font-size="12.5" font-weight="600" fill="#60A5FA" text-anchor="middle">Buying service</text>
+<text x="116" y="82" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">calls directly</text>
+<rect x="484" y="40" width="200" height="56" rx="12" fill="#60A5FA" fill-opacity="0.1" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1"/>
+<text x="584" y="65" font-size="12.5" font-weight="600" fill="#60A5FA" text-anchor="middle">Shipping service</text>
+<text x="584" y="82" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">must keep up</text>
+<path d="M220,68 L480,68" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="16" y="136" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#F472B6" text-anchor="start">ASYNCHRONOUS: APP TO QUEUE TO APP</text>
+<rect x="16" y="148" width="200" height="56" rx="12" fill="#60A5FA" fill-opacity="0.1" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1"/>
+<text x="116" y="173" font-size="12.5" font-weight="600" fill="#60A5FA" text-anchor="middle">Buying service</text>
+<text x="116" y="190" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">sends and moves on</text>
+<rect x="266" y="148" width="168" height="56" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="278" y="154" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="285" y="161" width="30" height="30" viewBox="0 0 48 48"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M37.449,22.261 L37.449,26.221 L35.026,24.207 L37.449,22.261 Z M37.81,29.121 C37.993,29.273 38.22,29.352 38.449,29.352 C38.594,29.352 38.738,29.321 38.874,29.257 C39.224,29.092 39.449,28.74 39.449,28.352 L39.449,20.176 C39.449,19.791 39.228,19.441 38.882,19.275 C38.535,19.108 38.123,19.156 37.823,19.397 L32.819,23.414 C32.585,23.602 32.448,23.885 32.4449503,24.185 C32.442,24.486 32.575,24.771 32.806,24.963 L37.81,29.121 Z M10.527,22.307 L12.951,24.322 L10.527,26.267 L10.527,22.307 Z M9.095,29.253 C9.232,29.32 9.38,29.352 9.527,29.352 C9.751,29.352 9.972,29.277 10.153,29.132 L15.158,25.115 C15.392,24.927 15.529,24.644 15.5320497,24.344 C15.535,24.043 15.402,23.758 15.171,23.566 L10.166,19.407 C9.868,19.16 9.453,19.107 9.102,19.271 C8.752,19.436 8.527,19.788 8.527,20.176 L8.527,28.352 C8.527,28.737 8.748,29.087 9.095,29.253 L9.095,29.253 Z M28.368,34.027 L30.368,34.027 L30.368,14.747 L28.368,14.747 L28.368,34.027 Z M23.121,34.027 L25.121,34.027 L25.121,14.747 L23.121,14.747 L23.121,34.027 Z M17.711,34.027 L19.711,34.027 L19.711,14.747 L17.711,14.747 L17.711,34.027 Z M3.999,35.773 L43.977,35.773 L43.977,13.001 L3.999,13.001 L3.999,35.773 Z M44.977,11 L3,11 C2.447,11 2,11.448 2,12 L2,36.773 C2,37.325 2.447,37.773 3,37.773 L44.977,37.773 C45.53,37.773 45.977,37.325 45.977,36.773 L45.977,12 C45.977,11.448 45.53,11 44.977,11 L44.977,11 Z" fill="#E7157B"></path></g></svg>
+<text x="332" y="173" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Queue</text>
+<text x="332" y="189" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">holds the work</text>
+<rect x="484" y="148" width="200" height="56" rx="12" fill="#60A5FA" fill-opacity="0.1" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1"/>
+<text x="584" y="173" font-size="12.5" font-weight="600" fill="#60A5FA" text-anchor="middle">Shipping service</text>
+<text x="584" y="190" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">works at its own pace</text>
+<path d="M220,176 L262,176" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M438,176 L480,176" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+</svg>

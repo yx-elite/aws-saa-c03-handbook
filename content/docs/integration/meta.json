@@ -1,0 +1,21 @@
+{
+  "title": "Application Integration",
+  "icon": "Workflow",
+  "pages": [
+    "---Queues: SQS---",
+    "sqs",
+    "sqs-fifo-patterns",
+    "---Notifications: SNS---",
+    "sns",
+    "sns-fan-out",
+    "---Streaming---",
+    "kinesis",
+    "sqs-sns-kinesis",
+    "---More integration---",
+    "amazon-mq",
+    "eventbridge",
+    "step-functions",
+    "appflow",
+    "ses-pinpoint"
+  ]
+}

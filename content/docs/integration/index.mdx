@@ -1,0 +1,86 @@
+---
+title: Application Integration
+description: Why applications talk through queues, topics and streams instead of calling each other directly, and the map of this group.
+---
+
+## What it is
+
+As soon as more than one application runs, they need to talk to each other. A web shop's **buying service** has to tell the **shipping service** about each new order. There are two ways to do it.
+
+<figure>
+
+![Synchronous versus asynchronous communication: with synchronous calls the buying service calls the shipping service directly, so the shipping service must keep up; with asynchronous messaging the buying service sends work to a queue and moves on, and the shipping service processes it at its own pace](/diagrams/integration-sync-async.light.svg)
+![Synchronous versus asynchronous communication: with synchronous calls the buying service calls the shipping service directly, so the shipping service must keep up; with asynchronous messaging the buying service sends work to a queue and moves on, and the shipping service processes it at its own pace](/diagrams/integration-sync-async.dark.svg)
+
+<figcaption>Calling directly, or leaving the work in a queue.</figcaption>
+</figure>
+
+- **Synchronous** (application to application): the buying service calls the shipping service and waits. Simple, but if shipping is slow or down, buying is too. Sudden spikes are a problem: what if 1,000 videos suddenly need encoding when the usual load is 10?
+- **Asynchronous** or event-based (application to queue to application): the buying service drops a message in a queue and carries on; the shipping service picks it up when it can.
+
+The second way **[decouples](/docs/glossary#term-decoupling)** the applications: each one can scale, fail and be updated on its own. AWS offers three models for it:
+
+- **SQS**, the **queue** model;
+- **SNS**, the **pub/sub** (publish/subscribe) model;
+- **Kinesis**, the **real-time streaming** model.
+
+These services scale independently from the application. The group also covers **Amazon MQ** (for apps using standard broker protocols), **EventBridge** (event routing), **Step Functions** (workflows), **AppFlow** (SaaS data transfer) and the email and messaging services **SES** and **Pinpoint**.
+
+<Callout type="info" title="Example" icon="Lightbulb" color="teal">
+A video site lets users upload videos. The web tier saves each upload to S3 and puts a message in an **SQS** queue. A fleet of EC2 workers encodes videos from the queue, scaling with its length. When a video is ready, an **SNS** topic tells the user by email and updates the search index. During a viral spike, uploads keep working: the queue just grows for a while.
+</Callout>
+
+## In this group
+
+### Queues: SQS
+
+<Cards>
+  <Card title="Amazon SQS" href="/docs/integration/sqs" description="Standard queues, producers and consumers, visibility timeout, long polling." />
+  <Card title="SQS FIFO and patterns" href="/docs/integration/sqs-fifo-patterns" description="FIFO queues, dead-letter queues, SQS as a buffer." />
+</Cards>
+
+### Notifications: SNS
+
+<Cards>
+  <Card title="Amazon SNS" href="/docs/integration/sns" description="Topics, subscribers, publishing and security." />
+  <Card title="SNS fan-out and filtering" href="/docs/integration/sns-fan-out" description="SNS + SQS fan-out, FIFO topics, message filtering." />
+</Cards>
+
+### Streaming
+
+<Cards>
+  <Card title="Kinesis and Data Firehose" href="/docs/integration/kinesis" description="Kinesis Data Streams, capacity modes, Amazon Data Firehose." />
+  <Card title="SQS vs SNS vs Kinesis" href="/docs/integration/sqs-sns-kinesis" description="Which one to pick, side by side." />
+</Cards>
+
+### More integration
+
+<Cards>
+  <Card title="Amazon MQ" href="/docs/integration/amazon-mq" description="Managed ActiveMQ and RabbitMQ for existing apps." />
+  <Card title="Amazon EventBridge" href="/docs/integration/eventbridge" description="Event buses, rules, schedules, archive and replay." />
+  <Card title="AWS Step Functions" href="/docs/integration/step-functions" description="Visual workflows that orchestrate services." />
+  <Card title="Amazon AppFlow" href="/docs/integration/appflow" description="Move data between SaaS apps and AWS." />
+  <Card title="Amazon SES and Pinpoint" href="/docs/integration/ses-pinpoint" description="Sending email and marketing messages." />
+</Cards>
+
+## Exam tips
+
+- **"Decouple", "absorb spikes", "the backend can't keep up"** → SQS between the tiers.
+- **"Send one message to many receivers"** → SNS (often SNS + SQS fan-out).
+- **"Real-time streaming", "clickstream", "IoT data", "replay"** → Kinesis Data Streams.
+- **"Load streaming data into S3 or Redshift with no code"** → Amazon Data Firehose.
+- **"Migrate an app that uses MQTT, AMQP or JMS without rewriting it"** → Amazon MQ.
+- **"React to an event in an AWS service", "cron job"** → EventBridge.
+- **"Orchestrate several Lambda functions with retries and human approval"** → Step Functions.
+
+## Common traps
+
+- **"Call the other service's API directly for reliability."** Direct calls couple the services; a queue keeps work safe when one side is down.
+- **"SNS keeps messages until a subscriber reads them."** SNS doesn't store messages; put an SQS queue behind it.
+
+## AWS documentation
+
+- [What is Amazon SQS?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
+- [What is Amazon SNS?](https://docs.aws.amazon.com/sns/latest/dg/welcome.html)
+- [What is Amazon Kinesis Data Streams?](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)
+- [What is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)
