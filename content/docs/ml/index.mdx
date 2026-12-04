@@ -1,0 +1,69 @@
+---
+title: Machine Learning
+description: The AWS machine learning services for the exam, what each one does in one line, which are in scope, and how to pick one from a question's keywords.
+---
+
+## Ready-made AI vs custom models
+
+AWS machine learning comes in two layers:
+
+- **AI services:** pre-trained models behind a simple API. An application sends an image, a document, audio or text and gets an answer back, with **no ML expertise**. Most of the exam's ML questions are about these.
+- **Custom models:** **SageMaker AI**, for data scientists who build, train and deploy their own models.
+
+The SAA-C03 exam mostly tests **matching the use case to the service**.
+
+<figure>
+
+![AWS machine learning services: Rekognition for images and video, Textract for documents, Transcribe for speech to text, Polly for text to speech, Translate for translation, Comprehend for natural language processing, Lex and Connect for chatbots and contact centers, Kendra for document search, SageMaker AI to build custom models, and Personalize for recommendations](/diagrams/ml-services-map.light.svg)
+![AWS machine learning services: Rekognition for images and video, Textract for documents, Transcribe for speech to text, Polly for text to speech, Translate for translation, Comprehend for natural language processing, Lex and Connect for chatbots and contact centers, Kendra for document search, SageMaker AI to build custom models, and Personalize for recommendations](/diagrams/ml-services-map.dark.svg)
+
+<figcaption>One service per kind of input.</figcaption>
+</figure>
+
+## Summary
+
+- **[Rekognition](/docs/ml/vision-documents#amazon-rekognition):** face detection, labelling, celebrity recognition, content moderation.
+- **[Transcribe](/docs/ml/speech-language#amazon-transcribe):** audio to text (for example subtitles).
+- **[Polly](/docs/ml/speech-language#amazon-polly):** text to audio.
+- **[Translate](/docs/ml/speech-language#amazon-translate):** translations.
+- **[Lex](/docs/ml/lex-connect-kendra#amazon-lex):** build conversational bots (chatbots).
+- **[Connect](/docs/ml/lex-connect-kendra#amazon-connect):** cloud contact center.
+- **[Comprehend](/docs/ml/speech-language#amazon-comprehend):** natural language processing.
+- **[SageMaker AI](/docs/ml/sagemaker-personalize#amazon-sagemaker-ai):** machine learning for every developer and data scientist.
+- **[Kendra](/docs/ml/lex-connect-kendra#amazon-kendra):** ML-powered search engine.
+- **[Personalize](/docs/ml/sagemaker-personalize#amazon-personalize):** real-time personalized recommendations.
+- **[Textract](/docs/ml/vision-documents#amazon-textract):** detect text and data in documents.
+
+<Callout type="info" title="Not on the exam list" icon="CircleSlash" color="slate">
+The exam guide's in-scope ML services are **Comprehend, Lex, Polly, Rekognition, SageMaker AI, Textract, Transcribe and Translate**. **Kendra** and **Connect** aren't on the current list, and **Personalize** is on the out-of-scope list. They're still covered here, because they appear in the course and help rule out wrong answers.
+</Callout>
+
+## In this group
+
+<Cards>
+  <Card title="Rekognition and Textract" href="/docs/ml/vision-documents" description="Images, video, content moderation, and documents." />
+  <Card title="Transcribe, Polly, Translate, Comprehend" href="/docs/ml/speech-language" description="Speech and text: hear, speak, translate, understand." />
+  <Card title="Lex, Connect and Kendra" href="/docs/ml/lex-connect-kendra" description="Chatbots, contact centers and intelligent search." />
+  <Card title="SageMaker AI and Personalize" href="/docs/ml/sagemaker-personalize" description="Build custom models, and recommendations." />
+</Cards>
+
+## Exam tips
+
+- **"Detect objects, faces, unsafe content in images or video"** → Rekognition.
+- **"Extract text, forms, tables from scanned documents"** → Textract.
+- **"Speech to text", "subtitles", "call transcripts"** → Transcribe. **"Text to speech", "app that talks"** → Polly.
+- **"Translate content for international users"** → Translate.
+- **"Sentiment", "key phrases", "entities in text"** → Comprehend; **"clinical text", "PHI"** → Comprehend Medical.
+- **"Chatbot"** → Lex. **"Call center"** → Connect.
+- **"Build, train and deploy custom ML models"** → SageMaker AI.
+
+## Common traps
+
+- **"Rekognition for text in scanned forms."** Rekognition finds text in photos; Textract extracts structured data (forms, tables) from documents.
+- **"Comprehend translates text."** Comprehend analyses text; Translate translates it.
+- **"Use SageMaker AI to add image labelling to an app."** A pre-trained AI service (Rekognition) needs no model building.
+
+## AWS documentation
+
+- [Machine learning on AWS](https://aws.amazon.com/ai/machine-learning/)
+- [SAA-C03 in-scope services](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html)

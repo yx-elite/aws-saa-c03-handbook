@@ -1,0 +1,12 @@
+{
+  "title": "Machine Learning",
+  "icon": "Brain",
+  "pages": [
+    "---AI services---",
+    "vision-documents",
+    "speech-language",
+    "lex-connect-kendra",
+    "---Custom models---",
+    "sagemaker-personalize"
+  ]
+}

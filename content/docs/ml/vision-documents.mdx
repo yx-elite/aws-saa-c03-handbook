@@ -1,0 +1,128 @@
+---
+title: Rekognition and Textract
+description: Amazon Rekognition for finding objects, people, text and unsafe content in images and video, content moderation with Amazon A2I, and Amazon Textract for extracting text and data from documents.
+---
+
+## Amazon Rekognition
+
+**[Amazon Rekognition](/docs/glossary#term-amazon-rekognition)** finds **objects, people, text and scenes** in **images and videos** using machine learning.
+
+- **Facial analysis** and **facial search**, for user verification and people counting.
+- Create a database of **"familiar faces"** (a face collection), or compare against **celebrities**.
+- Works on images and stored videos in S3, and on **streaming video** (for example from Kinesis Video Streams).
+- **Custom Labels:** train it to recognise things specific to a business, such as its logo or products.
+
+**Use cases:**
+
+- labelling (tag photos with "beach", "car", "dog");
+- **content moderation**;
+- text detection (text in photos, such as street signs);
+- face detection and analysis (age range, emotions…);
+- face search and verification;
+- celebrity recognition.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The slides list **pathing** (tracking people through a video, for example for sports game analysis). AWS **ended support for Rekognition People Pathing on 31 October 2025**, so it's no longer available.
+</Callout>
+
+## Rekognition content moderation
+
+<figure>
+
+![Rekognition content moderation: a user uploads an image or video; Rekognition returns moderation labels with confidence scores; items whose confidence is at or above the set minimum threshold are flagged and can go to Amazon Augmented AI for human review, and the rest are published](/diagrams/ml-rekognition-moderation.light.svg)
+![Rekognition content moderation: a user uploads an image or video; Rekognition returns moderation labels with confidence scores; items whose confidence is at or above the set minimum threshold are flagged and can go to Amazon Augmented AI for human review, and the rest are published](/diagrams/ml-rekognition-moderation.dark.svg)
+
+<figcaption>Flag above the threshold, let humans review.</figcaption>
+</figure>
+
+- **Detect content that is inappropriate, unwanted or offensive** in images and videos.
+- Used in social media, broadcast media, advertising and e-commerce to create a **safer user experience**.
+- **Set a minimum confidence threshold** for the items that will be flagged: a higher threshold flags less, with fewer false alarms.
+- **Flag sensitive content for manual review** in **[Amazon Augmented AI (A2I)](/docs/glossary#term-amazon-augmented-ai)**, which is built into Rekognition.
+- Helps **comply with regulations**.
+
+## Amazon Textract
+
+<figure>
+
+![Amazon Textract: a scanned driving licence is analysed by Textract, which returns structured fields such as document ID, name, date of birth and class; Textract reads printed text, handwriting, forms, tables, and identity documents and invoices](/diagrams/ml-textract.light.svg)
+![Amazon Textract: a scanned driving licence is analysed by Textract, which returns structured fields such as document ID, name, date of birth and class; Textract reads printed text, handwriting, forms, tables, and identity documents and invoices](/diagrams/ml-textract.dark.svg)
+
+<figcaption>From a scanned document to structured data.</figcaption>
+</figure>
+
+**[Amazon Textract](/docs/glossary#term-amazon-textract)** **automatically extracts text, handwriting and data** from any scanned document using AI and ML.
+
+- **Extract data from forms and tables** (key-value pairs like `Name: Jane Doe`, table cells), not just raw text.
+- Read and process **any type of document** (PDFs, images…).
+- Specialised analysis for **invoices and receipts**, **identity documents** (driving licences, passports) and **mortgage loan packages**.
+- **Queries:** ask for a field in plain language ("What is the policy number?").
+
+**Use cases:**
+
+- **financial services:** invoices, financial reports;
+- **healthcare:** medical records, insurance claims;
+- **public sector:** tax forms, ID documents, passports.
+
+Textract now also has **Textract Insights**, a generative AI capability that turns mixed documents into structured data in a customer-defined shape. It's newer than the course.
+
+## Real-world examples
+
+- **A photo-sharing app** runs every upload through Rekognition moderation and sends borderline images to human reviewers in A2I.
+- **A bank** uses Rekognition face comparison to check that a selfie matches the photo on an ID card during account opening.
+- **An insurer** extracts claim numbers, dates and amounts from thousands of scanned claim forms a day with Textract.
+
+## Exam tips
+
+- **"Detect objects, scenes, faces, celebrities in images or video"** → Rekognition.
+- **"Moderate user-generated images and videos"** → Rekognition content moderation (+ A2I for human review).
+- **"Human review of low-confidence ML results"** → Amazon Augmented AI (A2I).
+- **"Extract text and data from scanned forms, tables, invoices, IDs"** → Textract.
+
+## Common traps
+
+- **"Textract for faces"** or **"Rekognition for invoice tables."** Images and video → Rekognition; documents → Textract.
+- **"Lower the confidence threshold to reduce false positives."** A lower threshold flags more; raise it to flag less.
+
+## Hands-on lab: label an image with Rekognition
+
+**Goal:** see Rekognition labels and moderation results on your own image.
+
+<Callout type="warn" title="Costs money">
+Rekognition image analysis costs about **$0.001 per image**, so a few tests cost less than a cent. Use a Region where Rekognition is available, such as us-east-1.
+</Callout>
+
+<Steps>
+<Step>
+
+### Detect labels
+
+Open **Rekognition → Label detection** (under Demos). Upload a photo, for example of your desk.
+
+</Step>
+<Step>
+
+### Read the results
+
+Look at the labels ("Laptop", "Cup"…) and the confidence for each. Expand the **Response** to see the JSON the API returns.
+
+</Step>
+<Step>
+
+### Try moderation
+
+Open **Content moderation** under Demos with the same photo. A normal photo returns no moderation labels.
+
+</Step>
+</Steps>
+
+**Expected result:** a list of labels with confidence scores, and an empty moderation result.
+
+**Clean up:** nothing to delete; the demo doesn't store your image.
+
+## AWS documentation
+
+- [What is Amazon Rekognition?](https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html)
+- [Moderating content](https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html)
+- [Reviewing inappropriate content with Amazon A2I](https://docs.aws.amazon.com/rekognition/latest/dg/a2i-rekognition.html)
+- [What is Amazon Textract?](https://docs.aws.amazon.com/textract/latest/dg/what-is.html)
