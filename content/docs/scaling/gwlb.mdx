@@ -1,0 +1,68 @@
+---
+title: Gateway Load Balancer
+description: A layer 3 load balancer that sends all network traffic through a fleet of third-party virtual appliances such as firewalls, using GENEVE.
+---
+
+## What it is
+
+Many companies must inspect all their network traffic with **third-party appliances**: firewalls, intrusion detection and prevention systems (IDS/IPS), deep packet inspection, payload manipulation. Running a fleet of these appliances, scaling it and keeping traffic flowing through it is hard.
+
+The **[Gateway Load Balancer](/docs/glossary#term-gateway-load-balancer)** (GWLB) is built to **deploy, scale and manage** such virtual appliances in AWS. It works at **layer 3** (IP packets, all ports) and combines two jobs:
+
+- a **transparent network gateway**: a single entry and exit point for all traffic;
+- a **load balancer** that spreads that traffic across the appliances and scales with demand.
+
+## How it works
+
+<figure>
+
+![A route table sends user traffic to the Gateway Load Balancer, which passes it over GENEVE port 6081 to a target group of appliances; inspected traffic returns and goes on to the application](/diagrams/scaling-gwlb.light.svg)
+![A route table sends user traffic to the Gateway Load Balancer, which passes it over GENEVE port 6081 to a target group of appliances; inspected traffic returns and goes on to the application](/diagrams/scaling-gwlb.dark.svg)
+
+<figcaption>Traffic takes a detour through the appliances.</figcaption>
+</figure>
+
+1. **Route tables** are changed so traffic between users and the application goes to the GWLB (through a **Gateway Load Balancer endpoint** in the VPC).
+2. The GWLB forwards the packets to an appliance in its **target group**, wrapped in the **GENEVE protocol on port 6081**.
+3. The appliance **inspects** the traffic and either drops it or sends it back to the GWLB.
+4. Allowed traffic continues to the **application**. Neither side notices the detour.
+
+The GWLB keeps each flow on the same appliance (flow stickiness), so stateful firewalls see both directions of a connection.
+
+### Target groups
+
+- **EC2 instances**;
+- **IP addresses**, which must be private IPs.
+
+## Exam tips
+
+- **"Third-party firewall / IDS / IPS / deep packet inspection appliances"**, **"inspect all traffic"** → Gateway Load Balancer.
+- **"GENEVE protocol on port 6081"** → GWLB.
+- **"Layer 3"** load balancer → GWLB (ALB is layer 7, NLB layer 4).
+
+## Common traps
+
+- **"Use an NLB to send traffic through firewall appliances."** For transparent inspection of all traffic, GWLB is the purpose-built answer.
+- **"GWLB routes HTTP requests by path."** It works on IP packets; it doesn't read HTTP.
+
+## Check yourself
+
+A GWLB lab needs licensed appliance software from the AWS Marketplace and a second VPC, so instead:
+
+<Accordions>
+<Accordion title="A company must send all internet traffic for its VPCs through a fleet of third-party next-generation firewalls that scales with traffic.">
+
+A Gateway Load Balancer with the firewall instances in its target group, and Gateway Load Balancer endpoints plus route table changes in each VPC.
+
+</Accordion>
+<Accordion title="Which protocol and port does a Gateway Load Balancer use to talk to its appliances?">
+
+GENEVE on port 6081.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is a Gateway Load Balancer?](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html)
+- [Getting started with Gateway Load Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/getting-started.html)

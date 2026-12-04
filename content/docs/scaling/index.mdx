@@ -1,0 +1,83 @@
+---
+title: Load Balancing & Auto Scaling
+description: Scalability, elasticity and high availability, and how Elastic Load Balancing and EC2 Auto Scaling deliver them.
+---
+
+## What it is
+
+An app that runs on one server has two problems: when traffic grows, the server gets slow, and when the server fails, the app is down. This group covers the two services that fix both:
+
+- **[Elastic Load Balancing](/docs/glossary#term-elastic-load-balancing)** spreads requests over many servers and stops sending traffic to failed ones.
+- **[Amazon EC2 Auto Scaling](/docs/glossary#term-auto-scaling-group)** adds and removes servers as the load changes, and replaces failed ones.
+
+Used together, across several Availability Zones, they're the standard design for almost every web application on AWS.
+
+## Scalability and high availability
+
+<figure>
+
+![Vertical scaling moves to a bigger instance, horizontal scaling adds instances, high availability spreads them across AZs](/diagrams/scaling-three-ideas.light.svg)
+![Vertical scaling moves to a bigger instance, horizontal scaling adds instances, high availability spreads them across AZs](/diagrams/scaling-three-ideas.dark.svg)
+
+<figcaption>Three ideas that are often confused.</figcaption>
+</figure>
+
+**[Scalability](/docs/glossary#term-scalability)** means a system can handle a bigger load by adapting. There are two kinds. The course explains them with a call centre:
+
+### Vertical scalability (scale up and down)
+
+Make the instance **bigger**, like replacing a junior phone operator with a senior one who handles more calls.
+
+- Example: move an app from a `t3.micro` to a `t3.large`. On EC2 the range runs from `t3.nano` (0.5 GiB of memory) to high-memory U instances with up to 32 TiB.
+- Common for systems that aren't distributed, such as a **database**. RDS and ElastiCache scale vertically.
+- There's always a **hardware limit**, and changing size usually means a restart.
+
+### Horizontal scalability (scale out and in)
+
+Add **more** instances, like hiring more operators. This is also called **[elasticity](/docs/glossary#term-elasticity)** when it happens automatically with demand.
+
+- Needs a **distributed** system: the app must work when requests land on any instance.
+- Normal for modern web applications, and straightforward on AWS with **Auto Scaling groups** and **load balancers**.
+
+### High availability
+
+**[High availability](/docs/glossary#term-high-availability)** means running the app in **at least two data centres** (Availability Zones), so it survives losing one, like having call centres in two cities.
+
+- **Active:** instances in every AZ serve traffic at once (horizontal scaling across AZs).
+- **Passive:** a standby waits in another AZ and takes over on failure (for example RDS Multi-AZ).
+- For EC2: an **Auto Scaling group** and a **load balancer**, both set to use several AZs.
+
+Scalability is about **load**; high availability is about **failure**. They usually go together, but one doesn't guarantee the other: ten instances in one AZ scale well but go down with the AZ.
+
+## In this group
+
+### Load balancing
+
+<Cards>
+  <Card title="Elastic Load Balancing" href="/docs/scaling/elb-overview" description="What a load balancer does, health checks, the four types, security groups." />
+  <Card title="Application Load Balancer" href="/docs/scaling/alb" description="Layer 7 routing by path, host, header and query string." />
+  <Card title="Network Load Balancer" href="/docs/scaling/nlb" description="Layer 4 TCP/UDP, static IPs, extreme performance." />
+  <Card title="Gateway Load Balancer" href="/docs/scaling/gwlb" description="Send traffic through firewalls and other virtual appliances." />
+  <Card title="Sticky sessions and cross-zone" href="/docs/scaling/sticky-sessions-cross-zone" description="Keeping a user on one target, and spreading load across AZs." />
+  <Card title="SSL/TLS, SNI and draining" href="/docs/scaling/ssl-tls-sni" description="HTTPS on load balancers, many certificates, deregistration delay." />
+</Cards>
+
+### Auto Scaling
+
+<Cards>
+  <Card title="Auto Scaling groups" href="/docs/scaling/auto-scaling-groups" description="Min, desired and max capacity, launch templates, health checks." />
+  <Card title="Scaling policies" href="/docs/scaling/scaling-policies" description="Target tracking, step, scheduled, predictive; cooldowns, warm pools, instance refresh." />
+</Cards>
+
+## Exam tips
+
+- **"Handle more load by adding instances"**, **"elastic"** → horizontal scaling with an Auto Scaling group.
+- **"Survive the failure of an AZ / data centre"** → instances in at least two AZs behind a load balancer.
+- **"Database needs more power"** → usually vertical scaling (a bigger instance class), or read replicas.
+- **"Highly available and scalable web tier"** → ALB + Auto Scaling group across multiple AZs.
+
+## AWS documentation
+
+- [What is Elastic Load Balancing?](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html)
+- [What is Amazon EC2 Auto Scaling?](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html)
+- [Reliability pillar: design for horizontal scaling](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)

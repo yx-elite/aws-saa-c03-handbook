@@ -1,0 +1,16 @@
+{
+  "title": "Load Balancing & Auto Scaling",
+  "icon": "Network",
+  "pages": [
+    "---Load balancing---",
+    "elb-overview",
+    "alb",
+    "nlb",
+    "gwlb",
+    "sticky-sessions-cross-zone",
+    "ssl-tls-sni",
+    "---Auto Scaling---",
+    "auto-scaling-groups",
+    "scaling-policies"
+  ]
+}
