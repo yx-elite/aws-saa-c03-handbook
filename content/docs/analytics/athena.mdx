@@ -1,0 +1,144 @@
+---
+title: Amazon Athena
+description: Athena as serverless SQL on data in S3, its pricing, how columnar formats, compression and partitions cut cost and time, and federated queries across other data sources.
+---
+
+## What it is
+
+<figure>
+
+![Amazon Athena: logs such as VPC Flow Logs, ELB logs and CloudTrail land in S3 as CSV, JSON or Parquet; Athena queries them in place with serverless SQL, writes results to an S3 results bucket, and feeds QuickSight reports and dashboards; billing is 5 dollars per TB scanned](/diagrams/analytics-athena.light.svg)
+![Amazon Athena: logs such as VPC Flow Logs, ELB logs and CloudTrail land in S3 as CSV, JSON or Parquet; Athena queries them in place with serverless SQL, writes results to an S3 results bucket, and feeds QuickSight reports and dashboards; billing is 5 dollars per TB scanned](/diagrams/analytics-athena.dark.svg)
+
+<figcaption>Point Athena at S3 and write SQL.</figcaption>
+</figure>
+
+**[Amazon Athena](/docs/glossary#term-amazon-athena)** is a **serverless** query service that analyses data **stored in Amazon S3** with **standard SQL**.
+
+- There's nothing to load or provision: a table is defined over files in S3, then queried.
+- Supports **CSV, JSON, ORC, Avro, Parquet** (and more, such as logs and Amazon Ion).
+- Query **results are written to S3**.
+- **Pricing:** **$5 per TB of data scanned** (10 MB minimum per query). DDL statements and failed queries are free.
+- Commonly used with **QuickSight** for reports and dashboards, and with the **Glue Data Catalog** for table definitions.
+- Athena can also run **Apache Spark** code in notebooks.
+
+**Use cases:** business intelligence, ad-hoc analysis and reporting; querying **VPC Flow Logs, ELB logs, CloudTrail trails**, [S3 access logs](/docs/s3/mfa-delete-access-logs#s3-server-access-logs) and other AWS logs.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The slides say Athena is built on **Presto**. Today's engine (engine version 3) is built on **Trino**, the successor project to Presto, with improvements from both. For the exam this changes nothing: Athena is serverless SQL on S3.
+</Callout>
+
+## Performance and cost
+
+Billing is for the data **scanned**, so scanning less is both **faster and cheaper**:
+
+- **Use columnar data** (**Apache Parquet** or **ORC**). A query reads only the columns it needs: a huge performance gain and a big saving. Use **[Glue](/docs/analytics/glue#convert-data-to-parquet)** to convert the data to Parquet or ORC.
+- **Compress the data** for smaller reads (Snappy, gzip, zstd, LZ4, bzip2…).
+- **Partition datasets** in S3, so queries filter on **virtual columns** and skip whole folders:
+  - `s3://bucket/table/<column>=<value>/<column>=<value>/…`
+  - for example `s3://athena-examples/flight/parquet/year=1991/month=1/day=1/`
+- **Use larger files** (over about 128 MB) to cut overhead. Many small files slow queries down.
+
+For example, a 3 TB CSV file costs $15 per full scan. Compressed 3:1 with gzip, it costs $5. Stored as Parquet, a query that reads one of four columns scans only about 0.25 TB: **$1.25**.
+
+## Federated query
+
+<figure>
+
+![Athena Federated Query: one SQL query in Athena runs through data source connectors on Lambda to reach DynamoDB, RDS and Aurora, Redshift, DocumentDB, ElastiCache or an on-premises database over JDBC; results are stored in S3](/diagrams/analytics-athena-federated.light.svg)
+![Athena Federated Query: one SQL query in Athena runs through data source connectors on Lambda to reach DynamoDB, RDS and Aurora, Redshift, DocumentDB, ElastiCache or an on-premises database over JDBC; results are stored in S3](/diagrams/analytics-athena-federated.dark.svg)
+
+<figcaption>One query across many data stores.</figcaption>
+</figure>
+
+**[Athena Federated Query](/docs/glossary#term-athena-federated-query)** runs SQL across data stored in **relational, non-relational, object and custom data sources**, in AWS or on premises.
+
+- It uses **data source connectors**, which run on **AWS Lambda**, to read each source (CloudWatch Logs, DynamoDB, RDS, Redshift, DocumentDB, ElastiCache, HBase on EMR, on-premises databases over JDBC…).
+- A single query can **join** data from several sources.
+- Store the **results back in S3**.
+
+Since April 2026, some newly created connectors are registered in the Glue Data Catalog and no longer need a Lambda function in the customer's account. The exam idea stays the same: **connectors** let Athena query data outside S3.
+
+## Real-world examples
+
+- **A security team** queries six months of VPC Flow Logs in S3 to find every connection to a suspicious IP address, paying only for the data scanned.
+- **A retailer** converts daily CSV sales files to Parquet, partitioned by date, and its dashboards query only the last week: cost drops by more than 90%.
+- **An analyst** joins customer orders in DynamoDB with product data in Aurora in one Athena query, with federated query.
+
+## Exam tips
+
+- **"Analyse data in S3 using serverless SQL"** → Athena.
+- **"Query VPC Flow Logs, ELB logs, CloudTrail logs ad hoc"** → Athena.
+- **"Reduce Athena cost or improve performance"** → columnar formats (Parquet, ORC), compression, partitioning, larger files.
+- **"Run SQL across DynamoDB, RDS and on-premises data without moving it"** → Athena Federated Query.
+- **"Dashboards on Athena results"** → QuickSight.
+
+## Common traps
+
+- **"Athena needs a cluster" or "load the data into Athena first."** It's serverless and queries files in place.
+- **"Pay per hour."** Athena charges per TB scanned (unless capacity reservations are bought).
+- **"Partitioning by every column."** Too many small partitions and files make queries slower.
+
+## Hands-on lab: query a CSV file with Athena
+
+**Goal:** create a table over a CSV file in S3 and query it.
+
+<Callout type="warn" title="Costs money">
+Athena charges $5 per TB scanned with a 10 MB minimum per query, so ten test queries cost about **$0.0005**. S3 storage for a tiny file is a fraction of a cent. Any Region works.
+</Callout>
+
+<Steps>
+<Step>
+
+### Upload the data
+
+Create a bucket `saa-athena-<your-initials>` with folders `data/` and `results/`. Upload a file `data/sales.csv`:
+
+```text
+region,product,amount
+eu,shoes,120
+us,shoes,80
+eu,hats,45
+```
+
+</Step>
+<Step>
+
+### Point Athena at the results folder
+
+Open **Athena → Query editor → Settings → Manage** and set the query result location to `s3://saa-athena-<your-initials>/results/`.
+
+</Step>
+<Step>
+
+### Create the table
+
+Run:
+
+```sql
+CREATE EXTERNAL TABLE sales (region string, product string, amount int)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
+LOCATION 's3://saa-athena-<your-initials>/data/'
+TBLPROPERTIES ('skip.header.line.count'='1');
+```
+
+</Step>
+<Step>
+
+### Query it
+
+Run `SELECT region, SUM(amount) FROM sales GROUP BY region;`. Look at **Data scanned** under the results.
+
+</Step>
+</Steps>
+
+**Expected result:** `eu 165` and `us 80`, with a few bytes scanned (billed as 10 MB).
+
+**Clean up:** run `DROP TABLE sales;`, then empty and delete the bucket.
+
+## AWS documentation
+
+- [What is Amazon Athena?](https://docs.aws.amazon.com/athena/latest/ug/what-is.html)
+- [Amazon Athena pricing](https://aws.amazon.com/athena/pricing/)
+- [Optimize data for Athena](https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html)
+- [Use Amazon Athena Federated Query](https://docs.aws.amazon.com/athena/latest/ug/federated-queries.html)

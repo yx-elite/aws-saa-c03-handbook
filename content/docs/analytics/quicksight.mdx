@@ -1,0 +1,81 @@
+---
+title: Amazon QuickSight
+description: QuickSight (now AWS Quick Sight) for serverless BI dashboards, its data sources, the SPICE in-memory engine, column and row-level security, users and groups, and sharing dashboards.
+---
+
+## What it is
+
+**[Amazon QuickSight](/docs/glossary#term-amazon-quicksight)** is a **serverless, machine learning-powered business intelligence (BI)** service to create **interactive dashboards**.
+
+- Fast, automatically scalable, **embeddable** in the customer's own applications, with **per-session pricing** for readers.
+- **Use cases:** business analytics, building visualizations, ad-hoc analysis, getting business insights from data.
+- **Integrated** with RDS, Aurora, Athena, Redshift, S3 and more.
+- **In-memory computation** with the **[SPICE](/docs/glossary#term-spice)** engine, if data is **imported** into QuickSight.
+- **Enterprise edition:** **column-level security (CLS)** and **row-level security (RLS)**, so each user sees only the columns and rows they're allowed to.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+QuickSight has grown into **AWS Quick**, an AI-powered workspace. The BI dashboards live on as **AWS Quick Sight**, a feature of AWS Quick, and all QuickSight APIs keep working. The exam guide still calls it **Amazon QuickSight**, and so do these notes.
+</Callout>
+
+## Integrations
+
+<figure>
+
+![QuickSight: data from AWS sources such as RDS, Aurora, Redshift, Athena, S3, OpenSearch and Timestream, SaaS apps such as Salesforce and Jira, files and on-premises databases over JDBC is queried directly or imported into the SPICE in-memory engine, and shared as dashboards with users and groups](/diagrams/analytics-quicksight.light.svg)
+![QuickSight: data from AWS sources such as RDS, Aurora, Redshift, Athena, S3, OpenSearch and Timestream, SaaS apps such as Salesforce and Jira, files and on-premises databases over JDBC is queried directly or imported into the SPICE in-memory engine, and shared as dashboards with users and groups](/diagrams/analytics-quicksight.dark.svg)
+
+<figcaption>Many sources in, dashboards out.</figcaption>
+</figure>
+
+- **AWS services:** RDS, Aurora, Redshift, Athena, S3, OpenSearch, Timestream.
+- **SaaS apps:** Salesforce, Jira and others.
+- **Third-party and on-premises databases** over JDBC, such as Teradata.
+- **File imports:** XLSX, CSV, JSON, TSV, and log formats (ELF and CLF).
+
+Each dataset uses either a **direct query** (always fresh) or **SPICE** (imported into memory: faster, and reused without querying the source each time).
+
+## Dashboards and analyses
+
+- QuickSight has its own **users** (Standard edition) and **groups** (Enterprise edition). They exist **only within QuickSight, not in IAM** (accounts can also sign in through IAM Identity Center).
+- An **analysis** is where data is explored and visuals are built.
+- A **dashboard**:
+  - is a **read-only snapshot of an analysis** that can be shared;
+  - keeps the analysis configuration (filtering, parameters, controls, sort).
+- **The analysis or the dashboard can be shared** with users or groups.
+- A dashboard must be **published** before it can be shared.
+- Users who see the dashboard can also **see the underlying data** (limit it with RLS and CLS).
+
+## Real-world examples
+
+- **A sales director** opens a QuickSight dashboard each morning built on Athena queries over the sales data lake, with each regional manager seeing only their region's rows (RLS).
+- **A software company** embeds QuickSight dashboards in its customer portal and pays per reader session.
+
+## Exam tips
+
+- **"Business intelligence dashboards", "visualize data", "serverless BI"** → QuickSight.
+- **"Dashboards on data in S3"** → Athena + QuickSight.
+- **"Users should see only some columns or rows"** → QuickSight Enterprise CLS or RLS (or Lake Formation for the data lake).
+- **"Fast dashboards with in-memory data"** → import into SPICE.
+
+## Common traps
+
+- **"Manage QuickSight users as IAM users."** QuickSight users and groups are its own (or from an identity provider), not IAM users.
+- **"QuickSight stores and transforms the data."** It visualizes data; ETL belongs in Glue.
+
+## Check yourself
+
+QuickSight bills per user per month (with a free trial), so instead:
+
+<Accordions>
+<Accordion title="Managers in each country must see a shared sales dashboard, but only the rows for their own country.">
+
+Use QuickSight Enterprise edition with row-level security on the dataset, then publish the dashboard and share it with the managers' group.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is AWS Quick?](https://docs.aws.amazon.com/quicksight/latest/user/welcome.html)
+- [Importing data into SPICE](https://docs.aws.amazon.com/quicksight/latest/user/spice.html)
+- [Using row-level security](https://docs.aws.amazon.com/quicksight/latest/user/row-level-security.html)

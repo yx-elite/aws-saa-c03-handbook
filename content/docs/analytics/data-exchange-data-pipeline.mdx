@@ -1,0 +1,57 @@
+---
+title: Data Exchange, Data Pipeline and Kinesis Video Streams
+description: AWS Data Exchange for third-party data, AWS Data Pipeline and its maintenance mode, and Amazon Kinesis Video Streams for streaming and storing video from devices.
+---
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+These three services are on the exam guide's in-scope list but not in the course slides. This page is written from the AWS documentation.
+</Callout>
+
+## AWS Data Exchange
+
+**[AWS Data Exchange](/docs/glossary#term-aws-data-exchange)** lets customers **find, subscribe to and use third-party data** in the cloud: market data, weather, demographics, healthcare, financial data and more.
+
+- **Providers** publish **data products** in the **AWS Marketplace** catalogue; **subscribers** pay for and receive them.
+- Data set types: **files** (delivered to S3), **APIs**, **Amazon Redshift** tables (data sharing), **Amazon S3** data in place, and **Lake Formation** tables (preview).
+- Subscribed data updates arrive automatically, so there is no ingestion to build for each vendor.
+- Free **Open Data on AWS** datasets are also available.
+
+**Use case:** a hedge fund subscribes to a stock-price dataset and queries it in its own Redshift cluster as soon as the provider updates it.
+
+## AWS Data Pipeline
+
+**[AWS Data Pipeline](/docs/glossary#term-aws-data-pipeline)** **schedules and runs data movement and processing** between AWS services and on-premises data: for example, copy web server logs to S3 every day, then launch a weekly EMR cluster to build traffic reports.
+
+- It runs the work on **EC2 instances** or **EMR clusters** that it creates, and handles dependencies, retries and failure notifications.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+AWS Data Pipeline is **no longer available to new customers** and is in **maintenance mode** (no new features or Regions). AWS recommends **AWS Glue**, **Step Functions** or **Amazon MWAA** (managed Apache Airflow) instead. If a question offers Data Pipeline alongside one of these, the modern service is usually the better answer.
+</Callout>
+
+## Amazon Kinesis Video Streams
+
+**[Amazon Kinesis Video Streams](/docs/glossary#term-amazon-kinesis-video-streams)** **streams live video from devices to AWS** for analytics, machine learning and playback.
+
+- **Producers:** security cameras, body cameras, phones, dashcams; they can also send audio, images and radar data. One producer can send one or more streams.
+- Video is **stored durably**, **encrypted**, and **time-indexed** for the chosen **retention period**.
+- **Consumers** process it in real time or in batches: for example **[Amazon Rekognition](/docs/ml/vision-documents#amazon-rekognition) Video** for face or object detection, or custom ML models.
+- Supports **playback** (HLS) and **two-way, real-time media with WebRTC**.
+
+**Use case:** a smart-home company streams doorbell camera video to Kinesis Video Streams, detects people with Rekognition, and lets owners watch live from their phone.
+
+## Exam tips
+
+- **"Subscribe to third-party datasets", "buy data from providers"** → AWS Data Exchange.
+- **"Schedule data movement and processing"** → today Glue, Step Functions or MWAA; Data Pipeline only for existing customers.
+- **"Stream video from cameras for ML analysis or playback"** → Kinesis Video Streams.
+
+## Common traps
+
+- **"Kinesis Data Streams for video from cameras."** Video goes to Kinesis Video Streams.
+- **"Build a new workflow on Data Pipeline."** It's closed to new customers.
+
+## AWS documentation
+
+- [What is AWS Data Exchange?](https://docs.aws.amazon.com/data-exchange/latest/userguide/what-is.html)
+- [What is AWS Data Pipeline?](https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/what-is-datapipeline.html)
+- [What is Amazon Kinesis Video Streams?](https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html)

@@ -1,0 +1,20 @@
+{
+  "title": "Analytics",
+  "icon": "ChartBar",
+  "pages": [
+    "---Query and warehouse---",
+    "athena",
+    "redshift",
+    "opensearch",
+    "---Big data and BI---",
+    "emr",
+    "quicksight",
+    "---Data lakes---",
+    "glue",
+    "lake-formation",
+    "---Streaming---",
+    "flink-msk",
+    "big-data-pipeline",
+    "data-exchange-data-pipeline"
+  ]
+}

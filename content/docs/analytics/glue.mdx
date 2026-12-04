@@ -1,0 +1,90 @@
+---
+title: AWS Glue
+description: AWS Glue as serverless ETL, converting data to Parquet for Athena, the Glue Data Catalog and crawlers, and job bookmarks, DataBrew, Glue Studio and streaming ETL.
+---
+
+## What it is
+
+**[AWS Glue](/docs/glossary#term-aws-glue)** is a managed **[extract, transform and load (ETL)](/docs/glossary#term-etl)** service.
+
+- Useful to **prepare and transform data for analytics**.
+- **Fully serverless:** no cluster to manage; jobs run on a managed Apache Spark engine (or Python shell).
+- Connects to more than 70 data sources: for example, extract from **S3** and **RDS**, transform, and load into a **Redshift** data warehouse.
+
+## Convert data to Parquet
+
+<figure>
+
+![Converting data to Parquet with Glue: a CSV file uploaded to the input bucket sends an S3 event to a Lambda function or EventBridge, which starts a Glue ETL job that reads the CSV and writes Parquet to the output bucket, where Athena queries it more cheaply](/diagrams/analytics-glue-parquet.light.svg)
+![Converting data to Parquet with Glue: a CSV file uploaded to the input bucket sends an S3 event to a Lambda function or EventBridge, which starts a Glue ETL job that reads the CSV and writes Parquet to the output bucket, where Athena queries it more cheaply](/diagrams/analytics-glue-parquet.dark.svg)
+
+<figcaption>CSV in, Parquet out, cheaper Athena queries.</figcaption>
+</figure>
+
+A classic pattern:
+
+1. Files are uploaded (S3 PUT) as **CSV** to an input bucket.
+2. An **[S3 event notification](/docs/s3/event-notifications)** triggers a **Lambda** function (EventBridge works too), which **starts a Glue ETL job**.
+3. The job **converts the data to Parquet** and writes it to an output bucket.
+4. **Athena** queries the Parquet files: much less data scanned, so faster and cheaper.
+
+## Glue Data Catalog
+
+<figure>
+
+![Glue Data Catalog: a Glue crawler reads data in S3, RDS, DynamoDB and JDBC databases, infers the schema and writes table metadata to the Data Catalog, which Athena, Redshift Spectrum, Amazon EMR and Glue ETL jobs use to find and read the data](/diagrams/analytics-glue-catalog.light.svg)
+![Glue Data Catalog: a Glue crawler reads data in S3, RDS, DynamoDB and JDBC databases, infers the schema and writes table metadata to the Data Catalog, which Athena, Redshift Spectrum, Amazon EMR and Glue ETL jobs use to find and read the data](/diagrams/analytics-glue-catalog.dark.svg)
+
+<figcaption>One catalogue of datasets for every analytics service.</figcaption>
+</figure>
+
+The **[Glue Data Catalog](/docs/glossary#term-glue-data-catalog)** is a **catalogue of datasets**: databases and tables that hold **metadata** (schema, format, location), not the data itself.
+
+- A **Glue crawler** connects to **S3, RDS, DynamoDB** or any **JDBC** database, **infers the schema** and **writes the metadata** into the catalog.
+- **Glue jobs** use it for ETL.
+- **Athena**, **Redshift Spectrum** and **EMR** use it for **data discovery**: they read table definitions from the catalog to query the data.
+
+## Things to know at a high level
+
+- **Glue job bookmarks:** remember what a job already processed, to **prevent re-processing old data** on the next run.
+- **Glue DataBrew:** **clean and normalize** data with more than 250 **pre-built transformations**, visually, with no code.
+- **Glue Studio:** a **visual interface** to create, run and monitor ETL jobs.
+- **Glue Streaming ETL** (built on Apache Spark Structured Streaming): process streams from **Kinesis Data Streams, Apache Kafka and MSK** continuously.
+
+## Real-world examples
+
+- **A logistics company** crawls its S3 bucket of shipment files every night; new partitions appear in the Data Catalog, and analysts query them in Athena the next morning.
+- **A bank** uses a Glue job with bookmarks to load only the new transaction files from S3 into Redshift each hour.
+
+## Exam tips
+
+- **"Serverless ETL", "transform data for analytics"** → Glue.
+- **"Convert CSV to Parquet (or ORC) to reduce Athena cost"** → Glue ETL job.
+- **"Discover data and build a schema automatically"** → Glue crawler + Data Catalog.
+- **"Central metadata store for Athena, Redshift Spectrum and EMR"** → Glue Data Catalog.
+- **"Don't reprocess data already handled"** → job bookmarks.
+- **"Clean data visually without code"** → Glue DataBrew.
+
+## Common traps
+
+- **"The Data Catalog stores the data."** It stores only metadata; the data stays in S3 or the database.
+- **"Glue needs a cluster."** It's serverless.
+
+## Check yourself
+
+Glue jobs bill per DPU-hour (about $0.44, with a 1-minute minimum), so instead:
+
+<Accordions>
+<Accordion title="Every hour, new CSV files arrive in S3. Analysts query them with Athena and costs are rising. What reduces cost with the least operational overhead?">
+
+Run a Glue ETL job (started by an S3 event or a schedule, with job bookmarks) that converts the new files to compressed, partitioned Parquet, and point the Athena table at the Parquet data.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is AWS Glue?](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html)
+- [Getting started with the Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/start-data-catalog.html)
+- [Tracking processed data using job bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)
+- [What is AWS Glue DataBrew?](https://docs.aws.amazon.com/databrew/latest/dg/what-is.html)

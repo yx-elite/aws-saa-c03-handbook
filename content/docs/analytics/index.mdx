@@ -1,0 +1,65 @@
+---
+title: Analytics
+description: The map of AWS analytics services, from ingesting and storing data to preparing, querying and visualizing it, and which service answers which exam question.
+---
+
+## What analytics means on AWS
+
+**Analytics** is turning large amounts of raw data (logs, clicks, sales, sensor readings) into answers: reports, dashboards, search results, alerts. On AWS this is a chain of managed services, most of them serverless.
+
+<figure>
+
+![Analytics services by stage: ingest with Kinesis Data Streams, Firehose and Amazon MSK; store in S3, Redshift and OpenSearch; prepare with AWS Glue and Lake Formation; analyze with Athena, EMR and Managed Service for Apache Flink; visualize with QuickSight](/diagrams/analytics-services-map.light.svg)
+![Analytics services by stage: ingest with Kinesis Data Streams, Firehose and Amazon MSK; store in S3, Redshift and OpenSearch; prepare with AWS Glue and Lake Formation; analyze with Athena, EMR and Managed Service for Apache Flink; visualize with QuickSight](/diagrams/analytics-services-map.dark.svg)
+
+<figcaption>The analytics services, stage by stage.</figcaption>
+</figure>
+
+1. **Ingest:** streams arrive through [Kinesis Data Streams and Firehose](/docs/integration/kinesis) or **Amazon MSK** (managed Kafka).
+2. **Store:** cheap, durable files in **S3** (the **[data lake](/docs/glossary#term-data-lake)**); structured history in **Redshift** (the **[data warehouse](/docs/glossary#term-data-warehouse)**); searchable documents in **OpenSearch**.
+3. **Prepare:** **Glue** catalogs and transforms the data (ETL); **Lake Formation** governs who can see what.
+4. **Analyze:** **Athena** runs SQL on S3; **EMR** runs Spark and Hadoop clusters; **Managed Service for Apache Flink** processes streams in real time.
+5. **Visualize:** **QuickSight** builds dashboards for business users.
+
+## Which service for which question
+
+- **SQL on files in S3, no servers, pay per query** → [Athena](/docs/analytics/athena).
+- **Data warehouse, complex joins and aggregations, BI** → [Redshift](/docs/analytics/redshift).
+- **Search any field, partial matches, log analytics** → [OpenSearch](/docs/analytics/opensearch).
+- **Hadoop or Spark clusters for big data** → [EMR](/docs/analytics/emr).
+- **Dashboards for business users** → [QuickSight](/docs/analytics/quicksight).
+- **ETL, convert CSV to Parquet, catalog the data** → [Glue](/docs/analytics/glue).
+- **Build a data lake with fine-grained (row, column) permissions** → [Lake Formation](/docs/analytics/lake-formation).
+- **Real-time stream processing, or managed Kafka** → [Managed Flink and MSK](/docs/analytics/flink-msk).
+
+## In this group
+
+<Cards>
+  <Card title="Amazon Athena" href="/docs/analytics/athena" description="Serverless SQL on S3: pricing, performance, federated query." />
+  <Card title="Amazon Redshift" href="/docs/analytics/redshift" description="The data warehouse: cluster, snapshots, loading data, Spectrum." />
+  <Card title="Amazon OpenSearch Service" href="/docs/analytics/opensearch" description="Search and log analytics, and how data gets in." />
+  <Card title="Amazon EMR" href="/docs/analytics/emr" description="Managed Hadoop and Spark: node types and purchasing." />
+  <Card title="Amazon QuickSight" href="/docs/analytics/quicksight" description="BI dashboards, SPICE, users and sharing." />
+  <Card title="AWS Glue" href="/docs/analytics/glue" description="Serverless ETL, Parquet conversion, the Data Catalog." />
+  <Card title="AWS Lake Formation" href="/docs/analytics/lake-formation" description="Build and govern a data lake with central permissions." />
+  <Card title="Managed Flink and Amazon MSK" href="/docs/analytics/flink-msk" description="Stream processing and managed Kafka, vs Kinesis." />
+  <Card title="Big data ingestion pipeline" href="/docs/analytics/big-data-pipeline" description="A fully serverless pipeline from IoT to dashboards." />
+  <Card title="Data Exchange, Data Pipeline, Video Streams" href="/docs/analytics/data-exchange-data-pipeline" description="Three smaller services on the exam list." />
+</Cards>
+
+## Exam tips
+
+- **"Serverless", "least operational overhead", "query data in S3"** → Athena (often with Glue and QuickSight).
+- **"Data warehouse", "OLAP", "complex analytical queries"** → Redshift.
+- **"Convert to a columnar format to cut cost"** → Glue job to Parquet or ORC, then Athena.
+- **"Streaming data"** → Kinesis or MSK to ingest, Flink to process, Firehose to load.
+
+## Common traps
+
+- **"Redshift for transactions (OLTP)."** Redshift is for analytics; use RDS, Aurora or DynamoDB for transactions.
+- **"Athena loads data first."** Athena queries the files where they are, in S3.
+
+## AWS documentation
+
+- [Analytics on AWS](https://aws.amazon.com/big-data/datalakes-and-analytics/)
+- [What is a data lake?](https://aws.amazon.com/what-is/data-lake/)
