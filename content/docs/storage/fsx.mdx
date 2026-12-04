@@ -1,0 +1,131 @@
+---
+title: Amazon FSx
+description: Fully managed third-party file systems on AWS, FSx for Windows File Server, Lustre, NetApp ONTAP and OpenZFS, and when to use each.
+---
+
+## What it is
+
+[Amazon FSx](/docs/glossary#term-amazon-fsx) launches **well-known, high-performance file systems** on AWS as a **fully managed service**. AWS runs the servers, storage, patching, failover and backups; the result is a file system that behaves exactly like the product the applications already expect.
+
+<figure>
+
+![The four FSx file systems: Windows File Server, Lustre, NetApp ONTAP and OpenZFS](/diagrams/storage-fsx-family.light.svg)
+![The four FSx file systems: Windows File Server, Lustre, NetApp ONTAP and OpenZFS](/diagrams/storage-fsx-family.dark.svg)
+
+<figcaption>Four file systems, one managed service.</figcaption>
+</figure>
+
+## FSx for Windows File Server
+
+A fully managed **Windows file share**, built on Windows Server.
+
+- Speaks **SMB** and uses the **Windows NTFS** file system.
+- Integrates with **Microsoft Active Directory** (AWS Managed Microsoft AD or a self-managed one), with Windows **ACLs** and **user quotas**.
+- Supports **DFS Namespaces**, which group shares from several file systems under one folder tree.
+- Can also be mounted from **Linux** instances (they speak SMB too).
+- Scales to tens of GB/s, millions of IOPS and hundreds of PB.
+- **Storage:** SSD for latency-sensitive work (databases, media processing, analytics) or HDD for broad, cheaper use (home directories, CMS).
+- Reachable from **on-premises** over VPN or Direct Connect.
+- **Single-AZ** or **Multi-AZ** (a standby file server in a second AZ, with automatic failover) for high availability.
+- **Automatic daily backups**, stored durably (in S3 behind the scenes).
+
+*Use for:* Windows applications, SQL Server, SharePoint, user home folders, any app that needs an SMB share.
+
+## FSx for Lustre
+
+**Lustre** (from "Linux" and "cluster") is a **parallel distributed file system** built for large-scale computing.
+
+- For **machine learning, high-performance computing (HPC)**, video processing, financial modelling, electronic design automation.
+- Up to **TB/s** of throughput, millions of IOPS, sub-millisecond latency.
+- **Storage classes:** SSD (small, random file operations, consistently low latency), HDD (large, sequential operations), and **Intelligent-Tiering** (elastic, tiered storage for most workloads).
+- Can be used from on-premises servers over VPN or Direct Connect.
+
+### Working with S3
+
+<figure>
+
+![Data loads from an S3 bucket into FSx for Lustre, a compute cluster uses it through a POSIX interface, and results export back to S3](/diagrams/storage-fsx-lustre.light.svg)
+![Data loads from an S3 bucket into FSx for Lustre, a compute cluster uses it through a POSIX interface, and results export back to S3](/diagrams/storage-fsx-lustre.dark.svg)
+
+<figcaption>S3 as the data lake, Lustre as the fast work area.</figcaption>
+</figure>
+
+1. Link the file system to an **S3 bucket** (a *data repository*). The bucket's objects appear as files, loaded on first access.
+2. The **compute cluster** reads and writes them through FSx at full Lustre speed.
+3. Results are **exported back to S3**.
+
+### Deployment options
+
+- **Scratch:** temporary storage. Data **isn't replicated** and is lost if a file server fails. High burst performance and the lowest cost. For short-term processing.
+- **Persistent:** long-term storage. Data is **replicated within the AZ**, and failed file servers are replaced within minutes. For long-running processing and sensitive data.
+
+## FSx for NetApp ONTAP
+
+Managed **NetApp ONTAP**, the storage system many companies run on-premises.
+
+- Speaks **NFS, SMB and iSCSI** (block storage over the network) from one file system.
+- Works with **Linux, Windows and macOS**, VMware Cloud on AWS, Amazon WorkSpaces and AppStream 2.0, and EC2, ECS and EKS.
+- Storage **grows and shrinks automatically**, tiering cold data to cheaper storage.
+- **Snapshots, replication, compression and deduplication**, and **instant point-in-time cloning** (handy for testing on a copy of production data).
+
+*Use for:* moving workloads that run on ONTAP or another NAS to AWS without changing them; "high OS compatibility".
+
+## FSx for OpenZFS
+
+Managed **OpenZFS**.
+
+- Speaks **NFS** (v3, v4.0, v4.1, v4.2), so Linux, Windows and macOS clients can use it.
+- Up to **2 million IOPS** with latencies of a few hundred microseconds.
+- **Snapshots, compression**, low cost, and **instant point-in-time cloning**.
+
+*Use for:* moving ZFS or other Linux file servers to AWS.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+FSx for Lustre now has an **Intelligent-Tiering** storage class besides SSD and HDD, and Lustre throughput reaches TB/s. FSx for OpenZFS now delivers up to 2 million IOPS (the slides say 1 million).
+</Callout>
+
+## Exam tips
+
+- **"Windows file share", "SMB", "NTFS", "Active Directory", "DFS"** → FSx for Windows File Server. **"Highly available"** → Multi-AZ deployment.
+- **"HPC", "machine learning", "parallel file system", "process S3 data at high speed"** → FSx for Lustre.
+- **"Temporary, short-term, cost-optimised HPC storage"** → Lustre **scratch**. **"Long-term, replicated"** → Lustre **persistent**.
+- **"NFS, SMB and iSCSI from one system", "move NetApp / NAS to AWS"** → FSx for NetApp ONTAP.
+- **"Move ZFS file servers", "instant clones over NFS"** → FSx for OpenZFS.
+- **Linux shared files, no special features** → EFS is usually simpler.
+
+## Common traps
+
+- **"EFS for Windows servers."** Use FSx for Windows File Server.
+- **"FSx for Lustre for Windows home folders."** Lustre is a Linux HPC file system.
+- **"Scratch file systems keep data if a server fails."** They don't replicate data.
+
+## Check yourself
+
+FSx file systems bill by the hour from the moment they exist, with minimum sizes (for example 1.2 TiB for a Lustre file system), and FSx for Windows needs Active Directory. Instead of a lab:
+
+<Accordions>
+<Accordion title="A company is moving a Windows .NET app and its user file shares to AWS. Users sign in with Active Directory. The share must survive an AZ failure.">
+
+FSx for Windows File Server, Multi-AZ deployment, joined to the company's Active Directory (through AWS Managed Microsoft AD or the self-managed AD).
+
+</Accordion>
+<Accordion title="A research team runs a 6-hour genome analysis on 500 instances, reading input files stored in S3. Results go back to S3. Storage cost must be low.">
+
+FSx for Lustre, **scratch** deployment, linked to the S3 bucket as a data repository. Delete it when the job finishes.
+
+</Accordion>
+<Accordion title="An on-premises NetApp system serves the same volumes over NFS to Linux and SMB to Windows, plus iSCSI to a database. The company wants to move it as is.">
+
+FSx for NetApp ONTAP, which supports NFS, SMB and iSCSI.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is FSx for Windows File Server?](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html)
+- [Availability and durability: Single-AZ and Multi-AZ file systems](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/high-availability-multiAZ.html)
+- [What is Amazon FSx for Lustre?](https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html)
+- [Deployment and storage class options for FSx for Lustre](https://docs.aws.amazon.com/fsx/latest/LustreGuide/using-fsx-lustre.html)
+- [What is Amazon FSx for NetApp ONTAP?](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html)
+- [What is Amazon FSx for OpenZFS?](https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html)

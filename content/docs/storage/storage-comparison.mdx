@@ -1,0 +1,93 @@
+---
+title: Storage comparison
+description: Every AWS storage and data transfer option in one place, with a quick way to pick the right one.
+---
+
+## The whole storage family
+
+This page lists every storage option the exam covers, including those taught in later groups. Each line is the one-sentence summary to remember.
+
+**Object storage**
+
+- **Amazon S3:** object storage for any amount of data, reached over HTTPS. ([Amazon S3](/docs/s3) group.)
+- **S3 Glacier:** object storage for archives, very cheap, slower to retrieve. ([S3 storage classes](/docs/s3/storage-classes#glacier-classes).)
+
+**Block storage**
+
+- **[EBS volumes](/docs/storage/ebs-volumes):** network storage for **one EC2 instance at a time**.
+- **[Instance store](/docs/storage/instance-store):** physical storage inside the host, **very high IOPS**, temporary.
+
+**File storage**
+
+- **[EFS](/docs/storage/efs):** network file system for **Linux** instances, POSIX.
+- **[FSx for Windows File Server](/docs/storage/fsx#fsx-for-windows-file-server):** network file system for **Windows** servers (SMB).
+- **[FSx for Lustre](/docs/storage/fsx#fsx-for-lustre):** **high-performance computing** Linux file system, linked to S3.
+- **[FSx for NetApp ONTAP](/docs/storage/fsx#fsx-for-netapp-ontap):** **broad OS compatibility** (NFS, SMB, iSCSI).
+- **[FSx for OpenZFS](/docs/storage/fsx#fsx-for-openzfs):** managed **ZFS** file system.
+
+**Hybrid and data transfer** ([Migration & Transfer](/docs/migration) group)
+
+- **[Storage Gateway](/docs/migration/storage-gateway):** on-premises access to cloud storage: S3 File Gateway, Volume Gateway (cached and stored), Tape Gateway (FSx File Gateway is closed to new customers).
+- **[Transfer Family](/docs/migration/transfer-family):** FTP, FTPS and SFTP interfaces on top of S3 or EFS.
+- **[DataSync](/docs/migration/datasync):** scheduled data sync from on-premises to AWS, or between AWS storage services.
+- **[Snowball Edge](/docs/migration/snow-family)** (and the retired Snowcone and Snowmobile): move large amounts of data to the cloud physically, on devices.
+
+**Databases** ([Databases](/docs/databases) group): for specific workloads, usually with indexing and querying.
+
+## Which one?
+
+<figure>
+
+![A decision flow: one instance's disk is EBS, shared Linux files EFS, Windows or SMB FSx for Windows, HPC FSx for Lustre, NetApp or ZFS FSx ONTAP or OpenZFS, otherwise S3](/diagrams/storage-chooser.light.svg)
+![A decision flow: one instance's disk is EBS, shared Linux files EFS, Windows or SMB FSx for Windows, HPC FSx for Lustre, NetApp or ZFS FSx ONTAP or OpenZFS, otherwise S3](/diagrams/storage-chooser.dark.svg)
+
+<figcaption>Ask the questions in order.</figcaption>
+</figure>
+
+1. **A disk for one EC2 instance?** Amazon EBS; instance store if the data is temporary and speed matters most.
+2. **Linux servers share files?** Amazon EFS.
+3. **Windows, SMB or Active Directory?** FSx for Windows File Server.
+4. **HPC or machine learning at top speed?** FSx for Lustre.
+5. **Moving a NetApp or ZFS system as is?** FSx for NetApp ONTAP or FSx for OpenZFS.
+6. **Otherwise**, for files at any scale reached by apps over HTTPS, backups, data lakes and static websites: Amazon S3.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The slides list **Snowcone, Snowball and Snowmobile**. Snowcone and Snowmobile are retired, and **Snowball Edge is no longer available to new customers**; AWS ends support for it in commercial Regions on 31 December 2026. For new projects AWS points to **DataSync** for online transfers and the **AWS Data Transfer Terminal** (physical sites where customers bring their own drives) for physical ones. Snowball may still appear in exam questions as "move petabytes without a fast network". See [Snowball Edge](/docs/migration/snow-family).
+</Callout>
+
+## Exam tips
+
+- **"Object", "static website", "data lake", "unlimited storage"** → S3. **"Archive, retrieve in hours"** → S3 Glacier.
+- **"Block storage for EC2"** → EBS; **"temporary, highest IOPS"** → instance store.
+- **"Shared POSIX file system"** → EFS; **"SMB / Windows"** → FSx for Windows; **"HPC / Lustre"** → FSx for Lustre.
+- **"On-premises apps need access to cloud storage"** → Storage Gateway. **"SFTP into S3"** → Transfer Family. **"Copy large data sets online"** → DataSync. **"Petabytes, slow or no network"** → Snowball Edge in exam answers (closed to new customers now).
+
+## Check yourself
+
+<Accordions>
+<Accordion title="A partner can only upload files with SFTP. The files must end up in S3.">
+
+AWS Transfer Family with an SFTP endpoint backed by an S3 bucket.
+
+</Accordion>
+<Accordion title="Linux containers on ECS Fargate in two AZs must share a writable folder.">
+
+Amazon EFS (Fargate tasks can mount EFS).
+
+</Accordion>
+<Accordion title="A video team needs a Windows file share with AD permissions for 200 editors.">
+
+FSx for Windows File Server.
+
+</Accordion>
+<Accordion title="Store 50 TB of log files cheaply and query them now and then.">
+
+Amazon S3 (with Athena for queries, covered in the Analytics group).
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [Storage services on AWS (overview)](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html)
+- [Choosing an AWS storage service](https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html)

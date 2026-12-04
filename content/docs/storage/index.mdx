@@ -1,0 +1,67 @@
+---
+title: "Storage: Block & File"
+description: Block, file and object storage on AWS, and the services in this group (EBS, instance store, EFS and FSx).
+---
+
+## What it is
+
+Every application needs somewhere to keep data. AWS offers three kinds of storage, and they work very differently:
+
+<figure>
+
+![Block storage (EBS, instance store) for one server, file storage (EFS, FSx) for many servers, object storage (S3, Glacier) for anyone over HTTPS](/diagrams/storage-types.light.svg)
+![Block storage (EBS, instance store) for one server, file storage (EFS, FSx) for many servers, object storage (S3, Glacier) for anyone over HTTPS](/diagrams/storage-types.dark.svg)
+
+<figcaption>The three kinds of storage.</figcaption>
+</figure>
+
+- **[Block storage](/docs/glossary#term-block-storage)** is a raw disk, split into fixed-size blocks. The operating system formats it with a file system (ext4, XFS, NTFS) and uses it like a hard drive. It's attached to **one server**. On AWS: **Amazon EBS** volumes and **EC2 instance store**.
+- **[File storage](/docs/glossary#term-file-storage)** is a shared folder tree served over the network with a protocol such as NFS or SMB. **Many servers** read and write the same files at once. On AWS: **Amazon EFS** and **Amazon FSx**.
+- **[Object storage](/docs/glossary#term-object-storage)** keeps whole files (objects) with a key and metadata, read and written over HTTPS by any program. It scales without limit, but part of an object can't be edited in place. On AWS: **Amazon S3** and **S3 Glacier**, covered in the [Amazon S3](/docs/s3) group.
+
+<Callout type="info" title="Example" icon="Lightbulb" color="teal">
+A WordPress site might use all three. Each web server boots from its own **EBS** volume. The uploaded images that every web server must see sit on a shared **EFS** file system. Nightly backups of the database go to **S3**.
+</Callout>
+
+## In this group
+
+### Block storage (EBS)
+
+<Cards>
+  <Card title="EBS volumes" href="/docs/storage/ebs-volumes" description="Network disks for EC2: AZ-bound, resizable, delete on termination." />
+  <Card title="EBS snapshots" href="/docs/storage/ebs-snapshots" description="Backups, moving data between AZs, archive, Recycle Bin, FSR." />
+  <Card title="EBS volume types" href="/docs/storage/ebs-volume-types" description="gp3, gp2, io2 Block Express, io1, st1, sc1, and how to choose." />
+  <Card title="EBS Multi-Attach" href="/docs/storage/ebs-multi-attach" description="One io1/io2 volume shared by up to 16 instances." />
+  <Card title="EBS encryption" href="/docs/storage/ebs-encryption" description="KMS encryption, and encrypting an existing volume." />
+  <Card title="Instance store" href="/docs/storage/instance-store" description="Very fast local disks that lose their data on stop." />
+</Cards>
+
+### File storage
+
+<Cards>
+  <Card title="Amazon EFS" href="/docs/storage/efs" description="Managed NFS for Linux, across AZs, with storage classes." />
+  <Card title="Amazon FSx" href="/docs/storage/fsx" description="Windows File Server, Lustre, NetApp ONTAP and OpenZFS." />
+</Cards>
+
+### Choosing
+
+<Cards>
+  <Card title="EBS vs EFS vs instance store" href="/docs/storage/ebs-vs-efs-vs-instance-store" description="The three EC2 storage options side by side." />
+  <Card title="Storage comparison" href="/docs/storage/storage-comparison" description="Every AWS storage option, and which to pick." />
+</Cards>
+
+## Exam tips
+
+- **"Disk for one EC2 instance", "boot volume", "database on EC2"** → EBS.
+- **"Shared file system for many Linux instances across AZs"** → EFS.
+- **"Shared file system for Windows", "SMB", "Active Directory"** → FSx for Windows File Server.
+- **"HPC", "parallel file system", "process data from S3 at high speed"** → FSx for Lustre.
+- **"Highest IOPS, temporary data, cache"** → instance store.
+- **"Store unlimited files, accessed over HTTP, cheaply"** → S3 (object storage).
+
+## AWS documentation
+
+- [Storage services on AWS (overview)](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html)
+- [Choosing an AWS storage service](https://docs.aws.amazon.com/decision-guides/latest/storage-on-aws-how-to-choose/choosing-aws-storage-service.html)
+- [What is Amazon EBS?](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)
+- [What is Amazon EFS?](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html)

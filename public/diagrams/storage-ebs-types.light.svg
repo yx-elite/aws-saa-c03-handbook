@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="380" viewBox="0 0 700 380" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>EBS volume types: SSD volumes are measured in IOPS and can be boot volumes: gp3 for most workloads with 3,000 to 80,000 IOPS, gp2 whose IOPS grow with size, io2 Block Express up to 256,000 IOPS for critical databases, and the older io1 up to 64,000 IOPS; HDD volumes are measured in throughput and can never boot: st1 up to 500 MiB/s for big data and logs, sc1 up to 250 MiB/s for rarely used data at the lowest price</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="668" height="168" rx="12" fill="#2563EB" fill-opacity="0.04" stroke="#2563EB" stroke-opacity="0.8" stroke-width="1.25"/>
+<text x="30" y="42" font-size="13" font-weight="600" fill="#2563EB" text-anchor="start">SSD: IOPS, can be a boot volume</text>
+<rect x="32" y="60" width="150" height="108" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="46" y="88" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="start">gp3</text>
+<text x="46" y="106" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">general purpose</text>
+<text x="46" y="132" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">3k–80k IOPS</text>
+<text x="46" y="152" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">most workloads</text>
+<rect x="194" y="60" width="150" height="108" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="208" y="88" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="start">gp2</text>
+<text x="208" y="106" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">older general purpose</text>
+<text x="208" y="132" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">IOPS grow with size</text>
+<text x="208" y="152" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">boot, dev, test</text>
+<rect x="356" y="60" width="150" height="108" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="370" y="88" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="start">io2 Block Express</text>
+<text x="370" y="106" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">Provisioned IOPS</text>
+<text x="370" y="132" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">up to 256k IOPS</text>
+<text x="370" y="152" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">critical databases</text>
+<rect x="518" y="60" width="150" height="108" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="532" y="88" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="start">io1</text>
+<text x="532" y="106" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">older Provisioned IOPS</text>
+<text x="532" y="132" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">up to 64k IOPS</text>
+<text x="532" y="152" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">I/O-heavy databases</text>
+<rect x="16" y="196" width="668" height="168" rx="12" fill="#5F8A0F" fill-opacity="0.04" stroke="#5F8A0F" stroke-opacity="0.8" stroke-width="1.25"/>
+<text x="30" y="222" font-size="13" font-weight="600" fill="#5F8A0F" text-anchor="start">HDD: throughput, never a boot volume</text>
+<rect x="32" y="240" width="312" height="108" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="46" y="268" font-size="13.5" font-weight="700" fill="#5F8A0F" text-anchor="start">st1</text>
+<text x="46" y="286" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">throughput optimized HDD</text>
+<text x="46" y="312" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">up to 500 MiB/s</text>
+<text x="46" y="332" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">big data, data warehouses, logs</text>
+<rect x="356" y="240" width="312" height="108" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="370" y="268" font-size="13.5" font-weight="700" fill="#5F8A0F" text-anchor="start">sc1</text>
+<text x="370" y="286" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">cold HDD</text>
+<text x="370" y="312" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">up to 250 MiB/s</text>
+<text x="370" y="332" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">rarely read data, lowest cost</text>
+</svg>

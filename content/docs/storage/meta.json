@@ -1,0 +1,19 @@
+{
+  "title": "Storage: Block & File",
+  "icon": "HardDrive",
+  "pages": [
+    "---Block storage (EBS)---",
+    "ebs-volumes",
+    "ebs-snapshots",
+    "ebs-volume-types",
+    "ebs-multi-attach",
+    "ebs-encryption",
+    "instance-store",
+    "---File storage---",
+    "efs",
+    "fsx",
+    "---Choosing---",
+    "ebs-vs-efs-vs-instance-store",
+    "storage-comparison"
+  ]
+}

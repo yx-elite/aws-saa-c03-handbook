@@ -1,0 +1,85 @@
+---
+title: EBS vs EFS vs instance store
+description: The three storage options for EC2 side by side, with the rules that decide between them in exam questions.
+---
+
+## The three options
+
+EC2 instances can store data in three places. Exam questions often describe a need and ask which one fits.
+
+<figure>
+
+![EBS attaches to one instance in one AZ and survives stops; EFS is shared by hundreds of Linux instances across AZs; instance store belongs to its instance and loses data on stop](/diagrams/storage-ebs-efs-store.light.svg)
+![EBS attaches to one instance in one AZ and survives stops; EFS is shared by hundreds of Linux instances across AZs; instance store belongs to its instance and loses data on stop](/diagrams/storage-ebs-efs-store.dark.svg)
+
+<figcaption>Who can use it, where it lives, and whether it lasts.</figcaption>
+</figure>
+
+### EBS volumes
+
+- Attached to **one instance** at a time (except io1/io2 with Multi-Attach).
+- **Locked to one AZ.** To move one to another AZ: take a snapshot, then restore it there.
+- **Performance:** gp2 IOPS grow with size; gp3, io1 and io2 raise IOPS independently.
+- **Backups use I/O.** Snapshots read the volume, so don't run them during heavy traffic.
+- **Root volumes are deleted** when the instance terminates, by default (this can be turned off).
+- Billed for **provisioned** size.
+
+### EFS
+
+- **Mounted by hundreds of instances** across AZs at once.
+- **Linux only** (POSIX).
+- Shares website files (WordPress), home directories, application data.
+- **Higher price per GB** than EBS, but billing is only for what's stored, and **storage classes** cut the cost of cold files.
+
+### Instance store
+
+- Physical disks **inside the host**, for the instance that runs there.
+- **The highest IOPS and lowest latency.**
+- **Ephemeral**: data is lost on stop, hibernate, terminate or hardware failure.
+- Included in the instance price.
+
+## Deciding in a question
+
+- **Boot disk, database on EC2, data must survive stop/start, one server** → **EBS**.
+- **Several servers, possibly in different AZs, need the same files** → **EFS** (Linux) or FSx (Windows and others).
+- **Temporary data, cache, highest performance, data can be rebuilt** → **instance store**.
+- **Need the same data in another AZ** → EBS snapshot and restore; or use EFS, which is already in every AZ.
+
+## Exam tips
+
+- **"Shared across AZs"** rules out EBS and instance store.
+- **"Survives instance stop"** rules out instance store.
+- **"Lowest cost per GB for one server's disk"** → EBS (gp3, or st1/sc1 for throughput data), not EFS.
+- **"Millions of IOPS on one instance"** → instance store.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="Five web servers in three AZs must serve the same uploaded images, and new servers are added by Auto Scaling.">
+
+Amazon EFS, mounted by every web server through the mount target in its AZ.
+
+</Accordion>
+<Accordion title="A NoSQL database cluster replicates every write to three nodes and needs the highest possible disk performance. Losing one node's disk is acceptable.">
+
+Instance store (storage optimized instances). The data is already replicated across nodes, so ephemeral disks are fine, and they give the highest IOPS.
+
+</Accordion>
+<Accordion title="A single MySQL server on EC2 must keep its data through restarts, with 10,000 IOPS, at the lowest cost.">
+
+An EBS gp3 volume with 10,000 provisioned IOPS (gp3 sets IOPS without buying a bigger disk).
+
+</Accordion>
+<Accordion title="An EBS volume in us-east-1a must be used by an instance in us-east-1c.">
+
+Take a snapshot of the volume, then create a new volume from the snapshot in us-east-1c and attach it.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [Storage options for your Amazon EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Storage.html)
+- [Amazon EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html)
+- [What is Amazon EFS?](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html)
+- [Instance store temporary block storage](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html)

@@ -1,0 +1,135 @@
+---
+title: EBS volume types
+description: The six EBS volume types (gp3, gp2, io2 Block Express, io1, st1, sc1), how IOPS and throughput work, and how to choose.
+---
+
+## What it is
+
+EBS volumes come in several types with different performance and price. A volume is described by three numbers:
+
+- **Size** in GiB or TiB.
+- **[IOPS](/docs/glossary#term-iops)** (input/output operations per second): how many separate reads and writes per second. What matters for databases and other small, random reads and writes.
+- **[Throughput](/docs/glossary#term-throughput)** in MiB/s: how much data per second. What matters for big files read in order, such as logs or video.
+
+There are two families:
+
+<figure>
+
+![SSD volumes gp3, gp2, io2 Block Express and io1 are IOPS-focused and can boot; HDD volumes st1 and sc1 are throughput-focused and can't boot](/diagrams/storage-ebs-types.light.svg)
+![SSD volumes gp3, gp2, io2 Block Express and io1 are IOPS-focused and can boot; HDD volumes st1 and sc1 are throughput-focused and can't boot](/diagrams/storage-ebs-types.dark.svg)
+
+<figcaption>SSD for IOPS and boot disks, HDD for cheap throughput.</figcaption>
+</figure>
+
+**Only SSD types (gp2, gp3, io1, io2) can be boot volumes.**
+
+## General Purpose SSD: gp3 and gp2
+
+Cost-effective, low-latency storage for most workloads: boot volumes, virtual desktops, development and test environments, medium-sized databases, transactional apps.
+
+**gp3** (the current one, 1 GiB to 64 TiB):
+
+- A free baseline of **3,000 IOPS** and **125 MiB/s**, whatever the size.
+- Pay to raise them **independently of size**, up to **80,000 IOPS** and **2,000 MiB/s**.
+- About 20% cheaper per GB than gp2. The default in the console, and the right choice for almost everything.
+
+**gp2** (the older one, 1 GiB to 16 TiB):
+
+- IOPS are **tied to size**: **3 IOPS per GiB**, with a minimum of 100, up to **16,000 IOPS**. The maximum is reached at 5,334 GiB.
+- Small volumes can **burst** to 3,000 IOPS for a while, using credits.
+- More IOPS means buying a bigger volume, even if the space isn't needed. That's the main reason to move to gp3, which can be done live with Elastic Volumes.
+
+*Example:* a 100 GiB gp2 volume gets 300 IOPS (bursting to 3,000). A 100 GiB gp3 volume gets 3,000 IOPS all the time, for less money.
+
+## Provisioned IOPS SSD: io2 Block Express and io1
+
+For critical business applications that need **sustained, consistent IOPS**, or more than gp3 can give: large databases sensitive to storage performance, such as Oracle, SQL Server or SAP HANA.
+
+**io2 Block Express** (4 GiB to 64 TiB):
+
+- Up to **256,000 IOPS** (up to 1,000 IOPS per GiB) and **4,000 MiB/s**.
+- **Sub-millisecond latency**, and **99.999% durability**, 100 times more than the other types.
+- Supports [Multi-Attach](/docs/storage/ebs-multi-attach).
+
+**io1** (4 GiB to 16 TiB, older):
+
+- Up to **64,000 IOPS** on Nitro instances (32,000 on others), at most 50 IOPS per GiB.
+- IOPS are set independently of size, like io2. Also supports Multi-Attach.
+
+Billing covers the size **and** every provisioned IOPS.
+
+## Hard disk drives: st1 and sc1
+
+Cheap storage for large amounts of data read in big sequential chunks. 125 GiB to 16 TiB, and **never a boot volume**.
+
+- **st1 (Throughput Optimized HDD):** up to **500 MiB/s** and 500 IOPS. Big data, data warehouses, log processing, frequently accessed.
+- **sc1 (Cold HDD):** up to **250 MiB/s** and 250 IOPS. Data that's rarely accessed, where the **lowest cost** matters most.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+Since 30 April 2025, **every io2 volume is io2 Block Express**, so "io2" and "io2 Block Express" now mean the same thing. The gp3 limits in the slides (64 TiB, 80,000 IOPS, 2,000 MiB/s) are current; they were raised from 16 TiB, 16,000 IOPS and 1,000 MiB/s in 2025, so older practice questions may quote the old numbers.
+</Callout>
+
+## Choosing a type
+
+1. **Default to gp3.** It covers boot volumes and most databases.
+2. **Need more than 80,000 IOPS, sub-millisecond latency, 99.999% durability, or Multi-Attach?** io2 Block Express.
+3. **Large, sequential, throughput-heavy data, and cost matters?** st1.
+4. **Large, rarely read data, at the lowest price?** sc1.
+
+## Exam tips
+
+- **"Boot volume"** → gp2, gp3, io1 or io2; never st1 or sc1.
+- **"Increase IOPS without increasing size"** → gp3 (or io1/io2), not gp2.
+- **"More than 64,000 IOPS", "mission-critical database", "sub-millisecond"** → io2 Block Express.
+- **"Big data, log processing, data warehouse, throughput"** → st1.
+- **"Infrequently accessed, lowest cost HDD"** → sc1.
+- **"gp2 volume needs more IOPS"** → change it to gp3 with Elastic Volumes, no downtime.
+
+## Common traps
+
+- **"Use sc1 as the root volume to save money."** HDD types can't boot.
+- **"A gp2 volume of 100 GiB gives 3,000 IOPS all the time."** Only while burst credits last; the baseline is 300.
+- **"io1 and io2 IOPS come free with the size."** Provisioned IOPS are billed separately.
+
+## Hands-on lab: change a volume's type live
+
+**Goal:** change a gp2 volume to gp3 and raise its IOPS while it stays attached.
+
+<Callout type="warn" title="Costs money">
+A 10 GiB volume and a `t3.micro` for under an hour: a few cents. Provisioning extra gp3 IOPS above 3,000 costs extra, so this lab stays at the free baseline.
+</Callout>
+
+<Steps>
+<Step>
+
+### Create a gp2 volume
+
+Launch a `t3.micro` (`saa-types`, tag `Project=saa-lab`), then create a **gp2, 10 GiB** volume in the same AZ and attach it. On the volume's details, IOPS shows **100** (3 × 10 GiB, raised to the minimum of 100).
+
+</Step>
+<Step>
+
+### Modify it
+
+Select the volume, **Actions → Modify volume**: type **gp3**, IOPS **3000**, throughput **125**. Confirm.
+
+</Step>
+<Step>
+
+### Watch it change
+
+The volume's state shows *modifying*, then *optimizing*, then *completed*, while it stays attached and usable. Its IOPS are now 3,000, and its price per GB went down.
+
+</Step>
+</Steps>
+
+**Expected result:** a volume that changed type and got 30 times the IOPS with no downtime.
+
+**Clean up:** detach and delete the volume, and terminate `saa-types`.
+
+## AWS documentation
+
+- [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)
+- [General Purpose SSD volumes](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html)
+- [Provisioned IOPS SSD volumes](https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html)
+- [Throughput Optimized HDD and Cold HDD volumes](https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html)
