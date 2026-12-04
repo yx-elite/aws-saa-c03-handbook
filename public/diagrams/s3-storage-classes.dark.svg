@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="416" viewBox="0 0 700 416" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The S3 storage classes from hottest to coldest, with how many AZs hold the data, the minimum storage duration and the time to first byte: Express One Zone, Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval and Glacier Deep Archive</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<text x="404" y="28" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#A1A1A6" text-anchor="middle">ZONES</text>
+<text x="508" y="28" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#A1A1A6" text-anchor="middle">MINIMUM</text>
+<text x="616" y="28" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#A1A1A6" text-anchor="middle">FIRST BYTE</text>
+<text x="32" y="28" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#A1A1A6" text-anchor="start">STORAGE CLASS</text>
+<rect x="16" y="40" width="668" height="38" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="32" y="64" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">S3 Express One Zone</text>
+<rect x="384.24" y="50" width="39.52" height="18" rx="9" fill="#F5A524" fill-opacity="0.16" stroke="#F5A524" stroke-opacity="0.45" stroke-width="1"/><text x="404" y="62.8" font-size="10.5" font-weight="600" fill="#F5A524" text-anchor="middle">1 AZ</text>
+<rect x="488.24" y="50" width="39.52" height="18" rx="9" fill="#A1A1A6" fill-opacity="0.16" stroke="#A1A1A6" stroke-opacity="0.45" stroke-width="1"/><text x="508" y="62.8" font-size="10.5" font-weight="600" fill="#A1A1A6" text-anchor="middle">none</text>
+<rect x="587.42" y="50" width="57.16" height="18" rx="9" fill="#4ADE80" fill-opacity="0.16" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/><text x="616" y="62.8" font-size="10.5" font-weight="600" fill="#4ADE80" text-anchor="middle">fastest</text>
+<rect x="16" y="86" width="668" height="38" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="32" y="110" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">S3 Standard</text>
+<rect x="378.36" y="96" width="51.28" height="18" rx="9" fill="#8FBF2A" fill-opacity="0.16" stroke="#8FBF2A" stroke-opacity="0.45" stroke-width="1"/><text x="404" y="108.8" font-size="10.5" font-weight="600" fill="#8FBF2A" text-anchor="middle">3+ AZs</text>
+<rect x="488.24" y="96" width="39.52" height="18" rx="9" fill="#A1A1A6" fill-opacity="0.16" stroke="#A1A1A6" stroke-opacity="0.45" stroke-width="1"/><text x="508" y="108.8" font-size="10.5" font-weight="600" fill="#A1A1A6" text-anchor="middle">none</text>
+<rect x="572.72" y="96" width="86.56" height="18" rx="9" fill="#4ADE80" fill-opacity="0.16" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/><text x="616" y="108.8" font-size="10.5" font-weight="600" fill="#4ADE80" text-anchor="middle">milliseconds</text>
+<rect x="16" y="132" width="668" height="38" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="32" y="156" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">S3 Intelligent-Tiering</text>
+<rect x="378.36" y="142" width="51.28" height="18" rx="9" fill="#8FBF2A" fill-opacity="0.16" stroke="#8FBF2A" stroke-opacity="0.45" stroke-width="1"/><text x="404" y="154.8" font-size="10.5" font-weight="600" fill="#8FBF2A" text-anchor="middle">3+ AZs</text>
+<rect x="488.24" y="142" width="39.52" height="18" rx="9" fill="#A1A1A6" fill-opacity="0.16" stroke="#A1A1A6" stroke-opacity="0.45" stroke-width="1"/><text x="508" y="154.8" font-size="10.5" font-weight="600" fill="#A1A1A6" text-anchor="middle">none</text>
+<rect x="569.78" y="142" width="92.44" height="18" rx="9" fill="#4ADE80" fill-opacity="0.16" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/><text x="616" y="154.8" font-size="10.5" font-weight="600" fill="#4ADE80" text-anchor="middle">ms (or hours)</text>
+<rect x="16" y="178" width="668" height="38" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="32" y="202" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">S3 Standard-IA</text>
+<rect x="378.36" y="188" width="51.28" height="18" rx="9" fill="#8FBF2A" fill-opacity="0.16" stroke="#8FBF2A" stroke-opacity="0.45" stroke-width="1"/><text x="404" y="200.8" font-size="10.5" font-weight="600" fill="#8FBF2A" text-anchor="middle">3+ AZs</text>
+<rect x="479.42" y="188" width="57.16" height="18" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1"/><text x="508" y="200.8" font-size="10.5" font-weight="600" fill="#60A5FA" text-anchor="middle">30 days</text>
+<rect x="572.72" y="188" width="86.56" height="18" rx="9" fill="#4ADE80" fill-opacity="0.16" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/><text x="616" y="200.8" font-size="10.5" font-weight="600" fill="#4ADE80" text-anchor="middle">milliseconds</text>
+<rect x="16" y="224" width="668" height="38" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="32" y="248" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">S3 One Zone-IA</text>
+<rect x="384.24" y="234" width="39.52" height="18" rx="9" fill="#F5A524" fill-opacity="0.16" stroke="#F5A524" stroke-opacity="0.45" stroke-width="1"/><text x="404" y="246.8" font-size="10.5" font-weight="600" fill="#F5A524" text-anchor="middle">1 AZ</text>
+<rect x="479.42" y="234" width="57.16" height="18" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1"/><text x="508" y="246.8" font-size="10.5" font-weight="600" fill="#60A5FA" text-anchor="middle">30 days</text>
+<rect x="572.72" y="234" width="86.56" height="18" rx="9" fill="#4ADE80" fill-opacity="0.16" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/><text x="616" y="246.8" font-size="10.5" font-weight="600" fill="#4ADE80" text-anchor="middle">milliseconds</text>
+<rect x="16" y="270" width="668" height="38" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="32" y="294" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Glacier Instant Retrieval</text>
+<rect x="378.36" y="280" width="51.28" height="18" rx="9" fill="#8FBF2A" fill-opacity="0.16" stroke="#8FBF2A" stroke-opacity="0.45" stroke-width="1"/><text x="404" y="292.8" font-size="10.5" font-weight="600" fill="#8FBF2A" text-anchor="middle">3+ AZs</text>
+<rect x="479.42" y="280" width="57.16" height="18" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1"/><text x="508" y="292.8" font-size="10.5" font-weight="600" fill="#60A5FA" text-anchor="middle">90 days</text>
+<rect x="572.72" y="280" width="86.56" height="18" rx="9" fill="#4ADE80" fill-opacity="0.16" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/><text x="616" y="292.8" font-size="10.5" font-weight="600" fill="#4ADE80" text-anchor="middle">milliseconds</text>
+<rect x="16" y="316" width="668" height="38" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="32" y="340" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Glacier Flexible Retrieval</text>
+<rect x="378.36" y="326" width="51.28" height="18" rx="9" fill="#8FBF2A" fill-opacity="0.16" stroke="#8FBF2A" stroke-opacity="0.45" stroke-width="1"/><text x="404" y="338.8" font-size="10.5" font-weight="600" fill="#8FBF2A" text-anchor="middle">3+ AZs</text>
+<rect x="479.42" y="326" width="57.16" height="18" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1"/><text x="508" y="338.8" font-size="10.5" font-weight="600" fill="#60A5FA" text-anchor="middle">90 days</text>
+<rect x="569.78" y="326" width="92.44" height="18" rx="9" fill="#F5A524" fill-opacity="0.16" stroke="#F5A524" stroke-opacity="0.45" stroke-width="1"/><text x="616" y="338.8" font-size="10.5" font-weight="600" fill="#F5A524" text-anchor="middle">1 min to 12 h</text>
+<rect x="16" y="362" width="668" height="38" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="32" y="386" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Glacier Deep Archive</text>
+<rect x="378.36" y="372" width="51.28" height="18" rx="9" fill="#8FBF2A" fill-opacity="0.16" stroke="#8FBF2A" stroke-opacity="0.45" stroke-width="1"/><text x="404" y="384.8" font-size="10.5" font-weight="600" fill="#8FBF2A" text-anchor="middle">3+ AZs</text>
+<rect x="476.48" y="372" width="63.04" height="18" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1"/><text x="508" y="384.8" font-size="10.5" font-weight="600" fill="#60A5FA" text-anchor="middle">180 days</text>
+<rect x="578.6" y="372" width="74.8" height="18" rx="9" fill="#F5A524" fill-opacity="0.16" stroke="#F5A524" stroke-opacity="0.45" stroke-width="1"/><text x="616" y="384.8" font-size="10.5" font-weight="600" fill="#F5A524" text-anchor="middle">12 to 48 h</text>
+</svg>

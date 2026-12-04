@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="164" viewBox="0 0 700 164" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>S3 Object Lock: in governance mode only users with the s3:BypassGovernanceRetention permission can delete a locked version; in compliance mode no one can, not even the root user, until the retain-until date; a legal hold blocks deletion until someone with s3:PutObjectLegalHold removes it</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="208" height="132" rx="14" fill="#60A5FA" fill-opacity="0.07" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="120" y="46" font-size="13" font-weight="600" fill="#60A5FA" text-anchor="middle">Governance mode</text>
+<text x="120" y="76" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#A1A1A6" text-anchor="middle">WHO CAN DELETE</text>
+<text x="120" y="96" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="middle">users with special permission</text>
+<text x="120" y="118" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">s3:BypassGovernanceRetention</text>
+<rect x="246" y="16" width="208" height="132" rx="14" fill="#F87171" fill-opacity="0.07" stroke="#F87171" stroke-opacity="0.55" stroke-width="1"/>
+<text x="350" y="46" font-size="13" font-weight="600" fill="#F87171" text-anchor="middle">Compliance mode</text>
+<text x="350" y="76" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#A1A1A6" text-anchor="middle">WHO CAN DELETE</text>
+<text x="350" y="96" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="middle">no one, not even root</text>
+<text x="350" y="118" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">until the retain-until date</text>
+<rect x="476" y="16" width="208" height="132" rx="14" fill="#F5A524" fill-opacity="0.07" stroke="#F5A524" stroke-opacity="0.55" stroke-width="1"/>
+<text x="580" y="46" font-size="13" font-weight="600" fill="#F5A524" text-anchor="middle">Legal hold</text>
+<text x="580" y="76" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#A1A1A6" text-anchor="middle">WHO CAN DELETE</text>
+<text x="580" y="96" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="middle">no one while it is on</text>
+<text x="580" y="118" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">s3:PutObjectLegalHold</text>
+</svg>

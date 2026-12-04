@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="270" viewBox="0 0 700 270" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>S3 Intelligent-Tiering moves each object between access tiers by itself: Frequent Access, then Infrequent Access after 30 days without a read, then Archive Instant Access after 90 days; optional Archive Access and Deep Archive Access tiers take objects after 90 to 730 and 180 to 730 days, with restores taking hours; there are no retrieval fees, a small monitoring fee, and reading an object moves it back to Frequent Access</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<text x="16" y="30" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#5F8A0F" text-anchor="start">AUTOMATIC</text>
+<rect x="16" y="44" width="196" height="60" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="114" y="70" font-size="12.5" font-weight="600" fill="#18181B" text-anchor="middle">Frequent Access</text>
+<text x="114" y="88" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">new objects start here</text>
+<path d="M216,74 L248,74" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="252" y="44" width="196" height="60" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="350" y="70" font-size="12.5" font-weight="600" fill="#18181B" text-anchor="middle">Infrequent Access</text>
+<text x="350" y="88" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">not read for 30 days</text>
+<path d="M452,74 L484,74" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="488" y="44" width="196" height="60" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="586" y="70" font-size="12.5" font-weight="600" fill="#18181B" text-anchor="middle">Archive Instant Access</text>
+<text x="586" y="88" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">not read for 90 days</text>
+<text x="16" y="138" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#B45309" text-anchor="start">OPTIONAL ARCHIVE TIERS: RESTORES TAKE HOURS</text>
+<rect x="252" y="152" width="196" height="60" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#B45309" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="350" y="178" font-size="12.5" font-weight="600" fill="#18181B" text-anchor="middle">Archive Access</text>
+<text x="350" y="196" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">after 90 to 730 days</text>
+<rect x="488" y="152" width="196" height="60" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#B45309" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="586" y="178" font-size="12.5" font-weight="600" fill="#18181B" text-anchor="middle">Deep Archive Access</text>
+<text x="586" y="196" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">after 180 to 730 days</text>
+<path d="M452,182 L484,182" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="115.04" y="235" width="120.72" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="175.4" y="247.8" font-size="11" font-weight="600" fill="#2563EB" text-anchor="middle">no retrieval fees</text>
+<rect x="255.76" y="235" width="139.2" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="325.36" y="247.8" font-size="11" font-weight="600" fill="#2563EB" text-anchor="middle">small monitoring fee</text>
+<rect x="414.96" y="235" width="170" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="499.96" y="247.8" font-size="11" font-weight="600" fill="#2563EB" text-anchor="middle">read it: back to Frequent</text>
+</svg>

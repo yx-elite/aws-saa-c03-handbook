@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="336" viewBox="0 0 700 336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>How S3 decides: if any policy has an explicit Deny, the request is denied; otherwise it is allowed if an IAM policy or the bucket policy allows it, and denied if nothing allows it</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="300" height="48" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="166" y="45" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="middle">A request to S3</text>
+<rect x="16" y="96" width="300" height="56" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="166" y="129" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="middle">Explicit Deny in any policy?</text>
+<rect x="16" y="184" width="300" height="56" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="166" y="217" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="middle">Allowed by IAM or bucket policy?</text>
+<rect x="480" y="96" width="204" height="56" rx="12" fill="#F87171" fill-opacity="0.1" stroke="#F87171" stroke-opacity="0.6" stroke-width="1"/>
+<text x="582" y="128.5" font-size="12.5" font-weight="600" fill="#F87171" text-anchor="middle">Denied</text>
+<rect x="480" y="184" width="204" height="56" rx="12" fill="#F87171" fill-opacity="0.1" stroke="#F87171" stroke-opacity="0.6" stroke-width="1"/>
+<text x="582" y="216.5" font-size="12.5" font-weight="600" fill="#F87171" text-anchor="middle">Denied</text>
+<rect x="16" y="272" width="300" height="48" rx="12" fill="#4ADE80" fill-opacity="0.1" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="1"/>
+<text x="166" y="300.5" font-size="12.5" font-weight="600" fill="#4ADE80" text-anchor="middle">Allowed</text>
+<path d="M166,68 L166,92" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M166,156 L166,180" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="174" y="172" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="start">no</text>
+<path d="M166,244 L166,268" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="174" y="260" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="start">yes</text>
+<path d="M320,124 L476,124" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="398" y="116" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">yes</text>
+<path d="M320,212 L476,212" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="398" y="204" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">no</text>
+</svg>

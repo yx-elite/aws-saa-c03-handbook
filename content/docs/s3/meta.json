@@ -1,0 +1,25 @@
+{
+  "title": "Amazon S3",
+  "icon": "Archive",
+  "pages": [
+    "---Basics---",
+    "security-bucket-policies",
+    "static-website",
+    "versioning-replication",
+    "---Storage classes and cost---",
+    "storage-classes",
+    "lifecycle-rules",
+    "requester-pays",
+    "---Advanced---",
+    "event-notifications",
+    "performance",
+    "batch-operations-storage-lens",
+    "---Security---",
+    "encryption",
+    "cors",
+    "mfa-delete-access-logs",
+    "presigned-urls",
+    "object-lock-vault-lock",
+    "access-points-object-lambda"
+  ]
+}

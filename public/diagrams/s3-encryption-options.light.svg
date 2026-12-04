@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="306" viewBox="0 0 700 306" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>S3 encryption options: server-side, S3 encrypts with SSE-S3 (a key owned by S3, on by default, header AES256), SSE-KMS (a key in AWS KMS, audited in CloudTrail, header aws:kms), DSSE-KMS (a KMS key plus an S3 key, two layers, header aws:kms:dsse) or SSE-C (your key sent in the headers of every request, HTTPS only); with client-side encryption you encrypt before upload and S3 stores only encrypted bytes</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<text x="16" y="28" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#5F8A0F" text-anchor="start">SERVER-SIDE: S3 ENCRYPTS AND DECRYPTS</text>
+<rect x="16" y="40" width="158" height="150" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="95" y="70" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="middle">SSE-S3</text>
+<text x="95" y="96" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="middle">key owned by S3</text>
+<text x="95" y="114" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">on by default</text>
+<text x="95" y="146" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#5B5B66" text-anchor="middle">HEADER</text>
+<rect x="69.36" y="155" width="51.28" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="95" y="167.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">AES256</text>
+<rect x="186" y="40" width="158" height="150" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="265" y="70" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="middle">SSE-KMS</text>
+<text x="265" y="96" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="middle">key in AWS KMS</text>
+<text x="265" y="114" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">audited in CloudTrail</text>
+<text x="265" y="146" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#5B5B66" text-anchor="middle">HEADER</text>
+<rect x="236.42" y="155" width="57.16" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="265" y="167.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">aws:kms</text>
+<rect x="356" y="40" width="158" height="150" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="435" y="70" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="middle">DSSE-KMS</text>
+<text x="435" y="96" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="middle">KMS key + S3 key</text>
+<text x="435" y="114" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">two layers</text>
+<text x="435" y="146" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#5B5B66" text-anchor="middle">HEADER</text>
+<rect x="391.72" y="155" width="86.56" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="435" y="167.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">aws:kms:dsse</text>
+<rect x="526" y="40" width="158" height="150" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="605" y="70" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="middle">SSE-C</text>
+<text x="605" y="96" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="middle">your key, every request</text>
+<text x="605" y="114" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">HTTPS only</text>
+<text x="605" y="146" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#5B5B66" text-anchor="middle">HEADER</text>
+<rect x="555.84" y="155" width="98.32" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="605" y="167.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">key in headers</text>
+<text x="16" y="222" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#B45309" text-anchor="start">CLIENT-SIDE: YOU ENCRYPT BEFORE UPLOAD</text>
+<rect x="16" y="234" width="668" height="56" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="350" y="258" font-size="13" font-weight="600" fill="#18181B" text-anchor="middle">Client-side encryption</text>
+<text x="350" y="276" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">you hold the keys; S3 only ever stores encrypted bytes</text>
+</svg>

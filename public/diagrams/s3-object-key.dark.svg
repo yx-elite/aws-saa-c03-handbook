@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="224" viewBox="0 0 700 224" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>An S3 object key is the full path after the bucket name: the prefix photos/2026/ plus the object name beach.jpg; each object also has its value (up to 50 TB), metadata, up to 10 tags and, with versioning, a version ID</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="173.57" y="48" width="129.92" height="40" rx="8" fill="#A1A1A6" fill-opacity="0.12" stroke="#A1A1A6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="238.53" y="73" font-size="14" font-weight="600" fill="#A1A1A6" text-anchor="middle">s3://my-bucket/</text>
+<text x="238.53" y="110" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">bucket</text>
+<rect x="311.49" y="48" width="113.58" height="40" rx="8" fill="#F5A524" fill-opacity="0.12" stroke="#F5A524" stroke-opacity="0.55" stroke-width="1"/>
+<text x="368.28" y="73" font-size="14" font-weight="600" fill="#F5A524" text-anchor="middle">photos/2026/</text>
+<text x="368.28" y="110" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">prefix</text>
+<rect x="433.07" y="48" width="93.35" height="40" rx="8" fill="#4ADE80" fill-opacity="0.12" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1"/>
+<text x="479.75" y="73" font-size="14" font-weight="600" fill="#4ADE80" text-anchor="middle">beach.jpg</text>
+<text x="479.75" y="110" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">object name</text>
+<path d="M311.493 38 v-6 h214.93400000000003 v6" fill="none" stroke="#2E2E33" stroke-width="1.5"/>
+<text x="418.96" y="24" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">the key</text>
+<rect x="16" y="144" width="158" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="95" y="170" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#8FBF2A" text-anchor="middle">VALUE</text>
+<text x="95" y="190" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="middle">the data, up to 50 TB</text>
+<rect x="186" y="144" width="158" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="265" y="170" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#8FBF2A" text-anchor="middle">METADATA</text>
+<text x="265" y="190" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="middle">key-value pairs</text>
+<rect x="356" y="144" width="158" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="435" y="170" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#8FBF2A" text-anchor="middle">TAGS</text>
+<text x="435" y="190" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="middle">up to 10 per object</text>
+<rect x="526" y="144" width="158" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="605" y="170" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#8FBF2A" text-anchor="middle">VERSION ID</text>
+<text x="605" y="190" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="middle">when versioning is on</text>
+</svg>
