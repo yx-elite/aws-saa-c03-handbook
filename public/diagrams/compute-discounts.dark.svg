@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="278" viewBox="0 0 700 278" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Maximum discount compared with On-Demand: Compute Savings Plans and Convertible Reserved Instances up to 66 percent, EC2 Instance Savings Plans and Standard Reserved Instances up to 72 percent, Spot Instances up to 90 percent</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<line x1="223" y1="2" x2="223" y2="242" stroke="#2E2E33" stroke-width="1"/>
+<text x="223" y="260" font-size="10.5" font-weight="500" fill="#A1A1A6" text-anchor="middle">0%</text>
+<line x1="325.5" y1="2" x2="325.5" y2="242" stroke="#2E2E33" stroke-width="1"/>
+<text x="325.5" y="260" font-size="10.5" font-weight="500" fill="#A1A1A6" text-anchor="middle">25%</text>
+<line x1="428" y1="2" x2="428" y2="242" stroke="#2E2E33" stroke-width="1"/>
+<text x="428" y="260" font-size="10.5" font-weight="500" fill="#A1A1A6" text-anchor="middle">50%</text>
+<line x1="530.5" y1="2" x2="530.5" y2="242" stroke="#2E2E33" stroke-width="1"/>
+<text x="530.5" y="260" font-size="10.5" font-weight="500" fill="#A1A1A6" text-anchor="middle">75%</text>
+<line x1="633" y1="2" x2="633" y2="242" stroke="#2E2E33" stroke-width="1"/>
+<text x="633" y="260" font-size="10.5" font-weight="500" fill="#A1A1A6" text-anchor="middle">100%</text>
+<text x="209" y="26" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="end">On-Demand</text>
+<text x="231" y="26" font-size="11" font-weight="600" fill="#A1A1A6" text-anchor="start">full price</text>
+<text x="209" y="66" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="end">Compute Savings Plans</text>
+<rect x="223" y="51" width="270.6" height="22" rx="5" fill="#60A5FA" fill-opacity="0.75" stroke="#60A5FA" stroke-opacity="0.9" stroke-width="1"/>
+<text x="501.6" y="66" font-size="11" font-weight="600" fill="#60A5FA" text-anchor="start">up to 66%</text>
+<text x="209" y="106" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="end">Convertible RIs</text>
+<rect x="223" y="91" width="270.6" height="22" rx="5" fill="#60A5FA" fill-opacity="0.75" stroke="#60A5FA" stroke-opacity="0.9" stroke-width="1"/>
+<text x="501.6" y="106" font-size="11" font-weight="600" fill="#60A5FA" text-anchor="start">up to 66%</text>
+<text x="209" y="146" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="end">EC2 Instance Savings Plans</text>
+<rect x="223" y="131" width="295.2" height="22" rx="5" fill="#A67BFF" fill-opacity="0.75" stroke="#A67BFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="526.2" y="146" font-size="11" font-weight="600" fill="#A67BFF" text-anchor="start">up to 72%</text>
+<text x="209" y="186" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="end">Standard RIs</text>
+<rect x="223" y="171" width="295.2" height="22" rx="5" fill="#A67BFF" fill-opacity="0.75" stroke="#A67BFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="526.2" y="186" font-size="11" font-weight="600" fill="#A67BFF" text-anchor="start">up to 72%</text>
+<text x="209" y="226" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="end">Spot Instances</text>
+<rect x="223" y="211" width="369" height="22" rx="5" fill="#4ADE80" fill-opacity="0.75" stroke="#4ADE80" stroke-opacity="0.9" stroke-width="1"/>
+<text x="600" y="226" font-size="11" font-weight="600" fill="#4ADE80" text-anchor="start">up to 90%</text>
+</svg>

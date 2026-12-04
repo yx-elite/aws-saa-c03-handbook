@@ -1,0 +1,137 @@
+---
+title: Hybrid and edge compute
+description: Running AWS compute outside a Region, with AWS Outposts in the customer's data centre, Local Zones near cities, Wavelength in 5G networks, and VMware workloads on AWS.
+---
+
+## What it is
+
+Most workloads run in an AWS Region. Some can't: they need single-digit millisecond latency to users or factory machines, or the data must stay in a particular building or city by law. Many companies also run a **[hybrid cloud](/docs/glossary#term-hybrid-cloud)**: some systems on-premises, some in AWS, managed two different ways.
+
+AWS brings its compute closer to where it's needed in several ways:
+
+- **[AWS Outposts](/docs/glossary#term-aws-outposts):** AWS hardware installed **in the customer's own data centre**.
+- **[Local Zones](/docs/glossary#term-local-zone):** small AWS sites **in large cities**, near end users.
+- **[Wavelength Zones](/docs/glossary#term-wavelength-zone):** AWS compute **inside telecom 5G networks**.
+- **VMware on AWS:** run an existing **VMware** environment on AWS hardware.
+
+<figure>
+
+![From a Region to the edge: Region, Local Zone, Wavelength Zone, edge location](/diagrams/foundations-edge-options.light.svg)
+![From a Region to the edge: Region, Local Zone, Wavelength Zone, edge location](/diagrams/foundations-edge-options.dark.svg)
+
+<figcaption>Closer to the user means fewer services.</figcaption>
+</figure>
+
+The [Global infrastructure](/docs/foundations/global-infrastructure#local-zones-and-wavelength-zones) page introduced Local Zones and Wavelength. This page looks at them, and at Outposts, as places to run EC2.
+
+## AWS Outposts
+
+<figure>
+
+![An Outposts rack in the customer's data centre talks to the customer's servers through a local gateway and to its parent Region through a service link, sharing the same VPC](/diagrams/compute-outposts.light.svg)
+![An Outposts rack in the customer's data centre talks to the customer's servers through a local gateway and to its parent Region through a service link, sharing the same VPC](/diagrams/compute-outposts.dark.svg)
+
+<figcaption>An Outpost is part of a Region that lives in the customer's building.</figcaption>
+</figure>
+
+Outposts are **server racks** that AWS delivers, installs and manages in the customer's data centre. They offer the **same AWS infrastructure, services, APIs and tools** as a Region, so on-premises applications are built exactly as in the cloud.
+
+1. The **Outposts rack** runs AWS services locally: EC2, EBS, S3, ECS, EKS, RDS and EMR, among others.
+2. It connects to the customer's **own servers** and network through a **local gateway**, with very low latency.
+3. A **service link** connects it back to its **parent Region**. The Outpost is an extension of one AZ: a VPC can have subnets on the Outpost and in the Region, and it is managed from the same console and APIs.
+
+**Benefits:**
+
+- **low-latency access** to on-premises systems;
+- **local data processing**;
+- **data residency**: data stays in the customer's building;
+- **easier migration**: move apps to Outposts first, then to the Region;
+- **fully managed**: AWS monitors, patches and replaces the hardware.
+
+**The customer's responsibility:** the **physical security** of the rack, plus power, cooling and the network connection to the Region. (That's the shared responsibility model moving into the customer's building.)
+
+Outposts come as **42U racks**. The smaller 1U and 2U Outposts servers are no longer sold to new customers.
+
+## Local Zones
+
+- An extension of a Region placed in a **large metro area**, such as Los Angeles or Lagos, for single-digit millisecond latency to people there.
+- Runs **EC2, EBS, some databases and other select services**. The account opts in to the zone, then creates a **subnet** in it in an existing VPC.
+- **Use cases:** real-time gaming, live streaming, virtual workstations and media editing, AR/VR, and meeting local **data residency** rules.
+
+## Wavelength Zones
+
+- AWS compute and storage **inside a telecom provider's 5G network**, so traffic from phones doesn't leave the carrier's network.
+- Runs **EC2 and EBS** (plus services such as ECS, EKS and Auto Scaling). Traffic reaches it through a **carrier gateway**.
+- **Use cases:** apps for 5G devices needing ultra-low latency: connected vehicles, live video analytics, cloud gaming on phones, AR.
+
+## VMware Cloud on AWS
+
+Many companies run their data centres on **VMware vSphere**. They want more capacity, or to leave the data centre, without retraining staff or rebuilding every virtual machine.
+
+- **VMware Cloud on AWS** runs the VMware software stack (vSphere, vSAN, NSX) on dedicated AWS bare-metal servers. It is managed with the same vCenter tools as on-premises, and it can use AWS services such as EC2, S3, RDS, FSx and Direct Connect.
+- **Use cases:** migrate vSphere workloads to AWS, run production across private, public and hybrid VMware environments, and use AWS as a **disaster recovery** site.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+VMware Cloud on AWS is now sold by Broadcom, VMware's owner, rather than by AWS. AWS also launched **Amazon Elastic VMware Service (EVS)** in 2025, which runs VMware Cloud Foundation on bare-metal EC2 instances **inside the customer's own VPC**, with an existing VCF subscription. For the exam, "keep using VMware tools while moving to AWS" still points to VMware Cloud on AWS. Also, Outposts *servers* (1U/2U) are no longer sold; Outposts racks are.
+</Callout>
+
+## Containers anywhere
+
+Two container options run on the customer's own hardware, covered in the [Containers](/docs/containers) group: **Amazon ECS Anywhere** and **Amazon EKS Anywhere** manage containers on the customer's servers with AWS tools, without AWS hardware.
+
+## Exam tips
+
+- **"Run AWS services on-premises with the same APIs"**, **"data must stay in our data centre"**, **"low latency to on-premises systems"** → AWS Outposts.
+- **"Who handles physical security of an Outpost?"** → the customer.
+- **"Single-digit millisecond latency for users in a specific city"** → Local Zones.
+- **"Ultra-low latency for 5G mobile devices"** → Wavelength.
+- **"Extend or migrate a VMware vSphere data centre, keep using VMware tools"** → VMware Cloud on AWS.
+
+## Common traps
+
+- **"Outposts are managed and secured entirely by AWS."** AWS manages the hardware and services; the customer secures the site.
+- **"Local Zones run every AWS service."** Only a subset; the Region still runs the rest.
+- **"Use CloudFront for low-latency compute in a city."** CloudFront caches content; for running instances near users, use a Local Zone.
+
+## Hands-on lab: find the edge zones near a Region
+
+**Goal:** list the Local Zones and Wavelength Zones attached to us-east-1, without creating anything.
+
+<Callout type="info" title="Free" icon="BadgeCheck" color="green">
+The *describe* API calls are free, and opting in to a zone is free too (but this lab doesn't opt in).
+</Callout>
+
+<Steps>
+<Step>
+
+### List all zones of the Region
+
+In **CloudShell** (us-east-1):
+
+```bash
+aws ec2 describe-availability-zones --all-availability-zones \
+  --query "AvailabilityZones[].[ZoneName,ZoneType,OptInStatus,ParentZoneName]" \
+  --output table
+```
+
+</Step>
+<Step>
+
+### Read the result
+
+Rows with type `availability-zone` are normal AZs. Rows with `local-zone` (names like `us-east-1-bos-1a`) and `wavelength-zone` (names like `us-east-1-wl1-...`) are the edge zones. Their **OptInStatus** shows whether your account has opted in, and **ParentZoneName** shows the AZ each one is tied to.
+
+</Step>
+</Steps>
+
+**Expected result:** a list of the Local Zones and Wavelength Zones you could extend a VPC into from us-east-1.
+
+**Clean up:** nothing to delete.
+
+## AWS documentation
+
+- [What is AWS Outposts?](https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html)
+- [What is AWS Local Zones?](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html)
+- [What is AWS Wavelength?](https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html)
+- [What is Amazon EVS?](https://docs.aws.amazon.com/evs/latest/userguide/what-is-evs.html)
+- [VMware Cloud on AWS](https://aws.amazon.com/vmware/)

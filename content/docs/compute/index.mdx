@@ -1,0 +1,90 @@
+---
+title: Compute
+description: Where code runs on AWS, from customer-managed virtual servers to functions AWS runs on demand, and how to pick between them.
+---
+
+## What it is
+
+*Compute* is the processing power that runs code: CPU, memory and the network around them. AWS offers it at several levels. At one end the customer rents a whole virtual server and manages everything on it. At the other end the customer hands AWS a function and AWS runs it only when needed.
+
+This group covers **[Amazon EC2](/docs/glossary#term-amazon-ec2)** in depth, because almost every other service builds on it, plus the compute services that sit around it: Elastic Beanstalk, AWS Batch, the hybrid and edge options, and Compute Optimizer. Containers (ECS, EKS, Fargate) and Lambda have their own groups later.
+
+## How the options compare
+
+<figure>
+
+![Compute options from more control to less to manage: EC2, Elastic Beanstalk, containers, Lambda](/diagrams/compute-options.light.svg)
+![Compute options from more control to less to manage: EC2, Elastic Beanstalk, containers, Lambda](/diagrams/compute-options.dark.svg)
+
+<figcaption>From more control to less to manage.</figcaption>
+</figure>
+
+- **Amazon EC2** provides virtual servers. The customer chooses the operating system, install the software, patch it and decide how many servers run. Most control, most work.
+- **AWS Elastic Beanstalk** runs EC2 as a managed layer. The developer uploads the code; Beanstalk creates the servers, load balancer and scaling, which remain visible and changeable.
+- **Containers** (Amazon ECS, Amazon EKS, AWS Fargate) run an app packaged as a container image. With Fargate there are no servers to manage at all.
+- **AWS Lambda** runs a function when an event happens and bills by the millisecond. Nothing runs, and nothing is billed, when there's no work.
+
+**AWS Batch** doesn't fit on that line: it's a job scheduler that runs batch jobs on EC2, Spot or Fargate capacity as a managed service.
+
+<Callout type="info" title="Example" icon="Lightbulb" color="teal">
+An online shop might use all of them. The legacy order system runs on EC2 because it needs a specific Windows version. The new storefront runs as containers on Fargate. Lambda resizes product photos when they're uploaded. Every night, AWS Batch rebuilds the product recommendations.
+</Callout>
+
+## In this group
+
+### EC2 basics
+
+<Cards>
+  <Card title="EC2 basics" href="/docs/compute/ec2-basics" description="What an instance is, what gets chosen at launch, and user data." />
+  <Card title="Instance types" href="/docs/compute/instance-types" description="Families, naming, and how to pick the right size." />
+  <Card title="Security groups" href="/docs/compute/security-groups" description="The firewall around every instance, and the ports to know." />
+  <Card title="Connecting to EC2" href="/docs/compute/connecting-to-ec2" description="SSH, EC2 Instance Connect, Session Manager and the EIC Endpoint." />
+</Cards>
+
+### Paying for EC2
+
+<Cards>
+  <Card title="Purchasing options" href="/docs/compute/purchasing-options" description="On-Demand, Savings Plans, Reserved, Spot, Dedicated, Capacity Reservations." />
+  <Card title="Spot Instances" href="/docs/compute/spot-instances" description="Spare capacity at up to 90% off, interruptions, and fleets." />
+</Cards>
+
+### EC2 in depth
+
+<Cards>
+  <Card title="IP addressing" href="/docs/compute/ip-addressing" description="Private, public and Elastic IP addresses." />
+  <Card title="Placement groups" href="/docs/compute/placement-groups" description="Cluster, spread, partition and precision time." />
+  <Card title="Elastic network interfaces" href="/docs/compute/eni" description="Virtual network cards that move between instances." />
+  <Card title="EC2 Hibernate" href="/docs/compute/hibernate" description="Stop an instance and keep what's in its memory." />
+  <Card title="AMIs" href="/docs/compute/ami" description="Machine images: create, copy, share, and golden AMIs." />
+</Cards>
+
+### More compute
+
+<Cards>
+  <Card title="Elastic Beanstalk" href="/docs/compute/elastic-beanstalk" description="Upload code, get a running web app with scaling." />
+  <Card title="AWS Batch" href="/docs/compute/batch" description="Managed batch jobs at any scale, and Batch vs Lambda." />
+  <Card title="Hybrid and edge compute" href="/docs/compute/hybrid-edge-compute" description="Outposts, Local Zones, Wavelength and VMware on AWS." />
+  <Card title="Compute Optimizer" href="/docs/compute/compute-optimizer" description="Right-sizing recommendations from real usage." />
+</Cards>
+
+## Which compute service for which job?
+
+- **Lift an existing server to AWS as it is**, or full control of the OS is needed → EC2.
+- **A standard web app, and the team doesn't want to manage servers** → Elastic Beanstalk.
+- **Microservices packaged as containers** → ECS or EKS, on Fargate if no servers are wanted.
+- **Short tasks triggered by events** (a file upload, an API call, a message) → Lambda.
+- **Large batch jobs that run for hours**, such as nightly reports or simulations → AWS Batch.
+- **Must run in the customer's own data centre** with AWS APIs → AWS Outposts.
+
+## Exam tips
+
+- **"Least operational overhead"** usually rules EC2 out when a managed option works: Beanstalk, Fargate or Lambda.
+- **"Full control of the operating system"**, **"specific licensing"**, **"custom kernel"** → EC2.
+- **"Runs longer than Lambda's limit"**, **"needs a GPU"**, **"any runtime in a Docker image"** → Batch, ECS or EC2, not Lambda.
+- **"Lowest cost for fault-tolerant work"** → Spot Instances, often through Batch or an Auto Scaling group.
+
+## AWS documentation
+
+- [What is Amazon EC2?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)
+- [Overview of compute services on AWS](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html)
+- [Choosing an AWS compute service](https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/choosing-aws-compute-service.html)

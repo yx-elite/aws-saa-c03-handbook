@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="268" viewBox="0 0 700 268" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Three placement strategies: cluster packs instances close together in one AZ for a fast network but shared risk; spread puts each instance on its own rack, up to 7 per AZ; partition groups instances into partitions whose racks are never shared, up to 7 partitions per AZ</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="212" height="236" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="122" y="44" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#D45B00" text-anchor="middle">CLUSTER</text>
+<text x="122" y="212" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">one AZ, packed close</text>
+<text x="122" y="230" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">fast network, shared risk</text>
+<rect x="244" y="16" width="212" height="236" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="350" y="44" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#16A34A" text-anchor="middle">SPREAD</text>
+<text x="350" y="212" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">each on its own rack</text>
+<text x="350" y="230" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">max 7 per AZ</text>
+<rect x="472" y="16" width="212" height="236" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="578" y="44" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#2563EB" text-anchor="middle">PARTITION</text>
+<text x="578" y="212" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">racks never shared</text>
+<text x="578" y="230" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">max 7 partitions per AZ</text>
+<rect x="36" y="60" width="172" height="120" rx="10" fill="none" stroke="#00A4A6" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="5 5" stroke-linecap="round"/>
+<text x="48" y="80" font-size="10.5" font-weight="500" fill="#00A4A6" text-anchor="start">one AZ</text>
+<rect x="65" y="100" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="95" y="100" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="125" y="100" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="155" y="100" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="65" y="134" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="95" y="134" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="125" y="134" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="155" y="134" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="263" y="64" width="36" height="112" rx="6" fill="none" stroke="#6B7280" stroke-opacity="0.6" stroke-width="1"/>
+<rect x="269" y="108" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="309" y="64" width="36" height="112" rx="6" fill="none" stroke="#6B7280" stroke-opacity="0.6" stroke-width="1"/>
+<rect x="315" y="108" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="355" y="64" width="36" height="112" rx="6" fill="none" stroke="#6B7280" stroke-opacity="0.6" stroke-width="1"/>
+<rect x="361" y="108" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="401" y="64" width="36" height="112" rx="6" fill="none" stroke="#6B7280" stroke-opacity="0.6" stroke-width="1"/>
+<rect x="407" y="108" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<text x="350" y="192" font-size="10.5" font-weight="500" fill="#5B5B66" text-anchor="middle">rack</text>
+<rect x="494" y="64" width="48" height="112" rx="6" fill="none" stroke="#2563EB" stroke-opacity="0.6" stroke-width="1"/>
+<rect x="506" y="74" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="506" y="106" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="506" y="138" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<text x="518" y="192" font-size="10.5" font-weight="500" fill="#5B5B66" text-anchor="middle">P1</text>
+<rect x="554" y="64" width="48" height="112" rx="6" fill="none" stroke="#2563EB" stroke-opacity="0.6" stroke-width="1"/>
+<rect x="566" y="74" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="566" y="106" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="566" y="138" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<text x="578" y="192" font-size="10.5" font-weight="500" fill="#5B5B66" text-anchor="middle">P2</text>
+<rect x="614" y="64" width="48" height="112" rx="6" fill="none" stroke="#2563EB" stroke-opacity="0.6" stroke-width="1"/>
+<rect x="626" y="74" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="626" y="106" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="626" y="138" width="24" height="24" rx="5" fill="#ED7100" fill-opacity="0.8" stroke="#D45B00" stroke-opacity="0.9" stroke-width="1"/>
+<text x="638" y="192" font-size="10.5" font-weight="500" fill="#5B5B66" text-anchor="middle">P3</text>
+</svg>

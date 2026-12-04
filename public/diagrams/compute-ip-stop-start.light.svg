@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="336" viewBox="0 0 700 336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>What happens to IP addresses when you stop and start an instance: the private IP stays the same; an auto-assigned public IP is released when the instance stops and a new one is given when it starts; an Elastic IP stays attached through the stop, is still billed, and keeps the same address</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<text x="130" y="22" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#5B5B66" text-anchor="middle">RUNNING</text>
+<text x="350" y="22" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#5B5B66" text-anchor="middle">STOPPED</text>
+<text x="570" y="22" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#5B5B66" text-anchor="middle">STARTED AGAIN</text>
+<rect x="16" y="36" width="668" height="136" rx="12" fill="#2563EB" fill-opacity="0.04" stroke="#2563EB" stroke-opacity="0.8" stroke-width="1.25"/>
+<text x="30" y="62" font-size="13" font-weight="600" fill="#2563EB" text-anchor="start">Auto-assigned public IP</text>
+<rect x="36" y="76" width="188" height="84" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="50" y="102" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">private</text>
+<text x="210" y="102" font-size="12" font-weight="600" fill="#18181B" text-anchor="end">172.31.5.10</text>
+<text x="50" y="124" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">public</text>
+<text x="210" y="124" font-size="12" font-weight="700" fill="#2563EB" text-anchor="end">3.80.12.4</text>
+<text x="130" y="147" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">running</text>
+<path d="M228,118 L252,118" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="256" y="76" width="188" height="84" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="270" y="102" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">private</text>
+<text x="430" y="102" font-size="12" font-weight="600" fill="#18181B" text-anchor="end">172.31.5.10</text>
+<text x="270" y="124" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">public</text>
+<text x="430" y="124" font-size="12" font-weight="700" fill="#5B5B66" text-anchor="end">released</text>
+<text x="350" y="147" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">stopped</text>
+<path d="M448,118 L472,118" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="476" y="76" width="188" height="84" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="490" y="102" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">private</text>
+<text x="650" y="102" font-size="12" font-weight="600" fill="#18181B" text-anchor="end">172.31.5.10</text>
+<text x="490" y="124" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">public</text>
+<text x="650" y="124" font-size="12" font-weight="700" fill="#B45309" text-anchor="end">54.210.7.9</text>
+<text x="570" y="147" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">a new public IP</text>
+<rect x="16" y="184" width="668" height="136" rx="12" fill="#16A34A" fill-opacity="0.04" stroke="#16A34A" stroke-opacity="0.8" stroke-width="1.25"/>
+<text x="30" y="210" font-size="13" font-weight="600" fill="#16A34A" text-anchor="start">Elastic IP</text>
+<rect x="36" y="224" width="188" height="84" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="50" y="250" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">private</text>
+<text x="210" y="250" font-size="12" font-weight="600" fill="#18181B" text-anchor="end">172.31.5.20</text>
+<text x="50" y="272" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">public</text>
+<text x="210" y="272" font-size="12" font-weight="700" fill="#16A34A" text-anchor="end">52.4.9.1</text>
+<text x="130" y="295" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">running</text>
+<path d="M228,266 L252,266" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="256" y="224" width="188" height="84" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="270" y="250" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">private</text>
+<text x="430" y="250" font-size="12" font-weight="600" fill="#18181B" text-anchor="end">172.31.5.20</text>
+<text x="270" y="272" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">public</text>
+<text x="430" y="272" font-size="12" font-weight="700" fill="#16A34A" text-anchor="end">52.4.9.1</text>
+<text x="350" y="295" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">kept, still billed</text>
+<path d="M448,266 L472,266" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="476" y="224" width="188" height="84" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="490" y="250" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">private</text>
+<text x="650" y="250" font-size="12" font-weight="600" fill="#18181B" text-anchor="end">172.31.5.20</text>
+<text x="490" y="272" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="start">public</text>
+<text x="650" y="272" font-size="12" font-weight="700" fill="#16A34A" text-anchor="end">52.4.9.1</text>
+<text x="570" y="295" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">same address</text>
+</svg>

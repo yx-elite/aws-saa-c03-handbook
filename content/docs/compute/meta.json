@@ -1,0 +1,25 @@
+{
+  "title": "Compute",
+  "icon": "Cpu",
+  "pages": [
+    "---EC2 basics---",
+    "ec2-basics",
+    "instance-types",
+    "security-groups",
+    "connecting-to-ec2",
+    "---Paying for EC2---",
+    "purchasing-options",
+    "spot-instances",
+    "---EC2 in depth---",
+    "ip-addressing",
+    "placement-groups",
+    "eni",
+    "hibernate",
+    "ami",
+    "---More compute---",
+    "elastic-beanstalk",
+    "batch",
+    "hybrid-edge-compute",
+    "compute-optimizer"
+  ]
+}
