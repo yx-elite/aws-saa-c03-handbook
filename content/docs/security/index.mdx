@@ -1,0 +1,54 @@
+---
+title: Security & Encryption
+description: Why and where to encrypt (in flight, at rest server-side, client-side), envelope encryption, the AWS security services at a glance, and the map of this group.
+---
+
+## Why encryption
+
+Encryption makes data unreadable to anyone without the right key. On AWS there are three places to encrypt:
+
+<figure>
+
+![Three kinds of encryption: in flight, TLS encrypts data between client and server; at rest server-side, the AWS service encrypts data with a data key it can use before storing it; client-side, the client encrypts data with its own key before sending it, so the storage never sees plaintext](/diagrams/sec-encryption-types.light.svg)
+![Three kinds of encryption: in flight, TLS encrypts data between client and server; at rest server-side, the AWS service encrypts data with a data key it can use before storing it; client-side, the client encrypts data with its own key before sending it, so the storage never sees plaintext](/diagrams/sec-encryption-types.dark.svg)
+
+<figcaption>On the wire, in the service, or before it leaves the client.</figcaption>
+</figure>
+
+- **Encryption in flight (TLS / SSL):**
+  - data is encrypted before sending and decrypted after receiving;
+  - **TLS certificates** enable it (HTTPS);
+  - it ensures no **MITM** (man-in-the-middle) attack can read or change the data on the way.
+- **Server-side encryption at rest:**
+  - data is encrypted **after being received** by the server, and decrypted before being sent back;
+  - it's stored encrypted, thanks to a key (usually a **data key**);
+  - the encryption keys must be managed somewhere, and the server must have access to them (usually KMS).
+- **Client-side encryption:**
+  - data is encrypted **by the client** and **never decrypted by the server**;
+  - it's decrypted by a receiving client;
+  - the server should not be able to decrypt the data;
+  - it can use **[envelope encryption](/docs/glossary#term-envelope-encryption)**: a data key encrypts the data, and a KMS key encrypts the data key, which is stored alongside the data.
+
+## Security services at a glance
+
+- **Keys and encryption:** [KMS](/docs/security/kms) (managed keys), [multi-Region keys](/docs/security/kms-multi-region), [CloudHSM](/docs/security/cloudhsm) (dedicated customer hardware).
+- **Secrets and certificates:** [Parameter Store](/docs/security/ssm-parameter-store) (configuration and secrets), [Secrets Manager](/docs/security/secrets-manager) (secrets with rotation), [ACM](/docs/security/acm) (TLS certificates).
+- **Protection at the edge:** [WAF, Shield and Firewall Manager](/docs/security/waf-shield-firewall-manager), [DDoS best practices](/docs/security/ddos-best-practices).
+- **Threat detection and posture:** [GuardDuty, Inspector and Macie](/docs/security/guardduty-inspector-macie), [Detective, Security Hub and Artifact](/docs/security/detective-security-hub-artifact).
+
+Identity (IAM, Organizations, Cognito, IAM Identity Center) is in the [Identity & Access](/docs/identity) group, and S3 encryption options in [S3 encryption](/docs/s3/encryption).
+
+## Exam tips
+
+- **"Encryption" for an AWS service** → almost always KMS.
+- **"The server must never see the plaintext"** → client-side encryption.
+- **"Protect data in transit"** → TLS (HTTPS), with certificates from ACM.
+
+## Common traps
+
+- **"Server-side encryption protects against the service reading the data."** The service decrypts it transparently; only client-side encryption keeps the service from seeing it.
+
+## AWS documentation
+
+- [AWS KMS concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html)
+- [Security, identity and compliance on AWS](https://aws.amazon.com/products/security/)

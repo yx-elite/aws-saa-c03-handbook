@@ -1,0 +1,69 @@
+---
+title: Detective, Security Hub and Artifact
+description: AWS Security Hub for a central view of security findings and best-practice checks, Amazon Detective for investigating the root cause of findings, and AWS Artifact for AWS compliance reports and agreements.
+---
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+These three services are on the exam guide's in-scope list but not in the course slides. This page is written from the AWS documentation.
+</Callout>
+
+<figure>
+
+![AWS Security Hub: it collects findings from GuardDuty, Inspector, Macie, AWS Config, Firewall Manager and partner tools, runs its own best-practice checks, and gives one view; findings go to EventBridge for automatic remediation, and Amazon Detective helps investigate their root cause](/diagrams/sec-security-hub.light.svg)
+![AWS Security Hub: it collects findings from GuardDuty, Inspector, Macie, AWS Config, Firewall Manager and partner tools, runs its own best-practice checks, and gives one view; findings go to EventBridge for automatic remediation, and Amazon Detective helps investigate their root cause](/diagrams/sec-security-hub.dark.svg)
+
+<figcaption>One place for every security finding.</figcaption>
+</figure>
+
+## AWS Security Hub
+
+**[AWS Security Hub](/docs/glossary#term-aws-security-hub)** gives a **comprehensive view of the security state** across AWS accounts.
+
+- **Collects findings** from GuardDuty, Inspector, Macie, AWS Config, Firewall Manager, IAM Access Analyzer and partner tools, in one standard format.
+- Runs **automated best-practice checks** against standards: the **AWS Foundational Security Best Practices**, **CIS** benchmarks, **PCI DSS**, **NIST**. (The checks use **AWS Config**, which must be turned on.)
+- **Aggregates** across accounts (with AWS Organizations) and across Regions.
+- **Automation:** send findings to **EventBridge** to remediate automatically, or to ticketing and chat tools.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The original service is now called **AWS Security Hub CSPM** (cloud security posture management). AWS also offers a newer, unified **AWS Security Hub** that correlates findings from GuardDuty, Inspector and others into prioritized exposures. For the exam, the idea is the same: one place to see and act on security findings.
+</Callout>
+
+## Amazon Detective
+
+**[Amazon Detective](/docs/glossary#term-amazon-detective)** helps **analyze, investigate and quickly identify the root cause** of security findings or suspicious activity.
+
+- Automatically collects data from **CloudTrail**, **VPC Flow Logs**, **GuardDuty** findings and **EKS audit logs**.
+- Uses machine learning, statistics and **graph theory** to build a **behavior graph** and visualizations: which IP addresses, roles and resources were involved, and what's unusual.
+- **Finding groups** gather related findings into one investigation.
+
+**GuardDuty finds; Detective investigates.** Start from a GuardDuty finding in Security Hub and pivot to Detective to see the whole story.
+
+## AWS Artifact
+
+**[AWS Artifact](/docs/glossary#term-aws-artifact)** is a self-service portal for **on-demand access to AWS compliance documents**, free of charge.
+
+- **Artifact Reports:** AWS's own audit reports, such as **SOC** reports, **PCI** attestations and **ISO** certifications. Give them to auditors to show that the AWS infrastructure meets a standard.
+- **Artifact Agreements:** review, accept and track agreements with AWS, such as the **BAA** (Business Associate Addendum) needed for **HIPAA**, for one account or a whole organization.
+
+## Real-world examples
+
+- **A security team** turns on Security Hub across its organization and sees a single score against the AWS Foundational Security Best Practices, with failed checks such as "S3 buckets should block public access".
+- **An analyst** gets a GuardDuty finding for unusual API calls from a role and opens it in Detective to see every IP address and resource that role touched over the past days.
+- **An auditor** asks for proof of AWS's PCI compliance. The company downloads the PCI attestation from AWS Artifact.
+
+## Exam tips
+
+- **"Central view of security findings across accounts", "check against CIS or PCI best practices"** → Security Hub.
+- **"Investigate the root cause of a GuardDuty finding", "visualize what happened"** → Detective.
+- **"Download AWS compliance reports (SOC, PCI, ISO)", "accept the HIPAA BAA"** → AWS Artifact.
+
+## Common traps
+
+- **"Detective detects threats."** GuardDuty detects; Detective investigates.
+- **"Artifact checks your resources for compliance."** It provides AWS's reports and agreements; for the account's own resources, use Config or Security Hub.
+
+## AWS documentation
+
+- [What is AWS Security Hub CSPM?](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html)
+- [What is Amazon Detective?](https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html)
+- [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)

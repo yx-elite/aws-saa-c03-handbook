@@ -1,0 +1,20 @@
+{
+  "title": "Security & Encryption",
+  "icon": "ShieldCheck",
+  "pages": [
+    "---Encryption and keys---",
+    "kms",
+    "kms-multi-region",
+    "cloudhsm",
+    "---Secrets and certificates---",
+    "ssm-parameter-store",
+    "secrets-manager",
+    "acm",
+    "---Protection---",
+    "waf-shield-firewall-manager",
+    "ddos-best-practices",
+    "---Threat detection---",
+    "guardduty-inspector-macie",
+    "detective-security-hub-artifact"
+  ]
+}
