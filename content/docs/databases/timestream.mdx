@@ -1,0 +1,57 @@
+---
+title: Amazon Timestream
+description: What a time series database is for, Timestream's features and architecture, and the move from Timestream for LiveAnalytics to Timestream for InfluxDB.
+---
+
+<Callout type="info" title="Not on the exam list" icon="CircleSlash" color="slate">
+Timestream is in the course but not on the current SAA-C03 list of in-scope services. Read it for the idea of a time series database; it's unlikely to be asked about directly.
+</Callout>
+
+## What it is
+
+A **time series** is a list of values measured over time: a sensor's temperature every second, a server's CPU every minute, a share price every trade. Time series data arrives fast, is almost always appended (rarely changed), and is queried by time window: "the average over the last hour".
+
+**[Amazon Timestream](/docs/glossary#term-amazon-timestream)** is a fully managed, fast, scalable, **serverless time series database**.
+
+- **Scales up and down automatically** to adjust capacity.
+- Stores and analyses **trillions of events per day**.
+- AWS claims it's **1,000 times faster** than relational databases for time series, at **one tenth of the cost**.
+- **Scheduled queries**, **multi-measure records** (several values in one record) and **SQL** support.
+- **Storage tiering:** recent data is kept **in memory** for fast queries; historical data moves to **cheaper magnetic storage** by configured rules.
+- **Built-in time series functions** find trends and patterns in near real time.
+- **Encryption** in transit and at rest.
+
+**Use cases:** IoT applications, operational monitoring, real-time analytics.
+
+## Architecture
+
+Timestream sits in the middle of a time series pipeline:
+
+- **Data in** from **AWS IoT Core**, **Kinesis Data Streams** (often through **Lambda**), **Amazon MSK** or Kinesis through **Managed Service for Apache Flink**, and open-source agents such as **Prometheus** and **Telegraf**.
+- **Data out** to dashboards in **Amazon QuickSight** and **Grafana**, to **SageMaker** for machine learning, or any app over a **JDBC** connection.
+
+## Availability change
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+Since **20 June 2025**, the original engine, now called **Amazon Timestream for LiveAnalytics**, is **closed to new customers**. Existing customers can keep using it. For new projects AWS recommends **Amazon Timestream for InfluxDB**, a managed version of the open-source **InfluxDB** time series database, with single-digit millisecond queries for real-time analytics.
+</Callout>
+
+## Real-world examples
+
+- **A wind farm** sends readings from 500 turbines every second. Timestream keeps the last day in memory for live dashboards in Grafana, and years of history on cheaper storage for trend analysis.
+- **A DevOps team** stores server metrics from Telegraf agents and alerts when CPU trends upwards for an hour.
+
+## Exam tips
+
+- **"Time series data", "IoT sensor readings over time", "metrics with timestamps"** → Timestream (Timestream for InfluxDB for new designs).
+- **"Recent data fast, old data cheap, automatically"** → Timestream's storage tiering.
+
+## Common traps
+
+- **"Store high-rate sensor time series in RDS."** It works at small scale, but a time series database is far faster and cheaper for it.
+
+## AWS documentation
+
+- [What is Amazon Timestream for LiveAnalytics?](https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html)
+- [Timestream for LiveAnalytics availability change](https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html)
+- [What is Timestream for InfluxDB?](https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influxdb.html)

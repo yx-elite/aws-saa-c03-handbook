@@ -1,0 +1,22 @@
+{
+  "title": "Databases",
+  "icon": "Database",
+  "pages": [
+    "---Relational: RDS---",
+    "rds",
+    "rds-read-replicas-multi-az",
+    "---Relational: Aurora---",
+    "aurora",
+    "aurora-advanced",
+    "---RDS and Aurora operations---",
+    "backups-restore-cloning",
+    "rds-security-proxy",
+    "---Caching---",
+    "elasticache",
+    "---NoSQL---",
+    "dynamodb",
+    "dynamodb-advanced",
+    "documentdb-neptune-keyspaces",
+    "timestream"
+  ]
+}
