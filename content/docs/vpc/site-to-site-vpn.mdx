@@ -1,0 +1,100 @@
+---
+title: Site-to-Site VPN and Client VPN
+description: AWS Site-to-Site VPN with a virtual private gateway and customer gateway, route propagation, tunnels and bandwidth, VPN CloudHub for many sites, and AWS Client VPN for users.
+---
+
+## AWS Site-to-Site VPN
+
+<figure>
+
+![AWS Site-to-Site VPN: a virtual private gateway attached to the VPC, with route propagation enabled in the subnet route table, connects through two IPsec tunnels over the public internet to the customer gateway in the corporate data center, which uses a public IP address or the public IP of a NAT device with NAT traversal](/diagrams/vpc-site-to-site-vpn.light.svg)
+![AWS Site-to-Site VPN: a virtual private gateway attached to the VPC, with route propagation enabled in the subnet route table, connects through two IPsec tunnels over the public internet to the customer gateway in the corporate data center, which uses a public IP address or the public IP of a NAT device with NAT traversal](/diagrams/vpc-site-to-site-vpn.dark.svg)
+
+<figcaption>An encrypted link over the internet.</figcaption>
+</figure>
+
+**[AWS Site-to-Site VPN](/docs/glossary#term-aws-site-to-site-vpn)** connects an on-premises data center to a VPC with an **encrypted IPsec connection over the public internet**.
+
+- **Virtual private gateway (VGW):**
+  - the VPN concentrator on the **AWS side** of the VPN connection;
+  - the VGW is created and **attached to the VPC** to connect;
+  - the **ASN** (Autonomous System Number) is customizable.
+- **Customer gateway (CGW):** a software application or physical device on the **customer side** of the VPN connection.
+- Each VPN connection has **two tunnels** for high availability, each up to **1.25 Gbps**.
+- A **transit gateway** can also be the AWS side of the VPN (see [ECMP](/docs/vpc/transit-gateway#site-to-site-vpn-ecmp)).
+
+## Site-to-Site VPN connections
+
+- **Customer gateway device (on premises):** what IP address to use?
+  - a **public internet-routable IP address** for the customer gateway device;
+  - if it's behind a **NAT device** enabled for NAT traversal (**NAT-T**), use the **public IP address of the NAT device**.
+- **Important step:** enable **route propagation** for the virtual private gateway in the route table associated with the subnets.
+- To **ping** the EC2 instances from on premises, add the **ICMP protocol** to the inbound rules of their security groups.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+Site-to-Site VPN now offers **Large Bandwidth Tunnels** of up to **5 Gbps** each (instead of 1.25 Gbps), for VPN connections attached to a **transit gateway** or **Cloud WAN**. The exam uses 1.25 Gbps per tunnel.
+</Callout>
+
+## AWS VPN CloudHub
+
+<figure>
+
+![AWS VPN CloudHub: several sites, each with its own customer gateway and VPN connection, connect to the same virtual private gateway, which acts as a hub so the sites can talk to each other and to the VPC over the internet](/diagrams/vpc-cloudhub.light.svg)
+![AWS VPN CloudHub: several sites, each with its own customer gateway and VPN connection, connect to the same virtual private gateway, which acts as a hub so the sites can talk to each other and to the VPC over the internet](/diagrams/vpc-cloudhub.dark.svg)
+
+<figcaption>One VGW as the hub for all the sites.</figcaption>
+</figure>
+
+**[VPN CloudHub](/docs/glossary#term-aws-vpn-cloudhub)**:
+
+- provides secure communication **between multiple sites**, if there are multiple VPN connections;
+- a **low-cost hub-and-spoke** model for primary or secondary network connectivity between different locations (VPN only);
+- it's a VPN connection, so it goes over the **public internet**;
+- to set it up, connect **multiple VPN connections on the same VGW**, set up **dynamic routing** (BGP, a unique ASN per customer gateway) and configure route tables.
+
+## AWS Client VPN
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+AWS Client VPN is on the exam guide's in-scope list but not in the course slides. This section is written from the AWS documentation.
+</Callout>
+
+**[AWS Client VPN](/docs/glossary#term-aws-client-vpn)** is a **managed, client-based VPN** for **people** rather than sites.
+
+- Users install an **OpenVPN-based client** on their laptop and connect from anywhere.
+- They reach resources in the **VPC**, and through it **peered VPCs** and **on-premises networks** (over Site-to-Site VPN or Direct Connect), or even the internet.
+- Authentication with **Active Directory**, **SAML** federation (single sign-on) or **mutual certificates**.
+- Scales automatically; billing is per endpoint association hour and per connected client hour.
+
+Site-to-Site VPN connects **networks**; Client VPN connects **individual users**.
+
+## Exam tips
+
+- **"Connect the data center to AWS quickly, encrypted, over the internet"** → Site-to-Site VPN (VGW + CGW).
+- **"VPN up but no traffic"** → enable route propagation; check security groups (ICMP for ping).
+- **"Customer gateway behind NAT"** → use the NAT device's public IP with NAT-T.
+- **"Connect many branch offices to each other cheaply"** → VPN CloudHub.
+- **"Remote employees need secure access to the VPC"** → AWS Client VPN.
+
+## Common traps
+
+- **"Site-to-Site VPN goes over a private line."** It's over the public internet (encrypted); the private line is Direct Connect.
+- **"Client VPN connects two offices."** That's Site-to-Site VPN.
+
+## Check yourself
+
+A VPN connection costs about $0.05 an hour and needs an on-premises device, so instead:
+
+<Accordions>
+<Accordion title="A Site-to-Site VPN shows both tunnels UP, but on-premises servers can't reach EC2 instances in a private subnet.">
+
+Enable route propagation for the virtual private gateway in the private subnet's route table (or add static routes), and check that the security groups allow the on-premises CIDR (including ICMP for ping).
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is AWS Site-to-Site VPN?](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html)
+- [Site-to-Site VPN quotas](https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html)
+- [Secure communication between sites using VPN CloudHub](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPN_CloudHub.html)
+- [What is AWS Client VPN?](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html)

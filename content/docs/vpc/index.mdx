@@ -1,0 +1,72 @@
+---
+title: "Networking: Amazon VPC"
+description: The Amazon VPC building blocks on one map, a one-line summary of each component, and the map of this group.
+---
+
+## The VPC components map
+
+An **[Amazon VPC](/docs/glossary#term-amazon-vpc)** (Virtual Private Cloud) is an account's own private network in an AWS Region. Almost everything else in AWS (EC2, RDS, Lambda in a VPC, load balancers) lives inside one.
+
+<figure>
+
+![Amazon VPC components: in a Region, a VPC has a public subnet with a NAT gateway and web servers reached through the internet gateway, and a private subnet with app servers and a VPC endpoint; the VPC connects to other networks through VPC peering, Transit Gateway, Site-to-Site VPN and Direct Connect](/diagrams/vpc-components.light.svg)
+![Amazon VPC components: in a Region, a VPC has a public subnet with a NAT gateway and web servers reached through the internet gateway, and a private subnet with app servers and a VPC endpoint; the VPC connects to other networks through VPC peering, Transit Gateway, Site-to-Site VPN and Direct Connect](/diagrams/vpc-components.dark.svg)
+
+<figcaption>Everything in this group on one map.</figcaption>
+</figure>
+
+## Section summary
+
+- **[CIDR](/docs/vpc/cidr-ip-addressing):** an IP range.
+- **[VPC](/docs/vpc/vpc-and-subnets):** Virtual Private Cloud; it defines a list of IPv4 and IPv6 CIDRs.
+- **[Subnets](/docs/vpc/vpc-and-subnets#subnets):** tied to an AZ; each defines a CIDR.
+- **[Internet gateway](/docs/vpc/internet-gateway-route-tables):** at the VPC level, provides IPv4 and IPv6 internet access.
+- **[Route tables](/docs/vpc/internet-gateway-route-tables#route-tables):** must be edited to add routes from subnets to the IGW, VPC peering connections, VPC endpoints…
+- **[Bastion host](/docs/vpc/bastion-hosts):** a public EC2 instance to SSH into, which has SSH access to EC2 instances in private subnets.
+- **[NAT instance](/docs/vpc/nat-instance-nat-gateway#nat-instance):** gives internet access to EC2 instances in private subnets. Old; must be in a public subnet, with the source/destination check turned off.
+- **[NAT gateway](/docs/vpc/nat-instance-nat-gateway#nat-gateway):** managed by AWS; scalable internet access for private EC2 instances, for IPv4 targets.
+- **[NACL](/docs/vpc/nacl-vs-security-groups):** stateless subnet rules for inbound and outbound; don't forget ephemeral ports.
+- **[Security groups](/docs/compute/security-groups):** stateful, at the EC2 instance level.
+- **[VPC peering](/docs/vpc/vpc-peering):** connect two VPCs with non-overlapping CIDRs; not transitive.
+- **[VPC endpoints](/docs/vpc/vpc-endpoints-privatelink):** private access to AWS services (S3, DynamoDB, CloudFormation, SSM…) from within a VPC.
+- **[VPC Flow Logs](/docs/vpc/flow-logs-traffic-mirroring):** at the VPC, subnet or ENI level, for ACCEPT and REJECT traffic; helps find attacks; analyse with Athena or CloudWatch Logs Insights.
+- **[Site-to-Site VPN](/docs/vpc/site-to-site-vpn):** a customer gateway in the on-premises data center, a virtual private gateway on the VPC, and a VPN over the public internet.
+- **[VPN CloudHub](/docs/vpc/site-to-site-vpn#aws-vpn-cloudhub):** hub-and-spoke VPN model to connect multiple sites.
+- **[Direct Connect](/docs/vpc/direct-connect):** a virtual private gateway on the VPC and a direct private connection to a Direct Connect location.
+- **[Direct Connect gateway](/docs/vpc/direct-connect#direct-connect-gateway):** Direct Connect to many VPCs in different Regions.
+- **[AWS PrivateLink / VPC endpoint services](/docs/vpc/vpc-endpoints-privatelink#privatelink-endpoint-services):** connect services privately from a service VPC to customer VPCs, with no peering, public internet, NAT gateway or route tables; needs a Network Load Balancer and ENIs.
+- **[Transit Gateway](/docs/vpc/transit-gateway):** transitive connections between VPCs, VPN and Direct Connect.
+- **[Traffic Mirroring](/docs/vpc/flow-logs-traffic-mirroring#traffic-mirroring):** copy network traffic from ENIs for analysis.
+- **[Egress-only internet gateway](/docs/vpc/ipv6#egress-only-internet-gateway):** like a NAT gateway, but for IPv6.
+- **[Network Firewall](/docs/vpc/network-firewall):** protects a whole VPC from layer 3 to layer 7.
+
+The slides also mention **ClassicLink**, which connected EC2-Classic instances to a VPC. EC2-Classic was retired in 2023, so ClassicLink no longer exists.
+
+## In this group
+
+<Cards>
+  <Card title="CIDR and IP addressing" href="/docs/vpc/cidr-ip-addressing" description="CIDR notation, subnet masks, private vs public IPs." />
+  <Card title="VPC and subnets" href="/docs/vpc/vpc-and-subnets" description="Default VPC, VPC limits, subnets, the 5 reserved IPs." />
+  <Card title="Internet gateway and route tables" href="/docs/vpc/internet-gateway-route-tables" description="Public subnets and how routing works." />
+  <Card title="Bastion hosts" href="/docs/vpc/bastion-hosts" description="SSH into private instances, and modern alternatives." />
+  <Card title="NAT instance and NAT gateway" href="/docs/vpc/nat-instance-nat-gateway" description="Internet access for private subnets, HA, Regional NAT." />
+  <Card title="NACLs vs security groups" href="/docs/vpc/nacl-vs-security-groups" description="Stateless subnet rules, ephemeral ports." />
+  <Card title="Flow Logs and Traffic Mirroring" href="/docs/vpc/flow-logs-traffic-mirroring" description="See and copy the traffic in a VPC." />
+  <Card title="AWS Network Firewall" href="/docs/vpc/network-firewall" description="Layer 3 to 7 protection for a whole VPC." />
+  <Card title="VPC peering" href="/docs/vpc/vpc-peering" description="Connect two VPCs privately; not transitive." />
+  <Card title="VPC endpoints and PrivateLink" href="/docs/vpc/vpc-endpoints-privatelink" description="Gateway and interface endpoints, endpoint services." />
+  <Card title="Transit Gateway" href="/docs/vpc/transit-gateway" description="Hub-and-spoke for thousands of VPCs, ECMP." />
+  <Card title="Site-to-Site VPN" href="/docs/vpc/site-to-site-vpn" description="VPN gateways, CloudHub, Client VPN." />
+  <Card title="Direct Connect" href="/docs/vpc/direct-connect" description="Private lines to AWS, DX gateway, resiliency." />
+  <Card title="IPv6 in a VPC" href="/docs/vpc/ipv6" description="Dual stack, egress-only internet gateway." />
+  <Card title="Networking costs" href="/docs/vpc/networking-costs" description="Data transfer pricing and how to cut it." />
+</Cards>
+
+## Exam tips
+
+- Networking questions are about **picking the right component**: internet access (IGW, NAT), private AWS access (endpoints), VPC to VPC (peering, Transit Gateway), on premises (VPN, Direct Connect), filtering (security groups, NACLs, Network Firewall).
+
+## AWS documentation
+
+- [What is Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
+- [Amazon VPC quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html)

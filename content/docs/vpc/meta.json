@@ -1,0 +1,26 @@
+{
+  "title": "Networking: Amazon VPC",
+  "icon": "Network",
+  "pages": [
+    "---VPC basics---",
+    "cidr-ip-addressing",
+    "vpc-and-subnets",
+    "internet-gateway-route-tables",
+    "bastion-hosts",
+    "nat-instance-nat-gateway",
+    "---Security and visibility---",
+    "nacl-vs-security-groups",
+    "flow-logs-traffic-mirroring",
+    "network-firewall",
+    "---Connecting VPCs---",
+    "vpc-peering",
+    "vpc-endpoints-privatelink",
+    "transit-gateway",
+    "---Hybrid networking---",
+    "site-to-site-vpn",
+    "direct-connect",
+    "---IPv6 and costs---",
+    "ipv6",
+    "networking-costs"
+  ]
+}

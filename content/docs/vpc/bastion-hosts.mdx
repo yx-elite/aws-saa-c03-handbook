@@ -1,0 +1,50 @@
+---
+title: Bastion hosts
+description: Bastion hosts for SSH access to instances in private subnets, the security group rules they need, and the newer alternatives.
+---
+
+## What it is
+
+<figure>
+
+![A bastion host: users SSH from the corporate network to a bastion EC2 instance in the public subnet, whose security group allows port 22 only from the corporate CIDR; from there they SSH to instances in the private subnet, whose security group allows port 22 from the bastion's security group](/diagrams/vpc-bastion.light.svg)
+![A bastion host: users SSH from the corporate network to a bastion EC2 instance in the public subnet, whose security group allows port 22 only from the corporate CIDR; from there they SSH to instances in the private subnet, whose security group allows port 22 from the bastion's security group](/diagrams/vpc-bastion.dark.svg)
+
+<figcaption>A single, locked-down entry point.</figcaption>
+</figure>
+
+- A **[bastion host](/docs/glossary#term-bastion-host)** is used to **SSH into the private EC2 instances**.
+- The bastion is in the **public subnet**, which is then connected to all other private subnets.
+- **The bastion host security group must allow inbound from the internet on port 22 from a restricted CIDR**, for example the **public CIDR of the corporation**.
+- **The security group of the EC2 instances must allow the security group of the bastion host**, or the **private IP** of the bastion host.
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+Today, AWS offers ways to reach private instances **without a bastion**: **[Session Manager](/docs/management/systems-manager#session-manager)** (no open ports, no SSH keys) and the **[EC2 Instance Connect Endpoint](/docs/compute/connecting-to-ec2#ec2-instance-connect-endpoint)** (SSH to private IPs with no public IP or bastion). For "least operational overhead" or "no inbound ports", pick these. Bastions still appear in exam questions.
+</Callout>
+
+## Exam tips
+
+- **"SSH to instances in a private subnet"** → bastion host in a public subnet (or Session Manager / EIC Endpoint).
+- **Bastion SG** → port 22 from the **company's public CIDR** only. **Private instance SG** → port 22 from the **bastion's security group**.
+
+## Common traps
+
+- **"Open port 22 on the bastion to 0.0.0.0/0."** Restrict it to known CIDRs.
+- **"Put the bastion in a private subnet."** It must be reachable, so it's in a public subnet.
+
+## Check yourself
+
+The lab would need two instances and a key pair, so instead:
+
+<Accordions>
+<Accordion title="Administrators at 203.0.113.0/24 must SSH to app servers in a private subnet. Which security group rules are needed?">
+
+Bastion SG: inbound TCP 22 from 203.0.113.0/24. App server SG: inbound TCP 22 from the bastion's security group. (Or replace both with Session Manager.)
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [Linux bastion hosts on AWS](https://aws.amazon.com/solutions/implementations/linux-bastion/)
+- [Connect using EC2 Instance Connect Endpoint](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-using-eice.html)

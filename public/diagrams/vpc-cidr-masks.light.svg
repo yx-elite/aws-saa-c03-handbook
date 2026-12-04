@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="284" viewBox="0 0 700 284" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>CIDR subnet masks: /32 is one IP address, /24 is 256 addresses where the last octet changes, /16 is 65,536 addresses where the last two octets change, /8 is about 16.7 million addresses, and /0 is all IP addresses</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="668" height="44" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<rect x="37.92" y="29" width="36.16" height="18" rx="9" fill="#8C4FFF" fill-opacity="0.16" stroke="#8C4FFF" stroke-opacity="0.45" stroke-width="1"/><text x="56" y="41.8" font-size="12" font-weight="600" fill="#8C4FFF" text-anchor="middle">/32</text>
+<text x="100" y="43" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">1 IP</text>
+<text x="236" y="43" font-size="11.5" font-weight="500" fill="#5B5B66" text-anchor="start">192.168.0.0</text>
+<text x="664" y="43" font-size="11" font-weight="500" fill="#DB2777" text-anchor="end">no octet changes</text>
+<rect x="16" y="68" width="668" height="44" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<rect x="37.92" y="81" width="36.16" height="18" rx="9" fill="#8C4FFF" fill-opacity="0.16" stroke="#8C4FFF" stroke-opacity="0.45" stroke-width="1"/><text x="56" y="93.8" font-size="12" font-weight="600" fill="#8C4FFF" text-anchor="middle">/24</text>
+<text x="100" y="95" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">256 IPs</text>
+<text x="236" y="95" font-size="11.5" font-weight="500" fill="#5B5B66" text-anchor="start">192.168.0.0 – 192.168.0.255</text>
+<text x="664" y="95" font-size="11" font-weight="500" fill="#DB2777" text-anchor="end">last octet changes</text>
+<rect x="16" y="120" width="668" height="44" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<rect x="37.92" y="133" width="36.16" height="18" rx="9" fill="#8C4FFF" fill-opacity="0.16" stroke="#8C4FFF" stroke-opacity="0.45" stroke-width="1"/><text x="56" y="145.8" font-size="12" font-weight="600" fill="#8C4FFF" text-anchor="middle">/16</text>
+<text x="100" y="147" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">65,536 IPs</text>
+<text x="236" y="147" font-size="11.5" font-weight="500" fill="#5B5B66" text-anchor="start">192.168.0.0 – 192.168.255.255</text>
+<text x="664" y="147" font-size="11" font-weight="500" fill="#DB2777" text-anchor="end">last 2 octets change</text>
+<rect x="16" y="172" width="668" height="44" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<rect x="41.28" y="185" width="29.44" height="18" rx="9" fill="#8C4FFF" fill-opacity="0.16" stroke="#8C4FFF" stroke-opacity="0.45" stroke-width="1"/><text x="56" y="197.8" font-size="12" font-weight="600" fill="#8C4FFF" text-anchor="middle">/8</text>
+<text x="100" y="199" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">16.7 million IPs</text>
+<text x="236" y="199" font-size="11.5" font-weight="500" fill="#5B5B66" text-anchor="start">10.0.0.0 – 10.255.255.255</text>
+<text x="664" y="199" font-size="11" font-weight="500" fill="#DB2777" text-anchor="end">last 3 octets change</text>
+<rect x="16" y="224" width="668" height="44" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<rect x="41.28" y="237" width="29.44" height="18" rx="9" fill="#8C4FFF" fill-opacity="0.16" stroke="#8C4FFF" stroke-opacity="0.45" stroke-width="1"/><text x="56" y="249.8" font-size="12" font-weight="600" fill="#8C4FFF" text-anchor="middle">/0</text>
+<text x="100" y="251" font-size="12" font-weight="600" fill="#18181B" text-anchor="start">all IPs</text>
+<text x="236" y="251" font-size="11.5" font-weight="500" fill="#5B5B66" text-anchor="start">0.0.0.0 – 255.255.255.255</text>
+<text x="664" y="251" font-size="11" font-weight="500" fill="#DB2777" text-anchor="end">all octets change</text>
+</svg>

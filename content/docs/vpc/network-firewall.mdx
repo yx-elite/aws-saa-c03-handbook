@@ -1,0 +1,74 @@
+---
+title: AWS Network Firewall
+description: The network protection options on AWS, and AWS Network Firewall for layer 3 to layer 7 protection of a whole VPC with stateful rules, domain filtering and intrusion prevention.
+---
+
+## Network protection on AWS
+
+To protect a network on AWS, the options so far are:
+
+- **network ACLs** ([NACLs](/docs/vpc/nacl-vs-security-groups));
+- Amazon VPC **[security groups](/docs/compute/security-groups)**;
+- **[AWS WAF](/docs/security/waf-shield-firewall-manager#aws-waf)** (protects against malicious HTTP requests);
+- **AWS Shield** and Shield Advanced;
+- **AWS Firewall Manager** (to manage them across accounts).
+
+But what if the goal is to protect the **entire VPC** in a sophisticated way?
+
+## AWS Network Firewall
+
+<figure>
+
+![AWS Network Firewall protects the whole VPC from layer 3 to layer 7: it inspects traffic in every direction, to and from the internet, to and from on premises over Direct Connect and Site-to-Site VPN, and to peered VPCs, with stateful rules and intrusion prevention](/diagrams/vpc-network-firewall.light.svg)
+![AWS Network Firewall protects the whole VPC from layer 3 to layer 7: it inspects traffic in every direction, to and from the internet, to and from on premises over Direct Connect and Site-to-Site VPN, and to peered VPCs, with stateful rules and intrusion prevention](/diagrams/vpc-network-firewall.dark.svg)
+
+<figcaption>One firewall for every path in and out of the VPC.</figcaption>
+</figure>
+
+**[AWS Network Firewall](/docs/glossary#term-aws-network-firewall)** protects an **entire Amazon VPC**.
+
+- From **layer 3 to layer 7** protection.
+- **Any direction**, it can inspect:
+  - VPC to VPC traffic;
+  - outbound to the internet;
+  - inbound from the internet;
+  - to and from **Direct Connect** and **Site-to-Site VPN**.
+- Internally, AWS Network Firewall uses the **AWS [Gateway Load Balancer](/docs/scaling/gwlb)**.
+- Rules can be **centrally managed cross-account** by **AWS Firewall Manager** to apply to many VPCs.
+
+### Fine-grained controls
+
+- Supports **thousands of rules**:
+  - **IP and port:** for example, filtering tens of thousands of IPs;
+  - **protocol:** for example, block the SMB protocol for outbound communications;
+  - **stateful domain list rule groups:** only allow outbound traffic to `*.mycorp.com` or a third-party software repository;
+  - general **pattern matching** using regex (it uses Suricata-compatible rules).
+- **Traffic filtering:** **allow, drop or alert** for the traffic that matches the rules.
+- **Active flow inspection** to protect against network threats with **intrusion-prevention** capabilities (like Gateway Load Balancer, but all managed by AWS).
+- Send **logs of rule matches** to **S3**, **CloudWatch Logs** and **Data Firehose**.
+
+## Exam tips
+
+- **"Protect the entire VPC", "filter outbound traffic by domain name", "intrusion prevention (IPS) for a VPC"** → AWS Network Firewall.
+- **"Block malicious HTTP requests to an ALB"** → AWS WAF instead.
+- **"Same firewall rules across many accounts"** → Firewall Manager with Network Firewall policies.
+
+## Common traps
+
+- **"Security groups can filter by domain name."** They filter by IP, port and protocol; domain filtering needs Network Firewall.
+
+## Check yourself
+
+A Network Firewall endpoint costs about $0.40 an hour per AZ, so instead:
+
+<Accordions>
+<Accordion title="Compliance requires that servers in a VPC can only reach the internet at *.updates.example.com, and every blocked attempt is logged.">
+
+Deploy AWS Network Firewall in the VPC's internet path with a stateful domain list rule group allowing only that domain, and send alert logs to CloudWatch Logs or S3.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is AWS Network Firewall?](https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html)

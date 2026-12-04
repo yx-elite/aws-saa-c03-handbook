@@ -1,0 +1,128 @@
+---
+title: AWS Direct Connect
+description: AWS Direct Connect for a dedicated private connection to AWS, virtual interfaces, the Direct Connect gateway, dedicated and hosted connections, encryption, resiliency, and a VPN as backup.
+---
+
+## What it is
+
+<figure>
+
+![AWS Direct Connect: a dedicated line runs from the on-premises data center's router to a customer or partner router at a Direct Connect location, cross-connected to the AWS router there; a private virtual interface reaches the VPC through a virtual private gateway, and a public virtual interface reaches public services such as S3 and Glacier](/diagrams/vpc-direct-connect.light.svg)
+![AWS Direct Connect: a dedicated line runs from the on-premises data center's router to a customer or partner router at a Direct Connect location, cross-connected to the AWS router there; a private virtual interface reaches the VPC through a virtual private gateway, and a public virtual interface reaches public services such as S3 and Glacier](/diagrams/vpc-direct-connect.dark.svg)
+
+<figcaption>A private line from an on-premises data center to AWS.</figcaption>
+</figure>
+
+**[AWS Direct Connect](/docs/glossary#term-aws-direct-connect)** (DX) provides a **dedicated private connection** from a remote network to a VPC.
+
+- A dedicated connection must be set up between the on-premises DC and **AWS Direct Connect locations**.
+- A **virtual private gateway** must be set up on the VPC (or a Direct Connect gateway / transit gateway).
+- Access **public resources (S3)** and **private resources (EC2)** on the same connection, with **virtual interfaces (VIFs)**:
+  - **private VIF:** to a VPC;
+  - **public VIF:** to public AWS services such as S3, in all Regions;
+  - **transit VIF:** to a transit gateway.
+- **Use cases:**
+  - increase bandwidth throughput: working with large data sets, at lower cost;
+  - a more consistent network experience: applications using real-time data feeds;
+  - hybrid environments (on premises + cloud).
+- Supports both **IPv4 and IPv6**.
+
+## Direct Connect gateway
+
+<figure>
+
+![A Direct Connect gateway: one Direct Connect connection from the on-premises data center reaches a Direct Connect gateway, a global resource, which connects through private virtual interfaces to VPCs in us-east-1 and us-west-2, and can include VPCs in other accounts](/diagrams/vpc-dx-gateway.light.svg)
+![A Direct Connect gateway: one Direct Connect connection from the on-premises data center reaches a Direct Connect gateway, a global resource, which connects through private virtual interfaces to VPCs in us-east-1 and us-west-2, and can include VPCs in other accounts](/diagrams/vpc-dx-gateway.dark.svg)
+
+<figcaption>One connection, VPCs in many Regions.</figcaption>
+</figure>
+
+To set up a Direct Connect to **one or more VPCs in many different Regions**, use a **[Direct Connect gateway](/docs/glossary#term-direct-connect-gateway)**. It's a **global** resource, associated with virtual private gateways or transit gateways.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The slides say the VPCs must be in the **same account**. A Direct Connect gateway can now be associated with virtual private gateways and transit gateways in **other accounts** too (the other account proposes the association and the gateway owner accepts it).
+</Callout>
+
+## Connection types
+
+- **Dedicated connections:** **1, 10, 100 or 400 Gbps** capacity.
+  - A physical Ethernet port dedicated to a customer.
+  - Request made to AWS first, then completed by AWS Direct Connect Partners.
+- **Hosted connections:** **50 Mbps to 25 Gbps**.
+  - Connection requests are made through **AWS Direct Connect Partners**.
+  - Capacity can be **added or removed on demand**.
+- **Lead times are often longer than 1 month** to establish a new connection.
+
+## Encryption
+
+- Data in transit is **not encrypted**, but it's **private**.
+- **AWS Direct Connect + VPN** provides an **IPsec-encrypted private connection**.
+- Good for an extra level of security, but slightly more complex to put in place.
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+Direct Connect also supports **MACsec** (IEEE 802.1AE) on dedicated **10, 100 and 400 Gbps** connections at selected locations: layer 2 encryption between the customer router and the Direct Connect device, without the VPN overhead.
+</Callout>
+
+## Resiliency
+
+<figure>
+
+![Direct Connect resiliency: for high resiliency, one connection at each of two Direct Connect locations; for maximum resiliency, separate connections terminating on separate devices at two or more locations](/diagrams/vpc-dx-resiliency.light.svg)
+![Direct Connect resiliency: for high resiliency, one connection at each of two Direct Connect locations; for maximum resiliency, separate connections terminating on separate devices at two or more locations](/diagrams/vpc-dx-resiliency.dark.svg)
+
+<figcaption>More locations and devices, more resilience.</figcaption>
+</figure>
+
+- **High resiliency for critical workloads:** one connection at **multiple locations**.
+- **Maximum resiliency for critical workloads:** achieved by **separate connections terminating on separate devices in more than one location**.
+
+### Site-to-Site VPN as a backup
+
+<figure>
+
+![Site-to-Site VPN as a Direct Connect backup: the corporate data center reaches the VPC through Direct Connect as the primary connection, and a cheaper Site-to-Site VPN over the internet takes over if Direct Connect fails](/diagrams/vpc-dx-vpn-backup.light.svg)
+![Site-to-Site VPN as a Direct Connect backup: the corporate data center reaches the VPC through Direct Connect as the primary connection, and a cheaper Site-to-Site VPN over the internet takes over if Direct Connect fails](/diagrams/vpc-dx-vpn-backup.dark.svg)
+
+<figcaption>A cheap safety net for the private line.</figcaption>
+</figure>
+
+In case Direct Connect fails, the options are a **backup Direct Connect connection** (expensive), or a **Site-to-Site VPN connection**.
+
+## Real-world examples
+
+- **A bank** moves 50 TB of nightly batch data between its data center and AWS. A 10 Gbps Direct Connect gives steady throughput and lower data transfer prices than the internet; a Site-to-Site VPN is the backup.
+
+## Exam tips
+
+- **"Dedicated, private, consistent network performance to AWS", "large data, low latency"** → Direct Connect.
+- **"Need connectivity next week"** → Site-to-Site VPN (Direct Connect takes over a month).
+- **"Encrypt traffic over Direct Connect"** → VPN over Direct Connect (IPsec), or MACsec.
+- **"Direct Connect to VPCs in several Regions"** → Direct Connect gateway.
+- **"Cheapest backup for Direct Connect"** → Site-to-Site VPN.
+- **"Maximum resiliency"** → separate connections on separate devices at more than one location.
+- **"Less than 1 Gbps, from a partner"** → hosted connection.
+
+## Common traps
+
+- **"Direct Connect is encrypted."** It's private, not encrypted.
+- **"Direct Connect can be ready in days."** Lead time is often over a month.
+
+## Check yourself
+
+Direct Connect needs a physical circuit, so instead:
+
+<Accordions>
+<Accordion title="A company needs a private, encrypted connection to VPCs in us-east-1 and eu-west-1 with the most consistent performance.">
+
+Direct Connect with a Direct Connect gateway associated with both VPCs' gateways, and an IPsec VPN over the Direct Connect connection (or MACsec on a supported dedicated connection) for encryption.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is Direct Connect?](https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html)
+- [Dedicated and hosted connections](https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithConnections.html)
+- [Direct Connect gateways](https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html)
+- [MACsec in Direct Connect](https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html)
+- [Direct Connect resiliency recommendations](https://aws.amazon.com/directconnect/resiliency-recommendation/)
