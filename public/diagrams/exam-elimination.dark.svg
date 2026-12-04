@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="112" viewBox="0 0 700 112" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Answering by elimination: read all four answers and find the job and the qualifier; rule out the two that are wrong on a fact; apply the qualifier such as cost, effort or speed to the last two; pick the simplest answer with the fewest moving parts</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="70" y="16" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="80" y="26" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></svg>
+<text x="92" y="80" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Read all four</text>
+<text x="92" y="96" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">find job and qualifier</text>
+<rect x="243" y="16" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="253" y="26" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg>
+<text x="265" y="80" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Rule out two</text>
+<text x="265" y="96" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">wrong on a fact</text>
+<rect x="416" y="16" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="426" y="26" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></svg>
+<text x="438" y="80" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Apply the qualifier</text>
+<text x="438" y="96" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">cost, effort, speed</text>
+<rect x="588" y="16" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="598" y="26" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg>
+<text x="610" y="80" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Pick the simplest</text>
+<text x="610" y="96" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">fewest moving parts</text>
+<path d="M122,38 L235,38" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="178.5" y="28" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">4 left</text>
+<path d="M295,38 L408,38" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="351.5" y="28" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">2 left</text>
+<path d="M468,38 L580,38" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="524" y="28" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">1 left</text>
+</svg>

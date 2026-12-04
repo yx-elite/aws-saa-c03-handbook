@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="440" viewBox="0 0 700 440" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>AWS Certification levels in November 2026: Business, with AI Business Strategist in beta; Foundational, with Cloud Practitioner and AI Practitioner; Associate, with Solutions Architect, Developer, CloudOps Engineer, Data Engineer and Machine Learning Engineer; Professional, with Solutions Architect, DevOps Engineer and Generative AI Developer; Specialty, with Security and Advanced Networking, which retires at the end of 2026</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="668" height="72" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="36" y="44" font-size="13" font-weight="600" fill="#18181B" text-anchor="start">Business</text>
+<text x="105.8" y="44" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">no technical experience needed</text>
+<rect x="36" y="57" width="186.52" height="18" rx="9" fill="#DB2777" fill-opacity="0.16" stroke="#DB2777" stroke-opacity="0.45" stroke-width="1"/><text x="129.26" y="69.8" font-size="10.5" font-weight="600" fill="#DB2777" text-anchor="middle">AI Business Strategist (beta)</text>
+<rect x="16" y="100" width="668" height="72" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="36" y="128" font-size="13" font-weight="600" fill="#18181B" text-anchor="start">Foundational</text>
+<text x="129.61" y="128" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">no experience needed</text>
+<rect x="36" y="141" width="121.84" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="96.92" y="153.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">Cloud Practitioner</text>
+<rect x="167.84" y="141" width="104.2" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="219.94" y="153.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">AI Practitioner</text>
+<rect x="16" y="184" width="668" height="72" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="36" y="212" font-size="13" font-weight="600" fill="#18181B" text-anchor="start">Associate</text>
+<text x="109.41" y="212" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">some cloud or IT experience</text>
+<rect x="36" y="225" width="127.72" height="18" rx="9" fill="#16A34A" fill-opacity="0.16" stroke="#16A34A" stroke-opacity="0.45" stroke-width="1"/><text x="99.86" y="237.8" font-size="10.5" font-weight="600" fill="#16A34A" text-anchor="middle">Solutions Architect</text>
+<rect x="173.72" y="225" width="68.92" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="208.18" y="237.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">Developer</text>
+<rect x="252.64" y="225" width="115.96" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="310.62" y="237.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">CloudOps Engineer</text>
+<rect x="378.6" y="225" width="92.44" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="424.82" y="237.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">Data Engineer</text>
+<rect x="481.04" y="225" width="163" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="562.54" y="237.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">Machine Learning Engineer</text>
+<rect x="16" y="268" width="668" height="72" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="36" y="296" font-size="13" font-weight="600" fill="#18181B" text-anchor="start">Professional</text>
+<text x="126.03" y="296" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">2+ years on AWS</text>
+<rect x="36" y="309" width="127.72" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="99.86" y="321.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">Solutions Architect</text>
+<rect x="173.72" y="309" width="104.2" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="225.82" y="321.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">DevOps Engineer</text>
+<rect x="287.92" y="309" width="151.24" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="363.54" y="321.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">Generative AI Developer</text>
+<rect x="16" y="352" width="668" height="72" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="36" y="380" font-size="13" font-weight="600" fill="#18181B" text-anchor="start">Specialty</text>
+<text x="105.08" y="380" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="start">deep in one domain</text>
+<rect x="36" y="393" width="63.04" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="67.52" y="405.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">Security</text>
+<rect x="109.04" y="393" width="251.2" height="18" rx="9" fill="#B45309" fill-opacity="0.16" stroke="#B45309" stroke-opacity="0.45" stroke-width="1"/><text x="234.64" y="405.8" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Advanced Networking: retires end of 2026</text>
+</svg>

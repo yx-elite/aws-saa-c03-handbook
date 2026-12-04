@@ -1,0 +1,98 @@
+---
+title: Exam Prep
+description: How to get ready for SAA-C03 and what happens on exam day - practice, answering by elimination, whitepapers and FAQs, booking, time management, scoring, results and retakes.
+---
+
+The earlier groups cover every service and pattern on the exam. This group is about turning that into a pass: how to study the last stretch, how to answer the questions, and what happens before, during and after the exam.
+
+<Cards>
+  <Card title="Keyword cheat sheet" href="/docs/exam-prep/keyword-cheatsheet" description="Every keyword → answer tip from the notes on one page." />
+  <Card title="Certification paths" href="/docs/exam-prep/certification-paths" description="The AWS certifications, and where to go after this one." />
+</Cards>
+
+## Checking readiness
+
+Open the [official exam page](https://aws.amazon.com/certification/certified-solutions-architect-associate/) and the [exam guide](/docs/exam-guide), and check each task statement: can it be explained, with the service for it named? Mark the ones that can't and reread those pages.
+
+## Practice makes perfect
+
+- **Anyone new to AWS should get some practice before rushing to the exam.** The exam guide recommends about **one year of hands-on experience** designing on AWS; the labs in these notes are a start.
+- **Practice exams** show the question style and the weak domains. AWS offers a free **Official Practice Question Set** and a full **Official Practice Exam** on AWS Skill Builder.
+- **Feeling overwhelmed** by everything covered is normal. Go through the notes **one more time**: the second pass is much faster, and the pieces start to connect.
+- Use the **[keyword cheat sheet](/docs/exam-prep/keyword-cheatsheet)** for self-testing: cover the answers and say them out loud.
+
+## Answering by elimination
+
+<figure>
+
+![Answering by elimination: read all four answers and find the job and the qualifier; rule out the two that are wrong on a fact; apply the qualifier such as cost, effort or speed to the last two; pick the simplest answer with the fewest moving parts](/diagrams/exam-elimination.light.svg)
+![Answering by elimination: read all four answers and find the job and the qualifier; rule out the two that are wrong on a fact; apply the qualifier such as cost, effort or speed to the last two; pick the simplest answer with the fewest moving parts](/diagrams/exam-elimination.dark.svg)
+
+<figcaption>Four answers to one in three cuts.</figcaption>
+</figure>
+
+- Most questions are **scenarios**: a company, a problem and a goal.
+- **Rule out the answers that are clearly wrong**: a service that can't do the job, a feature that doesn't exist, a step that breaks a stated constraint.
+- **Of the answers left, find the one that makes the most sense** for the question's qualifier: *most cost-effective*, *least operational overhead*, *highest availability*… (see [how to read a scenario question](/docs/architecture#how-to-read-a-scenario-question)).
+- There are **very few trick questions**. **Don't overthink it.**
+- **If a solution works but is very complicated, it's probably wrong.** AWS prefers the managed, simple answer.
+- **Multiple response** questions state how many answers to pick ("Choose two."). Each choice must be right on its own.
+
+## Read beyond the notes
+
+- **AWS whitepapers:** skim the ones of interest. The course points to three:
+  - *Architecting for the Cloud: AWS Best Practices* (an older paper, whose ideas now live in the Well-Architected Framework);
+  - the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) (see [Well-Architected](/docs/architecture/well-architected));
+  - [Disaster Recovery of Workloads on AWS](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html) (see [DR strategies](/docs/dr/dr-strategies)).
+- **Each service's FAQ** (for example the [Amazon VPC FAQs](https://aws.amazon.com/vpc/faqs/)): FAQs answer many of the questions the exam asks and confirm how well a service is understood.
+- **The community:** discuss with others in course Q&As and forums, read blogs, go to local AWS meetups, and watch **AWS re:Invent** talks on YouTube.
+
+## How the exam works
+
+<figure>
+
+![From booking to result: prepare with practice exams, book and sit the exam of 65 questions in 130 minutes, and get the scaled score within 5 business days; 720 or more is a pass, valid for 3 years with a 50 percent voucher for the next exam, and below 720 a retake is allowed after 14 days](/diagrams/exam-flow.light.svg)
+![From booking to result: prepare with practice exams, book and sit the exam of 65 questions in 130 minutes, and get the scaled score within 5 business days; 720 or more is a pass, valid for 3 years with a 50 percent voucher for the next exam, and below 720 a retake is allowed after 14 days](/diagrams/exam-flow.dark.svg)
+
+<figcaption>From booking to badge.</figcaption>
+</figure>
+
+**Booking**
+
+- Register and schedule from the **AWS Certification Account** (through [aws.amazon.com/certification](https://aws.amazon.com/certification/)). The exam costs **150 USD**.
+- Take it at a **Pearson VUE test center** or **online with a remote proctor**.
+- Bring the **ID documents** described in the confirmation email.
+- If English isn't the candidate's first language, request the **ESL +30 minutes** accommodation **once, before registering**: it adds 30 extra minutes.
+
+**On the day**
+
+- **65 questions in 130 minutes**: about two minutes each. 15 of the questions are unscored, and they aren't marked as such.
+- **No notes, no pen** (online, nothing on the desk), and no speaking.
+- Use the **Flag for Review** button for questions to revisit, and keep moving. At the end, a review screen lists all, unanswered and flagged questions.
+- **Answer everything**: a blank counts as wrong, and there's no penalty for guessing.
+
+**Results**
+
+- A scaled score of **720 out of 1,000** is needed to pass.
+- Results, with the overall score, arrive in the AWS Certification Account **within 5 business days** (often sooner). They don't show which questions were right or wrong, only the performance per domain.
+- After a **fail**, a retake is allowed after **14 days**.
+- After a **pass**, the certification is valid for **3 years**, and comes with a **50% discount voucher** for another exam.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The slides point to `aws.training` for registering. Exams are now booked from the **AWS Certification Account**, reached from the AWS Certification website. The format, price, passing score and retake wait are unchanged.
+</Callout>
+
+## Exam-day checklist
+
+- The night before: skim the [keyword cheat sheet](/docs/exam-prep/keyword-cheatsheet), then sleep.
+- Online exam: test the computer and webcam beforehand, clear the desk, and launch up to 30 minutes early.
+- Test center: arrive 15 to 30 minutes early with ID.
+- During the exam: one pass answering everything (flag the doubtful ones), then a second pass on the flags.
+
+## AWS documentation
+
+- [AWS Certified Solutions Architect – Associate](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
+- [Before testing (scheduling, ID, accommodations)](https://aws.amazon.com/certification/policies/before-testing/)
+- [During testing](https://aws.amazon.com/certification/policies/during-testing/)
+- [After testing (scoring, results, retakes)](https://aws.amazon.com/certification/policies/after-testing/)
+- [AWS Whitepapers & Guides](https://aws.amazon.com/whitepapers/)

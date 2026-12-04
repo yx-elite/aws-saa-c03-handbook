@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="160" viewBox="0 0 700 160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>From booking to result: prepare with practice exams, book and sit the exam of 65 questions in 130 minutes, and get the scaled score within 5 business days; 720 or more is a pass, valid for 3 years with a 50 percent voucher for the next exam, and below 720 you can retake after 14 days</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="34" y="50" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="44" y="60" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>
+<text x="56" y="114" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Prepare</text>
+<text x="56" y="130" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">practice exams</text>
+<rect x="180" y="50" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="190" y="60" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+<text x="202" y="114" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Exam day</text>
+<text x="202" y="130" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">65 questions, 130 min</text>
+<rect x="326" y="50" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="336" y="60" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
+<text x="348" y="114" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Result</text>
+<text x="348" y="130" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">within 5 business days</text>
+<path d="M86,72 L172,72" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="129" y="62" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">book</text>
+<path d="M232,72 L318,72" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="275" y="62" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">score</text>
+<rect x="462" y="16" width="222" height="56" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="474" y="22" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="484" y="32" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m16 9-5.5 5.5L8 12" /></svg>
+<text x="528" y="41" font-size="12.5" font-weight="600" fill="#4ADE80" text-anchor="start">720+: pass</text>
+<text x="528" y="57" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">valid 3 years, 50% voucher</text>
+<rect x="462" y="88" width="222" height="56" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="474" y="94" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="484" y="104" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
+<text x="528" y="113" font-size="12.5" font-weight="600" fill="#F87171" text-anchor="start">Below 720: fail</text>
+<text x="528" y="129" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">retake after 14 days</text>
+<path d="M378,72 L418,72 Q428,72 428,62 L428,54 Q428,44 438,44 L458,44" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M378,72 L418,72 Q428,72 428,82 L428,106 Q428,116 438,116 L458,116" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+</svg>
