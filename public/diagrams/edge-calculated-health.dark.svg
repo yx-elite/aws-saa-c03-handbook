@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="288" viewBox="0 0 700 288" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>A calculated health check: the parent is healthy when at least two of its three child health checks pass, and each child monitors one web server</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="240" y="16" width="220" height="60" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="350" y="42" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="middle">Parent health check</text>
+<text x="350" y="60" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">healthy if 2 of 3 pass</text>
+<rect x="16" y="132" width="196" height="52" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="114" y="163" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Child check 1</text>
+<path d="M350,80 L350,94 Q350,104 340,104 L124,104 Q114,104 114,114 L114,128" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="16" y="216" width="196" height="56" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="28" y="222" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="35" y="229" width="30" height="30" viewBox="0 0 48 48"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M9,39 L39,39 L39,9 L9,9 L9,39 Z M46,13 L46,11 L41,11 L41,8 C41,7.448 40.552,7 40,7 L37,7 L37,2 L35,2 L35,7 L31,7 L31,2 L29,2 L29,7 L25,7 L25,2 L23,2 L23,7 L19,7 L19,2 L17,2 L17,7 L13,7 L13,2 L11,2 L11,7 L8,7 C7.447,7 7,7.448 7,8 L7,11 L2,11 L2,13 L7,13 L7,17 L2,17 L2,19 L7,19 L7,23 L2,23 L2,25 L7,25 L7,29 L2,29 L2,31 L7,31 L7,35 L2,35 L2,37 L7,37 L7,40 C7,40.553 7.447,41 8,41 L11,41 L11,46 L13,46 L13,41 L17,41 L17,46 L19,46 L19,41 L23,41 L23,46 L25,46 L25,41 L29,41 L29,46 L31,46 L31,41 L35,41 L35,46 L37,46 L37,41 L40,41 C40.552,41 41,40.553 41,40 L41,37 L46,37 L46,35 L41,35 L41,31 L46,31 L46,29 L41,29 L41,25 L46,25 L46,23 L41,23 L41,19 L46,19 L46,17 L41,17 L41,13 L46,13 Z" fill="#ED7100"></path></g></svg>
+<text x="82" y="241" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Web server 1</text>
+<text x="82" y="257" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">monitored</text>
+<path d="M114,188 L114,212" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="252" y="132" width="196" height="52" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="350" y="163" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Child check 2</text>
+<path d="M350,80 L350,128" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="252" y="216" width="196" height="56" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="264" y="222" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="271" y="229" width="30" height="30" viewBox="0 0 48 48"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M9,39 L39,39 L39,9 L9,9 L9,39 Z M46,13 L46,11 L41,11 L41,8 C41,7.448 40.552,7 40,7 L37,7 L37,2 L35,2 L35,7 L31,7 L31,2 L29,2 L29,7 L25,7 L25,2 L23,2 L23,7 L19,7 L19,2 L17,2 L17,7 L13,7 L13,2 L11,2 L11,7 L8,7 C7.447,7 7,7.448 7,8 L7,11 L2,11 L2,13 L7,13 L7,17 L2,17 L2,19 L7,19 L7,23 L2,23 L2,25 L7,25 L7,29 L2,29 L2,31 L7,31 L7,35 L2,35 L2,37 L7,37 L7,40 C7,40.553 7.447,41 8,41 L11,41 L11,46 L13,46 L13,41 L17,41 L17,46 L19,46 L19,41 L23,41 L23,46 L25,46 L25,41 L29,41 L29,46 L31,46 L31,41 L35,41 L35,46 L37,46 L37,41 L40,41 C40.552,41 41,40.553 41,40 L41,37 L46,37 L46,35 L41,35 L41,31 L46,31 L46,29 L41,29 L41,25 L46,25 L46,23 L41,23 L41,19 L46,19 L46,17 L41,17 L41,13 L46,13 Z" fill="#ED7100"></path></g></svg>
+<text x="318" y="241" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Web server 2</text>
+<text x="318" y="257" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">monitored</text>
+<path d="M350,188 L350,212" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="488" y="132" width="196" height="52" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="586" y="163" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">Child check 3</text>
+<path d="M350,80 L350,94 Q350,104 360,104 L576,104 Q586,104 586,114 L586,128" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="488" y="216" width="196" height="56" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="500" y="222" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="507" y="229" width="30" height="30" viewBox="0 0 48 48"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M9,39 L39,39 L39,9 L9,9 L9,39 Z M46,13 L46,11 L41,11 L41,8 C41,7.448 40.552,7 40,7 L37,7 L37,2 L35,2 L35,7 L31,7 L31,2 L29,2 L29,7 L25,7 L25,2 L23,2 L23,7 L19,7 L19,2 L17,2 L17,7 L13,7 L13,2 L11,2 L11,7 L8,7 C7.447,7 7,7.448 7,8 L7,11 L2,11 L2,13 L7,13 L7,17 L2,17 L2,19 L7,19 L7,23 L2,23 L2,25 L7,25 L7,29 L2,29 L2,31 L7,31 L7,35 L2,35 L2,37 L7,37 L7,40 C7,40.553 7.447,41 8,41 L11,41 L11,46 L13,46 L13,41 L17,41 L17,46 L19,46 L19,41 L23,41 L23,46 L25,46 L25,41 L29,41 L29,46 L31,46 L31,41 L35,41 L35,46 L37,46 L37,41 L40,41 C40.552,41 41,40.553 41,40 L41,37 L46,37 L46,35 L41,35 L41,31 L46,31 L46,29 L41,29 L41,25 L46,25 L46,23 L41,23 L41,19 L46,19 L46,17 L41,17 L41,13 L46,13 Z" fill="#ED7100"></path></g></svg>
+<text x="554" y="241" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Web server 3</text>
+<text x="554" y="257" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">monitored</text>
+<path d="M586,188 L586,212" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+</svg>

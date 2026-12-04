@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="196" viewBox="0 0 700 196" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The eight Route 53 routing policies: simple, weighted, latency, failover, geolocation, geoproximity, IP-based and multivalue answer</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="158" height="76" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="95" y="46" font-size="13" font-weight="600" fill="#DB2777" text-anchor="middle">Simple</text>
+<text x="95" y="66" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">one record, values</text>
+<text x="95" y="80" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">in random order</text>
+<rect x="186" y="16" width="158" height="76" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="265" y="46" font-size="13" font-weight="600" fill="#DB2777" text-anchor="middle">Weighted</text>
+<text x="265" y="66" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">split by relative weight</text>
+<rect x="356" y="16" width="158" height="76" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="435" y="46" font-size="13" font-weight="600" fill="#DB2777" text-anchor="middle">Latency</text>
+<text x="435" y="66" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">lowest-latency Region</text>
+<rect x="526" y="16" width="158" height="76" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="605" y="46" font-size="13" font-weight="600" fill="#DB2777" text-anchor="middle">Failover</text>
+<text x="605" y="66" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">primary, then standby</text>
+<rect x="16" y="104" width="158" height="76" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="95" y="134" font-size="13" font-weight="600" fill="#DB2777" text-anchor="middle">Geolocation</text>
+<text x="95" y="154" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">by the user's location</text>
+<rect x="186" y="104" width="158" height="76" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="265" y="134" font-size="13" font-weight="600" fill="#DB2777" text-anchor="middle">Geoproximity</text>
+<text x="265" y="154" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">by distance, with a bias</text>
+<rect x="356" y="104" width="158" height="76" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="435" y="134" font-size="13" font-weight="600" fill="#DB2777" text-anchor="middle">IP-based</text>
+<text x="435" y="154" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">by the client's IP range</text>
+<rect x="526" y="104" width="158" height="76" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="605" y="134" font-size="13" font-weight="600" fill="#DB2777" text-anchor="middle">Multivalue</text>
+<text x="605" y="154" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">up to 8 healthy answers</text>
+</svg>

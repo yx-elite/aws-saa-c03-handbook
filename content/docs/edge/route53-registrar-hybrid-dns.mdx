@@ -1,0 +1,100 @@
+---
+title: Registrar and hybrid DNS
+description: The difference between a domain registrar and a DNS service, using Route 53 with a third-party registrar, and hybrid DNS with Resolver endpoints and DNS Firewall.
+---
+
+## Registrar vs DNS service
+
+- A **domain registrar** is where a domain name is **bought**, usually for a yearly fee: GoDaddy, Amazon Registrar (through Route 53), and others.
+- The registrar usually provides a **DNS service** to manage the domain's records too.
+- But **another DNS service** can be used. For example, buy the domain from GoDaddy and manage its records in Route 53.
+
+**Domain registrar ≠ DNS service**, although every registrar usually comes with some DNS features.
+
+## A third-party registrar with Route 53
+
+<figure>
+
+![Using a third-party registrar with Route 53: the domain is bought at a registrar such as GoDaddy and its NS records are set to the Route 53 name servers of the public hosted zone, where the records are managed](/diagrams/edge-registrar.light.svg)
+![Using a third-party registrar with Route 53: the domain is bought at a registrar such as GoDaddy and its NS records are set to the Route 53 name servers of the public hosted zone, where the records are managed](/diagrams/edge-registrar.dark.svg)
+
+<figcaption>Buy the name in one place, manage it in another.</figcaption>
+</figure>
+
+If a domain was bought from another registrar, Route 53 can still be its DNS service:
+
+1. Create a **public hosted zone** in Route 53 for the domain. Route 53 assigns it four **name servers**.
+2. At the third-party registrar, change the domain's **name servers (NS records)** to the four Route 53 name servers.
+
+From then on, DNS queries for the domain are answered by Route 53. When a domain is registered *with* Route 53, it creates the hosted zone and sets this up automatically.
+
+## Hybrid DNS
+
+By default, every VPC has a **Route 53 Resolver** (now named **Route 53 VPC Resolver**), at the VPC's base address plus two. It automatically answers DNS queries from the VPC's instances for:
+
+- local names for EC2 instances;
+- records in **private hosted zones** associated with the VPC;
+- public names, by asking public name servers.
+
+**Hybrid DNS** means resolving names **between a VPC and other networks**, such as a peered VPC or an **on-premises** network connected with **Direct Connect** or **Site-to-Site VPN**. On-premises servers can't use the VPC's Resolver directly, and the VPC's Resolver doesn't know the on-premises names. **Resolver endpoints** fix both directions.
+
+### Resolver endpoints
+
+<figure>
+
+![Route 53 Resolver endpoints: on-premises DNS servers send queries for names in AWS through an inbound endpoint to the VPC Resolver; the VPC Resolver uses a forwarding rule to send queries for on-premises names through an outbound endpoint to the on-premises DNS servers; both run over VPN or Direct Connect](/diagrams/edge-resolver-endpoints.light.svg)
+![Route 53 Resolver endpoints: on-premises DNS servers send queries for names in AWS through an inbound endpoint to the VPC Resolver; the VPC Resolver uses a forwarding rule to send queries for on-premises names through an outbound endpoint to the on-premises DNS servers; both run over VPN or Direct Connect](/diagrams/edge-resolver-endpoints.dark.svg)
+
+<figcaption>Inbound brings queries in; outbound sends them out.</figcaption>
+</figure>
+
+- **[Inbound endpoint](/docs/glossary#term-resolver-endpoint):** lets **on-premises DNS resolvers** resolve names **in AWS**: EC2 instances and records in private hosted zones, such as `app.aws.private`. On-premises DNS servers forward those queries to the endpoint's IP addresses.
+- **Outbound endpoint:** lets the **VPC Resolver** forward queries to **on-premises DNS resolvers**, using **forwarding rules** that name the domains to forward, such as `onprem.private`. An EC2 instance can then resolve `web.onprem.private`.
+- Endpoints are network interfaces in the VPC's subnets (in at least two AZs for availability). Rules can be **shared with other accounts** through AWS RAM.
+
+### Route 53 Resolver DNS Firewall
+
+**DNS Firewall** filters the DNS queries a VPC's instances make, allowing or **blocking domains** from customer-managed or AWS-provided lists. Its main use is stopping **DNS exfiltration**, where malware on a compromised instance sends data out by looking up names in a domain the attacker controls.
+
+## Real-world examples
+
+- **A start-up** registered `startup.io` at another registrar years ago. It creates a Route 53 hosted zone and updates the name servers at the registrar, to use Route 53 routing policies and alias records.
+- **A bank** runs Active Directory DNS on premises. With an **outbound endpoint** and a rule for `corp.bank.local`, its EC2 instances resolve on-premises names; an **inbound endpoint** lets its branch servers resolve `*.aws.bank.local` private hosted zone names.
+
+## Exam tips
+
+- **"Domain bought from another registrar, use Route 53"** → create a public hosted zone and update the NS records at the registrar.
+- **"On-premises servers must resolve private hosted zone names"** → Resolver **inbound** endpoint.
+- **"EC2 instances must resolve on-premises domain names"** → Resolver **outbound** endpoint + forwarding rule.
+- **"Block instances from resolving malicious domains", "DNS exfiltration"** → Route 53 Resolver DNS Firewall.
+
+## Common traps
+
+- **"You must transfer the domain to Route 53 to use it as DNS."** Updating the NS records is enough.
+- **"Inbound and outbound are about internet traffic."** They're about DNS queries into and out of the VPC.
+- **"On-premises servers can query the VPC+2 address directly."** AWS doesn't support that; use an inbound endpoint.
+
+## Check yourself
+
+Resolver endpoints need an on-premises network or a second VPC, and cost about $0.125 an hour per network interface, so instead:
+
+<Accordions>
+<Accordion title="On-premises applications connected over Direct Connect must look up db.prod.internal, a record in a Route 53 private hosted zone.">
+
+Create a Route 53 Resolver inbound endpoint in the VPC, and configure the on-premises DNS servers to forward `prod.internal` queries to the endpoint's IP addresses.
+
+</Accordion>
+<Accordion title="Lambda functions in a VPC must reach ldap.corp.example, which only on-premises DNS servers know.">
+
+Create a Resolver outbound endpoint and a forwarding rule for `corp.example` pointing to the on-premises DNS servers, and associate the rule with the VPC.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [Registering and managing domains using Amazon Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-register.html)
+- [Making Amazon Route 53 the DNS service for an existing domain](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/MigratingDNS.html)
+- [What is Route 53 VPC Resolver?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html)
+- [Resolving DNS queries between VPCs and your network](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-overview-DSN-queries-to-vpc.html)
+- [Route 53 Resolver DNS Firewall](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html)

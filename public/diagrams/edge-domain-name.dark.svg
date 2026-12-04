@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="141" viewBox="0 0 700 141" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The parts of a domain name in http://api.www.example.com.: the protocol http://, the subdomain api.www., the second-level domain example, the top-level domain .com and the root, the final dot; everything after the protocol is the fully qualified domain name</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="170.05" y="56" width="67.66" height="40" rx="8" fill="#A1A1A6" fill-opacity="0.12" stroke="#A1A1A6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="203.88" y="82" font-size="15" font-weight="600" fill="#A1A1A6" text-anchor="middle">http://</text>
+<text x="203.88" y="118" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">protocol</text>
+<rect x="243.71" y="56" width="91.03" height="40" rx="8" fill="#F472B6" fill-opacity="0.12" stroke="#F472B6" stroke-opacity="0.55" stroke-width="1"/>
+<text x="289.22" y="82" font-size="15" font-weight="600" fill="#F472B6" text-anchor="middle">api.www.</text>
+<text x="289.22" y="118" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">subdomain</text>
+<rect x="340.74" y="56" width="86.03" height="40" rx="8" fill="#4ADE80" fill-opacity="0.12" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1"/>
+<text x="383.75" y="82" font-size="15" font-weight="600" fill="#4ADE80" text-anchor="middle">example</text>
+<text x="383.75" y="118" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">second-level</text>
+<rect x="432.76" y="56" width="61.01" height="40" rx="8" fill="#60A5FA" fill-opacity="0.12" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+<text x="463.27" y="82" font-size="15" font-weight="600" fill="#60A5FA" text-anchor="middle">.com</text>
+<text x="463.27" y="118" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">top-level</text>
+<rect x="499.77" y="56" width="30.17" height="40" rx="8" fill="#F5A524" fill-opacity="0.12" stroke="#F5A524" stroke-opacity="0.55" stroke-width="1"/>
+<text x="514.86" y="82" font-size="15" font-weight="600" fill="#F5A524" text-anchor="middle">.</text>
+<text x="514.86" y="118" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">root</text>
+<path d="M243.70999999999998 46 v-6 h286.23499999999996 v6" fill="none" stroke="#2E2E33" stroke-width="1.5"/>
+<text x="386.83" y="30" font-size="12" font-weight="600" fill="#EDEDED" text-anchor="middle">fully qualified domain name (FQDN)</text>
+</svg>

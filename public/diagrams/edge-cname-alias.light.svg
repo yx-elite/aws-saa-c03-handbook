@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="304" viewBox="0 0 700 304" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>CNAME versus alias: a CNAME points a name such as app.mydomain.com to any other hostname, but not at the zone apex, its queries are charged and you set its TTL; an alias points a name, even the apex mydomain.com, to an AWS resource, with free queries to AWS targets and automatic tracking of IP address changes</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="668" height="128" rx="14" fill="#B45309" fill-opacity="0.06" stroke="#B45309" stroke-opacity="0.5" stroke-width="1"/>
+<text x="36" y="44" font-size="13" font-weight="600" fill="#B45309" text-anchor="start">CNAME record</text>
+<rect x="36" y="58" width="220" height="40" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="146" y="83" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">app.mydomain.com</text>
+<rect x="444" y="58" width="220" height="40" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="554" y="83" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">any hostname</text>
+<path d="M260,78 L440,78" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="156" y="113" width="139.2" height="18" rx="9" fill="#B45309" fill-opacity="0.16" stroke="#B45309" stroke-opacity="0.45" stroke-width="1"/><text x="225.6" y="125.8" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">not at the zone apex</text>
+<rect x="311.2" y="113" width="108.4" height="18" rx="9" fill="#B45309" fill-opacity="0.16" stroke="#B45309" stroke-opacity="0.45" stroke-width="1"/><text x="365.4" y="125.8" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">queries charged</text>
+<rect x="435.6" y="113" width="108.4" height="18" rx="9" fill="#B45309" fill-opacity="0.16" stroke="#B45309" stroke-opacity="0.45" stroke-width="1"/><text x="489.8" y="125.8" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">you set the TTL</text>
+<rect x="16" y="160" width="668" height="128" rx="14" fill="#16A34A" fill-opacity="0.06" stroke="#16A34A" stroke-opacity="0.5" stroke-width="1"/>
+<text x="36" y="188" font-size="13" font-weight="600" fill="#16A34A" text-anchor="start">Alias record</text>
+<rect x="36" y="202" width="220" height="40" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="146" y="227" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">mydomain.com</text>
+<rect x="444" y="202" width="220" height="40" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<text x="554" y="227" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">AWS resource</text>
+<path d="M260,222 L440,222" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="146.76" y="257" width="120.72" height="18" rx="9" fill="#16A34A" fill-opacity="0.16" stroke="#16A34A" stroke-opacity="0.45" stroke-width="1"/><text x="207.12" y="269.8" font-size="11" font-weight="600" fill="#16A34A" text-anchor="middle">zone apex allowed</text>
+<rect x="283.48" y="257" width="133.04" height="18" rx="9" fill="#16A34A" fill-opacity="0.16" stroke="#16A34A" stroke-opacity="0.45" stroke-width="1"/><text x="350" y="269.8" font-size="11" font-weight="600" fill="#16A34A" text-anchor="middle">free to AWS targets</text>
+<rect x="432.52" y="257" width="120.72" height="18" rx="9" fill="#16A34A" fill-opacity="0.16" stroke="#16A34A" stroke-opacity="0.45" stroke-width="1"/><text x="492.88" y="269.8" font-size="11" font-weight="600" fill="#16A34A" text-anchor="middle">tracks IP changes</text>
+</svg>

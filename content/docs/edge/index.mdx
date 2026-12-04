@@ -1,0 +1,65 @@
+---
+title: DNS & Content Delivery
+description: The global services that sit in front of an application, Route 53, CloudFront and Global Accelerator, and the map of this group.
+---
+
+## What it is
+
+Most AWS services live in one Region. Users, though, are everywhere. The services in this group sit **in front of** an application, at AWS's **edge**, and help users reach it quickly and reliably from anywhere in the world.
+
+<figure>
+
+![The three global edge services: Amazon Route 53 is DNS and turns names into addresses; Amazon CloudFront is a CDN that caches content near users; AWS Global Accelerator gives static IP addresses and carries traffic over the AWS backbone](/diagrams/edge-overview.light.svg)
+![The three global edge services: Amazon Route 53 is DNS and turns names into addresses; Amazon CloudFront is a CDN that caches content near users; AWS Global Accelerator gives static IP addresses and carries traffic over the AWS backbone](/diagrams/edge-overview.dark.svg)
+
+<figcaption>Three services between users and an application.</figcaption>
+</figure>
+
+- **[Amazon Route 53](/docs/glossary#term-amazon-route-53)** is AWS's **DNS** service. It turns names like `www.example.com` into IP addresses, and can choose *which* address to give each user: the nearest Region, a healthy server, a percentage split.
+- **[Amazon CloudFront](/docs/glossary#term-amazon-cloudfront)** is a **content delivery network (CDN)**. It keeps copies of content in hundreds of **edge locations**, so users download it from nearby instead of from the application's Region.
+- **[AWS Global Accelerator](/docs/glossary#term-aws-global-accelerator)** gives an application **two static IP addresses** at the edge, then carries traffic over the AWS private network to its Region. It speeds up any TCP or UDP application, not only websites.
+
+The edge locations themselves are described in [global infrastructure](/docs/foundations/global-infrastructure#edge-locations-points-of-presence).
+
+<Callout type="info" title="Example" icon="Lightbulb" color="teal">
+A global online shop uses all three. **Route 53** answers `shop.example.com` with the address of a **CloudFront** distribution. CloudFront serves product images and pages from the edge, and sends checkout requests to load balancers in two Regions. A multiplayer game run by the same company uses **Global Accelerator**, because its players connect over UDP and need fixed IP addresses.
+</Callout>
+
+## In this group
+
+### DNS: Route 53
+
+<Cards>
+  <Card title="DNS basics" href="/docs/edge/dns-basics" description="What DNS is, the parts of a name, and how a name is resolved." />
+  <Card title="Records and hosted zones" href="/docs/edge/route53-records-zones" description="Record types, TTL, and public vs private hosted zones." />
+  <Card title="CNAME vs alias" href="/docs/edge/route53-alias" description="Point a name, even the zone apex, at an AWS resource." />
+  <Card title="Routing policies" href="/docs/edge/route53-routing-policies" description="Simple, weighted, latency, failover, geo, IP-based, multivalue." />
+  <Card title="Health checks" href="/docs/edge/route53-health-checks" description="Endpoint, calculated and CloudWatch health checks, and DNS failover." />
+  <Card title="Registrar and hybrid DNS" href="/docs/edge/route53-registrar-hybrid-dns" description="Third-party registrars, Resolver endpoints and DNS Firewall." />
+</Cards>
+
+### Content delivery
+
+<Cards>
+  <Card title="Amazon CloudFront" href="/docs/edge/cloudfront" description="Origins, OAC, VPC origins, geo restriction, invalidations." />
+  <Card title="AWS Global Accelerator" href="/docs/edge/global-accelerator" description="Anycast static IPs and the AWS network, vs CloudFront." />
+  <Card title="Edge functions" href="/docs/edge/edge-functions" description="CloudFront Functions vs Lambda@Edge." />
+</Cards>
+
+## Exam tips
+
+- **"Domain name", "DNS", "route users to the nearest Region", "DNS failover"** → Route 53.
+- **"Cache static content globally", "reduce latency for images and video", "offload the origin"** → CloudFront.
+- **"Static IP addresses for a global application", "TCP or UDP", "gaming", "fast regional failover without DNS caching"** → Global Accelerator.
+- **"Run code at the edge to change requests or responses"** → CloudFront Functions or Lambda@Edge.
+
+## Common traps
+
+- **"CloudFront for a UDP game."** CloudFront handles HTTP and HTTPS (and WebSocket); use Global Accelerator for UDP.
+- **"Route 53 routes the traffic."** It only answers DNS queries; the traffic itself never passes through Route 53.
+
+## AWS documentation
+
+- [What is Amazon Route 53?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html)
+- [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
+- [What is AWS Global Accelerator?](https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html)

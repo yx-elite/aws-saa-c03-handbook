@@ -1,0 +1,17 @@
+{
+  "title": "DNS & Content Delivery",
+  "icon": "Globe",
+  "pages": [
+    "---DNS: Route 53---",
+    "dns-basics",
+    "route53-records-zones",
+    "route53-alias",
+    "route53-routing-policies",
+    "route53-health-checks",
+    "route53-registrar-hybrid-dns",
+    "---Content delivery---",
+    "cloudfront",
+    "global-accelerator",
+    "edge-functions"
+  ]
+}

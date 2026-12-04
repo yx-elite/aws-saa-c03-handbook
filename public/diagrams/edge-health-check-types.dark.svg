@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="164" viewBox="0 0 700 164" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Three kinds of Route 53 health check: one that monitors an endpoint, from checkers around the world or from a source in your VPC; a calculated check that combines up to 255 child checks with AND, OR or NOT; and one that monitors a CloudWatch alarm on any metric</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="212" height="132" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="122" y="46" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#F472B6" text-anchor="middle">ENDPOINT</text>
+<text x="122" y="74" font-size="13" font-weight="600" fill="#EDEDED" text-anchor="middle">An endpoint</text>
+<text x="122" y="100" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">public: checkers worldwide</text>
+<text x="122" y="116" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">private: a source in your VPC</text>
+<rect x="244" y="16" width="212" height="132" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="350" y="46" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#F472B6" text-anchor="middle">CALCULATED</text>
+<text x="350" y="74" font-size="13" font-weight="600" fill="#EDEDED" text-anchor="middle">Other health checks</text>
+<text x="350" y="100" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">AND, OR, NOT of up to</text>
+<text x="350" y="116" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">255 child checks</text>
+<rect x="472" y="16" width="212" height="132" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="578" y="46" font-size="10.5" font-weight="700" letter-spacing="0.84" fill="#F472B6" text-anchor="middle">CLOUDWATCH</text>
+<text x="578" y="74" font-size="13" font-weight="600" fill="#EDEDED" text-anchor="middle">A CloudWatch alarm</text>
+<text x="578" y="100" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">any metric, such as</text>
+<text x="578" y="116" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">DynamoDB throttles</text>
+</svg>
