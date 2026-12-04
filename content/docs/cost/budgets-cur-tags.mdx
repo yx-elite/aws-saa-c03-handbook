@@ -1,0 +1,102 @@
+---
+title: Budgets, Cost and Usage Report and cost allocation tags
+description: AWS Budgets for cost and usage alerts and budget actions, the Cost and Usage Report and Data Exports for detailed billing data, and cost allocation tags and cost categories for tracking spend by team.
+---
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+AWS Budgets, the Cost and Usage Report and cost allocation tags are on the exam guide's list but not in the course slides. This page is written from the AWS documentation.
+</Callout>
+
+## AWS Budgets
+
+<figure>
+
+![AWS Budgets: a monthly cost budget of 1,000 dollars alerts when actual or forecasted spend crosses a threshold such as 80 percent; it notifies by email or SNS, and budget actions can apply an IAM policy or SCP to block new resources or stop chosen EC2 or RDS instances](/diagrams/cost-budgets.light.svg)
+![AWS Budgets: a monthly cost budget of 1,000 dollars alerts when actual or forecasted spend crosses a threshold such as 80 percent; it notifies by email or SNS, and budget actions can apply an IAM policy or SCP to block new resources or stop chosen EC2 or RDS instances](/diagrams/cost-budgets.dark.svg)
+
+<figcaption>Set a limit, get warned, act automatically.</figcaption>
+</figure>
+
+**[AWS Budgets](/docs/glossary#term-aws-budgets)** sets **custom budgets** and sends an **alert** when spend exceeds them, or is **forecasted** to.
+
+- **Budget types:**
+  - **cost budgets:** how much is spent;
+  - **usage budgets:** how much of a service is used (hours, GB…);
+  - **RI and Savings Plans utilization** budgets: are the commitments being used?
+  - **RI and Savings Plans coverage** budgets: how much of the usage they cover.
+- Periods: daily, monthly, quarterly, yearly, or a custom date range; fixed or growing amounts.
+- **Alerts** on **actual** or **forecasted** spend, by **email** or **SNS** (and chat through Amazon Q Developer in chat apps).
+- **Budget actions:** when a threshold is reached, automatically (or after approval):
+  - apply an **IAM policy** or an **SCP** (for example, deny launching new instances);
+  - **stop** chosen **EC2 or RDS** instances.
+- Filter by service, account, tag, Region…
+- **Pricing:** monitoring budgets is **free**; the first 2 budgets with actions are free, then $0.10 a day each.
+
+## Cost and Usage Report
+
+<figure>
+
+![The Cost and Usage Report: CUR 2.0 delivers every cost line item daily to an S3 bucket as Parquet or CSV, where Athena queries it with SQL and QuickSight builds dashboards](/diagrams/cost-cur.light.svg)
+![The Cost and Usage Report: CUR 2.0 delivers every cost line item daily to an S3 bucket as Parquet or CSV, where Athena queries it with SQL and QuickSight builds dashboards](/diagrams/cost-cur.dark.svg)
+
+<figcaption>Every line of the bill, ready for SQL.</figcaption>
+</figure>
+
+The **[AWS Cost and Usage Report](/docs/glossary#term-aws-cost-and-usage-report)** (CUR) contains the **most comprehensive set of cost and usage data** available.
+
+- Delivered to an **S3 bucket** the customer owns, updated at least once a day.
+- Breaks costs down **by the hour, day or month**, by **product and resource**, and by **tags** the customer defines.
+- Integrates with **Athena**, **Redshift** and **QuickSight** for analysis.
+- Today it's created through **Data Exports**, where **CUR 2.0** is the recommended format (Parquet or CSV), alongside FOCUS-format exports and Cost Optimization Hub recommendations.
+
+## Cost allocation tags
+
+- **[Cost allocation tags](/docs/glossary#term-cost-allocation-tag)** show costs **by tag** (team, project, environment) in Cost Explorer and the CUR.
+- **Two types:**
+  - **AWS-generated tags:** created by AWS, with the `aws:` prefix (for example `aws:createdBy`);
+  - **user-defined tags:** the customer's own tags (shown with the `user:` prefix in reports).
+- **They must be activated** in the **Billing and Cost Management console** (in the management account) before they appear in reports. They only apply to costs **after** activation.
+- **Cost categories** group costs with rules (for example, accounts 1–3 and tag `team=web` → "Web team").
+- A **tag policy** in AWS Organizations helps keep tags consistent across accounts.
+
+## Real-world examples
+
+- **A start-up** sets a $500 monthly budget with an alert at 80% forecasted, and a budget action that applies an SCP denying new EC2 launches in the sandbox account at 100%.
+- **A company** tags every resource with `cost-center`, activates the tag, and queries the CUR with Athena each month to charge each department.
+
+## Exam tips
+
+- **"Alert when cost exceeds or is forecast to exceed X"** → AWS Budgets.
+- **"Automatically stop instances or block launches when the budget is exceeded"** → budget actions.
+- **"Track if Reserved Instances or Savings Plans are being used"** → RI/SP utilization budgets.
+- **"Most granular billing data, hourly, per resource, query with Athena"** → Cost and Usage Report.
+- **"Costs per department or project"** → cost allocation tags (activated) or cost categories.
+
+## Common traps
+
+- **"Tags appear in billing as soon as you add them."** They must be activated as cost allocation tags first.
+- **"Budgets stop spending by themselves."** Only when budget actions are configured; otherwise they just alert.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="Finance wants to see monthly costs split by project, and each resource already has a Project tag, but Cost Explorer shows no tag data.">
+
+Activate `Project` as a user-defined cost allocation tag in the Billing and Cost Management console of the management account; costs from then on can be grouped by it.
+
+</Accordion>
+<Accordion title="A sandbox account must never spend more than $200 a month: at that point nobody should be able to launch new resources.">
+
+An AWS Budgets cost budget of $200 with a budget action that applies an SCP (or IAM policy) denying resource creation when the threshold is reached.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- [Configuring budget actions](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html)
+- [What are AWS Cost and Usage Reports?](https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html)
+- [What is AWS Data Exports?](https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html)
+- [Using AWS cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)
+- [Organizing costs using AWS Cost Categories](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html)

@@ -1,0 +1,9 @@
+{
+  "title": "Cost Management",
+  "icon": "Wallet",
+  "pages": [
+    "cost-explorer-anomaly",
+    "budgets-cur-tags",
+    "instance-scheduler"
+  ]
+}

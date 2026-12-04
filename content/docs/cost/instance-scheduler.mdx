@@ -1,0 +1,53 @@
+---
+title: Instance Scheduler on AWS
+description: The Instance Scheduler on AWS solution for automatically stopping and starting EC2 and RDS instances on a schedule to cut costs, and how it works.
+---
+
+## What it is
+
+<figure>
+
+![Instance Scheduler on AWS: an EventBridge rule runs a Lambda function every few minutes, which reads schedules such as 9am to 6pm from DynamoDB and starts or stops EC2 and RDS instances whose Schedule tag matches, saving up to 70 percent](/diagrams/cost-instance-scheduler.light.svg)
+![Instance Scheduler on AWS: an EventBridge rule runs a Lambda function every few minutes, which reads schedules such as 9am to 6pm from DynamoDB and starts or stops EC2 and RDS instances whose Schedule tag matches, saving up to 70 percent](/diagrams/cost-instance-scheduler.dark.svg)
+
+<figcaption>Servers that clock off when the office does.</figcaption>
+</figure>
+
+**[Instance Scheduler on AWS](/docs/glossary#term-instance-scheduler-on-aws)** is an **AWS Solution** deployed through **CloudFormation** (not a service).
+
+- **Automatically start and stop AWS services to reduce costs** (up to **70%**: from 168 running hours a week to 50).
+- **Example:** stop the company's EC2 instances outside business hours.
+- Supports **EC2 instances**, **EC2 Auto Scaling groups** and **RDS instances**.
+- Schedules are managed in a **DynamoDB** table.
+- Uses resources' **tags** and **Lambda** to stop and start instances.
+- Supports **cross-account** and **cross-Region** resources.
+- Can hibernate EC2 instances instead of stopping them, and work with Systems Manager maintenance windows.
+- Billing covers only the resources it uses (Lambda, DynamoDB, CloudWatch), roughly $13 a month.
+
+## Real-world examples
+
+- **A company** tags 120 development and test instances `Schedule=uk-office-hours`; they run 8am–7pm on weekdays only, cutting their bill by about two-thirds.
+
+## Exam tips
+
+- **"Stop development instances outside business hours automatically, lowest effort"** → Instance Scheduler on AWS.
+- **"Start and stop RDS on a schedule"** → Instance Scheduler (or a custom EventBridge + Lambda setup).
+
+## Common traps
+
+- **"Instance Scheduler is an AWS service in the console."** It's a solution deployed with CloudFormation.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="Dev EC2 and RDS instances in five accounts run 24/7 but are only used 9am–6pm on weekdays. Cut the cost with the least custom code.">
+
+Deploy Instance Scheduler on AWS with a cross-account configuration, define a weekday 9–18 schedule, and tag the instances with it.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [Instance Scheduler on AWS](https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html)
+- [Instance Scheduler on AWS solution page](https://aws.amazon.com/solutions/implementations/instance-scheduler-on-aws/)

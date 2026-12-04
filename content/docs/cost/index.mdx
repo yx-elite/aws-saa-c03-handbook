@@ -1,0 +1,51 @@
+---
+title: Cost Management
+description: How AWS billing works, the cost management tools by job (organize, analyze, control, save), and which tool answers which exam question.
+---
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+The slides cover Cost Explorer, Cost Anomaly Detection and Instance Scheduler. The exam guide also lists **AWS Budgets**, the **Cost and Usage Report** and **Savings Plans**, and asks about cost allocation tags. Those parts are written from the AWS documentation.
+</Callout>
+
+## How AWS billing works
+
+- Billing is **pay as you go**, per second, hour, GB or request, depending on the service. There's no upfront cost unless a commitment is chosen (Savings Plans, Reserved Instances).
+- With **AWS Organizations**, **[consolidated billing](/docs/identity/organizations-scps#consolidated-billing)** gives **one bill** for all accounts, paid by the management account, and **shares volume discounts, Reserved Instance and Savings Plans discounts** across accounts.
+- **Data transfer** is a big, often forgotten cost: in is free, out and across AZs or Regions is not (see [networking costs](/docs/vpc/networking-costs)).
+- The **cost optimization pillar** of the [Well-Architected Framework](/docs/architecture/well-architected): pay only for what is needed, measure, and use the right pricing model.
+
+## The tools, by job
+
+<figure>
+
+![AWS cost management tools by job: organize with consolidated billing and cost allocation tags; analyze with Cost Explorer and the Cost and Usage Report; control with AWS Budgets and Cost Anomaly Detection; save with Savings Plans and Reserved Instances, and Instance Scheduler to stop idle servers](/diagrams/cost-tools.light.svg)
+![AWS cost management tools by job: organize with consolidated billing and cost allocation tags; analyze with Cost Explorer and the Cost and Usage Report; control with AWS Budgets and Cost Anomaly Detection; save with Savings Plans and Reserved Instances, and Instance Scheduler to stop idle servers](/diagrams/cost-tools.dark.svg)
+
+<figcaption>Organize, analyze, control, save.</figcaption>
+</figure>
+
+- **Organize:** consolidated billing; **[cost allocation tags](/docs/cost/budgets-cur-tags#cost-allocation-tags)** and cost categories to see who spends what.
+- **Analyze:** **[Cost Explorer](/docs/cost/cost-explorer-anomaly)** for charts, forecasts and recommendations; the **[Cost and Usage Report](/docs/cost/budgets-cur-tags#cost-and-usage-report)** for every line item.
+- **Control:** **[AWS Budgets](/docs/cost/budgets-cur-tags#aws-budgets)** for thresholds, alerts and actions; **[Cost Anomaly Detection](/docs/cost/cost-explorer-anomaly#aws-cost-anomaly-detection)** for unexpected spend.
+- **Save:** **[Savings Plans and Reserved Instances](/docs/compute/purchasing-options#savings-plans)**, Spot, rightsizing ([Compute Optimizer](/docs/compute/compute-optimizer)), and **[Instance Scheduler](/docs/cost/instance-scheduler)** to stop servers out of hours.
+
+## In this group
+
+<Cards>
+  <Card title="Cost Explorer and Anomaly Detection" href="/docs/cost/cost-explorer-anomaly" description="See, forecast and investigate spend." />
+  <Card title="Budgets, CUR and cost allocation tags" href="/docs/cost/budgets-cur-tags" description="Alerts and actions, detailed reports, cost by tag." />
+  <Card title="Instance Scheduler on AWS" href="/docs/cost/instance-scheduler" description="Stop EC2 and RDS outside business hours." />
+</Cards>
+
+## Exam tips
+
+- **"Alert when spend goes over a threshold"** → AWS Budgets. **"Unexpected, unusual spend without setting thresholds"** → Cost Anomaly Detection.
+- **"Visualize and forecast costs", "Savings Plans recommendations"** → Cost Explorer.
+- **"Most detailed billing data, query with Athena"** → Cost and Usage Report.
+- **"Costs per team or project"** → cost allocation tags (activated in Billing).
+- **"One bill and shared discounts across accounts"** → consolidated billing.
+
+## AWS documentation
+
+- [What is AWS Billing and Cost Management?](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html)
+- [Consolidated billing for AWS Organizations](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html)
