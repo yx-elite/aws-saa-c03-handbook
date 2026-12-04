@@ -1,0 +1,69 @@
+---
+title: Architecture Patterns
+description: How to read SAA-C03 scenario questions, and a catalog of the classic, serverless and building-block architectures that the exam keeps coming back to.
+---
+
+Most SAA-C03 questions are short stories: a company, a workload, a problem and four architectures. This group walks through the stories the course tells, from a one-instance website to serverless apps, and the principles behind them. Each page ends with the exam keywords that point to that pattern.
+
+## How to read a scenario question
+
+1. **Find the job.** What must the system do: serve a website, process uploads, store sessions, survive an AZ failure?
+2. **Find the qualifier.** It usually decides between two working answers:
+   - **"most cost-effective"** → serverless or managed, Spot or Savings Plans, caching, S3 storage classes;
+   - **"least operational overhead"** → managed services (Aurora, Fargate, Lambda, DynamoDB) over self-managed EC2;
+   - **"highly available"** → Multi-AZ, a load balancer and an Auto Scaling group across at least two AZs;
+   - **"fault tolerant" or "no downtime"** → enough capacity left after losing an AZ, active-active;
+   - **"lowest latency for global users"** → CloudFront, Global Accelerator, DynamoDB global tables, Aurora Global Database;
+   - **"decouple"** → SQS, SNS, EventBridge between the parts.
+3. **Find the constraints.** "Without changing the application", "within 15 minutes", "must not traverse the internet", "existing on-premises Active Directory". A constraint rules out answers that otherwise work.
+4. **Eliminate.** Two answers are usually wrong on a fact (a service that can't do it). Of the last two, pick the one that meets the qualifier with the fewest moving parts.
+
+## The pattern catalog
+
+### Classic web apps
+
+<Cards>
+  <Card title="Stateless web app" href="/docs/architecture/stateless-web-app" description="WhatIsTheTime.com: from one instance to an ALB and an ASG across AZs." />
+  <Card title="Stateful web app" href="/docs/architecture/stateful-web-app" description="MyClothes.com: sessions, caching, read replicas and security groups." />
+  <Card title="WordPress and fast launches" href="/docs/architecture/wordpress" description="Aurora, EBS vs EFS for shared files, golden AMIs, the 3-tier app." />
+</Cards>
+
+### Serverless apps
+
+<Cards>
+  <Card title="Serverless mobile app" href="/docs/architecture/serverless-mobile-app" description="MyTodoList: API Gateway, Lambda, DynamoDB, Cognito, DAX." />
+  <Card title="Serverless website" href="/docs/architecture/serverless-website" description="MyBlog.com: CloudFront and S3, global tables, emails, thumbnails." />
+  <Card title="Microservices" href="/docs/architecture/microservices" description="Services built their own way, and offloading downloads to CloudFront." />
+</Cards>
+
+### Building blocks
+
+<Cards>
+  <Card title="Event processing" href="/docs/architecture/event-processing" description="Lambda with SQS and SNS, fan-out, S3 events, EventBridge, API Gateway to Kinesis." />
+  <Card title="Caching strategies" href="/docs/architecture/caching-strategies" description="Where to cache along a request, and the trade-offs." />
+  <Card title="Blocking an IP address" href="/docs/architecture/blocking-ip-addresses" description="NACLs, security groups, WAF and CloudFront." />
+  <Card title="High performance computing" href="/docs/architecture/hpc" description="Data transfer, EFA, cluster placement, FSx for Lustre, Batch." />
+  <Card title="Highly available EC2" href="/docs/architecture/highly-available-ec2" description="Keep one instance and its Elastic IP alive." />
+</Cards>
+
+### Principles
+
+<Cards>
+  <Card title="Well-Architected" href="/docs/architecture/well-architected" description="The six pillars, the Well-Architected Tool and Trusted Advisor." />
+  <Card title="Immutable infrastructure" href="/docs/architecture/immutable-infrastructure" description="Replace, don't patch: golden AMIs, IaC, blue/green." />
+</Cards>
+
+## Patterns that come back everywhere
+
+- **Stateless compute, state elsewhere.** Keep sessions in ElastiCache or DynamoDB and files in S3 or EFS, so any instance (or Lambda) can serve any request and the fleet can scale out freely.
+- **Load balancer + Auto Scaling group across AZs** is the default answer for highly available EC2.
+- **Managed over self-managed** whenever the question cares about operational overhead.
+- **Cache in front of what is slow or expensive:** CloudFront, API Gateway caching, ElastiCache, DAX.
+- **Queues and topics between parts** so one part can fail or slow down without taking the others with it.
+- **Least privilege between tiers:** security groups that reference each other.
+
+## AWS documentation
+
+- [AWS Architecture Center](https://aws.amazon.com/architecture/)
+- [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- [AWS Solutions Library](https://aws.amazon.com/solutions/)

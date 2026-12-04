@@ -1,0 +1,109 @@
+---
+title: Well-Architected Framework and Trusted Advisor
+description: The AWS Well-Architected Framework's general design principles and six pillars, the free Well-Architected Tool for reviewing workloads, AWS Trusted Advisor's checks and support plans, and where to find reference architectures.
+---
+
+## The Well-Architected Framework
+
+The **[AWS Well-Architected Framework](/docs/glossary#term-aws-well-architected-framework)** is AWS's set of best practices and questions for building secure, reliable, efficient, cost-effective and sustainable workloads. A review against it is meant as a **constructive conversation, not an audit**.
+
+### General design principles
+
+- **Stop guessing capacity needs:** scale in and out automatically instead.
+- **Test systems at production scale:** create a full-size test environment on demand, then delete it.
+- **Automate with architectural experimentation in mind:** automation makes it cheap to try, track and revert changes.
+- **Consider evolutionary architectures:** design for changing requirements, not a fixed end state.
+- **Drive architectures using data:** measure how choices affect the workload, decide on facts.
+- **Improve through game days:** simulate events, such as a flash sale or an AZ outage, to see how the system and the team cope.
+
+### The six pillars
+
+<figure>
+
+![The six pillars of the AWS Well-Architected Framework: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability](/diagrams/arch-wa-pillars.light.svg)
+![The six pillars of the AWS Well-Architected Framework: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability](/diagrams/arch-wa-pillars.dark.svg)
+
+<figcaption>Six lenses on the same workload.</figcaption>
+</figure>
+
+1. **Operational excellence:** run and monitor workloads, and keep improving processes.
+2. **Security:** protect data, systems and assets.
+3. **Reliability:** perform the intended function correctly and consistently, and recover from failures.
+4. **Performance efficiency:** use resources efficiently, and keep doing so as demand and technology change.
+5. **Cost optimization:** deliver business value at the lowest price point.
+6. **Sustainability:** reduce energy use and waste, and get the most from the provisioned resources.
+
+They're **not something to balance or trade off: they work together**. A well-automated system (operational excellence) is usually also more reliable and cheaper.
+
+The exam's four domains follow four of the pillars: secure, resilient (reliability), high-performing and cost-optimized architectures.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The framework is updated regularly (last in November 2026). It now has a **Foundations** section on cloud foundations, alongside the pillars, and AWS publishes two custom lenses on GitHub, **Cloud Foundations** and **Cloud Workloads**, to review each with the Well-Architected Tool. The six pillars are unchanged.
+</Callout>
+
+## AWS Well-Architected Tool
+
+The **[AWS Well-Architected Tool](/docs/glossary#term-aws-well-architected-tool)** is a **free** console service to **review architectures** against the six pillars and **adopt best practices**.
+
+- **Define a workload** and **answer questions** about it, pillar by pillar.
+- It flags **high risk issues (HRIs)** and **medium risk issues (MRIs)** from the answers.
+- The output is an **improvement plan** with videos and documentation, a **report**, and a **dashboard**; save **milestones** to track progress.
+- The **Well-Architected Framework Lens** is applied automatically; add official lenses from the **Lens Catalog** (serverless, SaaS, machine learning…) or **custom lenses** (up to 20 per workload).
+- Share workloads with other accounts, organizations or OUs.
+
+## AWS Trusted Advisor
+
+<Callout type="info" title="Not on the exam list" icon="CircleSlash" color="slate">
+Trusted Advisor is in the course but not on the current SAA-C03 list of in-scope services. Know what it does; it's unlikely to be asked about in depth.
+</Callout>
+
+**[AWS Trusted Advisor](/docs/glossary#term-aws-trusted-advisor)** gives a **high-level assessment of an AWS account**, with **nothing to install**. It analyzes the accounts and makes **recommendations** in six categories:
+
+- **cost optimization** (idle instances, unused Elastic IPs…);
+- **performance**;
+- **security** (public EBS or RDS snapshots, open security groups, MFA on the root user…);
+- **fault tolerance**;
+- **service limits** (quotas close to their limit);
+- **operational excellence**.
+
+Who gets what:
+
+- **Every account (Basic Support):** all **service limits** checks and a few core **security** and fault tolerance checks, refreshed by hand.
+- **Business Support+, Enterprise Support or Unified Operations:** the **full set of checks**, programmatic access with the **Trusted Advisor API**, and monitoring through **EventBridge**.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The slides say "Business & Enterprise Support plan". AWS has reorganized its support plans: **Developer Support and Business Support end on 1 January 2027** (replaced by **Business Support+**, from $29 a month per account), and **Enterprise On-Ramp** customers move to Enterprise Support. The full set of Trusted Advisor checks now comes with **Business Support+, Enterprise Support or Unified Operations**.
+</Callout>
+
+## More architecture examples
+
+The most important patterns so far:
+
+- **classic:** EC2, ELB, RDS, ElastiCache…;
+- **serverless:** S3, Lambda, DynamoDB, CloudFront, API Gateway…
+
+For more, browse the [AWS Architecture Center](https://aws.amazon.com/architecture/) (reference architectures and diagrams) and the [AWS Solutions Library](https://aws.amazon.com/solutions/) (ready-to-deploy solutions such as [Instance Scheduler](/docs/cost/instance-scheduler)). The **Disaster Recovery of Workloads on AWS** whitepaper backs the [DR strategies](/docs/dr/dr-strategies) page.
+
+## Real-world examples
+
+- **A start-up** runs a Well-Architected review before launch: the tool flags an HRI for "no backups tested" and one for "root user without MFA", which become the first two items of its improvement plan.
+
+## Exam tips
+
+- **"Review an architecture against AWS best practices"** → **Well-Architected Tool** (free).
+- **"Name the pillars"** → operational excellence, security, reliability, performance efficiency, cost optimization, sustainability.
+- **"Automatically check for idle resources, open security groups and service limits"** → **Trusted Advisor**.
+- **"Get notified when a service quota is close to its limit"** → Trusted Advisor service limits checks or **Service Quotas** CloudWatch alarms.
+
+## Common traps
+
+- **"The pillars are trade-offs: pick some."** AWS presents them as working together.
+- **"Trusted Advisor gives all checks to every account."** The full set needs Business Support+ or higher.
+
+## AWS documentation
+
+- [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- [Framework design principles](https://docs.aws.amazon.com/wellarchitected/latest/framework/design-principles.html)
+- [Using lenses in the AWS Well-Architected Tool](https://docs.aws.amazon.com/wellarchitected/latest/userguide/lenses.html)
+- [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)
+- [AWS Trusted Advisor check reference](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html)

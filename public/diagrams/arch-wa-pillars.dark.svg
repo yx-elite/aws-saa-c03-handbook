@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="248" viewBox="0 0 700 248" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The six pillars of the AWS Well-Architected Framework: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="326" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="28" y="26" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="38" y="36" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg>
+<text x="82" y="45" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Operational excellence</text>
+<text x="82" y="61" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">run, monitor, improve</text>
+<rect x="358" y="16" width="326" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="370" y="26" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="380" y="36" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>
+<text x="424" y="45" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Security</text>
+<text x="424" y="61" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">protect data and systems</text>
+<rect x="16" y="92" width="326" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="28" y="102" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="38" y="112" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m4.93 4.93 4.24 4.24" /><path d="m14.83 9.17 4.24-4.24" /><path d="m14.83 14.83 4.24 4.24" /><path d="m9.17 14.83-4.24 4.24" /><circle cx="12" cy="12" r="4" /></svg>
+<text x="82" y="121" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Reliability</text>
+<text x="82" y="137" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">recover, meet demand</text>
+<rect x="358" y="92" width="326" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="370" y="102" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="380" y="112" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg>
+<text x="424" y="121" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Performance efficiency</text>
+<text x="424" y="137" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">right resources, keep up</text>
+<rect x="16" y="168" width="326" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="28" y="178" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="38" y="188" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /><path d="M16 10h.01" /><path d="M2 8v1a2 2 0 0 0 2 2h1" /></svg>
+<text x="82" y="197" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Cost optimization</text>
+<text x="82" y="213" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">value at the lowest price</text>
+<rect x="358" y="168" width="326" height="64" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="370" y="178" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="380" y="188" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg>
+<text x="424" y="197" font-size="12.5" font-weight="600" fill="#EDEDED" text-anchor="start">Sustainability</text>
+<text x="424" y="213" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">less energy, less waste</text>
+</svg>

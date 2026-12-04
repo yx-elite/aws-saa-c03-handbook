@@ -1,0 +1,94 @@
+---
+title: "Stateful web app: MyClothes.com"
+description: Where to keep session state in a scalable shopping site (sticky sessions, cookies, ElastiCache or DynamoDB), scaling reads with read replicas and caching, Multi-AZ, and security groups between tiers.
+---
+
+## The app
+
+**MyClothes.com** is an online shop. Users browse, put clothes in a **shopping cart** and check out, and hundreds of them shop at the same time. The site must scale horizontally and keep the web tier as **stateless** as possible, but the cart and user details are **state**: they must not disappear when a request lands on a different server.
+
+It starts from the [stateless architecture](/docs/architecture/stateless-web-app): Route 53, an ALB across AZs and an Auto Scaling group.
+
+## Where to keep the shopping cart
+
+1. **Sticky sessions.** Turn on **[ELB stickiness](/docs/scaling/sticky-sessions-cross-zone)**: each user keeps going to the same instance, which holds their cart in memory. Simple, but if that instance is terminated, the cart is lost, and load can become uneven.
+2. **Client-side cookies.** The browser sends the cart in a cookie with each request, so any instance can serve it: the web tier is **stateless**. But requests get heavier, cookies must stay **under 4 KB**, and users can tamper with them, so the server must **validate** them.
+3. **Server-side sessions.** The cookie holds only a **session ID**. The instances store the session data in **[ElastiCache](/docs/databases/elasticache#user-session-store)** (sub-millisecond reads), or in **DynamoDB**. Any instance can read any session; this is the usual answer.
+
+## Storing and reading data
+
+- **User data** (addresses, orders) goes in **[Amazon RDS](/docs/databases/rds)**: one primary takes the writes.
+- **Scaling reads:** most traffic is reading the catalog. Add up to 15 **[RDS read replicas](/docs/databases/rds-read-replicas-multi-az)** and send reads there.
+- **Or cache the reads** with **lazy loading** in ElastiCache: the app checks the cache first and queries RDS only on a miss, then stores the result. Less load on RDS, but cache invalidation needs care.
+- **Surviving disasters:** the ALB is already Multi-AZ; turn on **RDS Multi-AZ** (standby in another AZ) and **ElastiCache Multi-AZ** (replicas with automatic failover).
+
+<figure>
+
+![The final MyClothes.com: users reach an Application Load Balancer across AZs, which sends requests to EC2 instances in an Auto Scaling group in three AZs; the instances keep sessions and cached reads in ElastiCache, write to an RDS primary with Multi-AZ, and read from RDS read replicas fed by replication](/diagrams/arch-stateful-final.light.svg)
+![The final MyClothes.com: users reach an Application Load Balancer across AZs, which sends requests to EC2 instances in an Auto Scaling group in three AZs; the instances keep sessions and cached reads in ElastiCache, write to an RDS primary with Multi-AZ, and read from RDS read replicas fed by replication](/diagrams/arch-stateful-final.dark.svg)
+
+<figcaption>State moved out of the web tier.</figcaption>
+</figure>
+
+## Security groups between tiers
+
+<figure>
+
+![Security groups for MyClothes.com: the ALB security group allows HTTPS 443 from anywhere; the EC2 security group allows traffic only from the ALB security group; the ElastiCache and RDS security groups allow traffic only from the EC2 security group](/diagrams/arch-stateful-sgs.light.svg)
+![Security groups for MyClothes.com: the ALB security group allows HTTPS 443 from anywhere; the EC2 security group allows traffic only from the ALB security group; the ElastiCache and RDS security groups allow traffic only from the EC2 security group](/diagrams/arch-stateful-sgs.dark.svg)
+
+<figcaption>Each tier only talks to the one in front of it.</figcaption>
+</figure>
+
+- **ALB:** HTTP/HTTPS open to `0.0.0.0/0`.
+- **EC2:** inbound only from the **ALB's security group**.
+- **ElastiCache and RDS:** inbound only from the **EC2 security group**, on their ports (6379, 3306…).
+
+Referencing security groups instead of IP ranges keeps working as instances come and go.
+
+## What this lecture covered
+
+- **3-tier web apps**: web (ALB), application (EC2 in an ASG) and data (ElastiCache, RDS).
+- **ELB sticky sessions**, and **cookies** to make the web tier stateless.
+- **ElastiCache** for sessions (alternative: DynamoDB) and for caching RDS data, with Multi-AZ.
+- **RDS** for user data, **read replicas** for scaling reads, **Multi-AZ** for disaster recovery.
+- **Tight security** with security groups referencing each other.
+
+## Real-world examples
+
+- **A ticketing site** stores session IDs in cookies and sessions in ElastiCache with a 30-minute TTL, so a sale-day scale-out to 60 instances doesn't log anyone out.
+
+## Exam tips
+
+- **"Users lose their session (cart, login) when instances scale in"** → store sessions in **ElastiCache** or **DynamoDB**, not on the instance.
+- **"Stateless web tier"** → session data outside the instances (cache, database, or signed cookies).
+- **"Read-heavy RDS"** → read replicas, or ElastiCache in front.
+- **"Database tier reachable only from the app tier"** → database security group allows the app tier's security group.
+
+## Common traps
+
+- **"Sticky sessions make the app highly available."** The session still dies with its instance. Use them only when the session can't be externalized.
+- **"Read replicas give high availability."** That's Multi-AZ. Replicas scale reads (though one can be promoted).
+- **"Store the whole cart in a cookie, it's stateless."** It works for small data, but cookies are limited to about 4 KB and must be validated.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="An e-commerce site behind an ALB uses sticky sessions. When the ASG scales in, some users lose their carts. Fix it so any instance can serve any user.">
+
+Turn off the dependency on one instance: store session data in ElastiCache (or DynamoDB) keyed by a session ID in the user's cookie. Then stickiness isn't needed and scale-in doesn't lose carts.
+
+</Accordion>
+<Accordion title="The product catalog queries overload the RDS primary, but writes are few. Two options?">
+
+Add RDS read replicas and point the read queries at them, or add ElastiCache with lazy loading so repeated reads come from memory.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [Sticky sessions for your Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/sticky-sessions.html)
+- [Session management with ElastiCache](https://aws.amazon.com/caching/session-management/)
+- [Working with DB instance read replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html)
+- [Security group rules for different use cases](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html)

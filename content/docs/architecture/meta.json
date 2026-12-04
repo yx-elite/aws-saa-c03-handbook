@@ -1,0 +1,23 @@
+{
+  "title": "Architecture Patterns",
+  "icon": "Blocks",
+  "pages": [
+    "---Classic web apps---",
+    "stateless-web-app",
+    "stateful-web-app",
+    "wordpress",
+    "---Serverless apps---",
+    "serverless-mobile-app",
+    "serverless-website",
+    "microservices",
+    "---Building blocks---",
+    "event-processing",
+    "caching-strategies",
+    "blocking-ip-addresses",
+    "hpc",
+    "highly-available-ec2",
+    "---Principles---",
+    "well-architected",
+    "immutable-infrastructure"
+  ]
+}

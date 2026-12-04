@@ -1,0 +1,104 @@
+---
+title: "Serverless website: MyBlog.com"
+description: A global serverless blog with CloudFront and S3 for static files, a public API on API Gateway and Lambda, DAX and DynamoDB global tables, a welcome email through DynamoDB Streams and SES, and thumbnails from S3 events.
+---
+
+## The app
+
+**MyBlog.com** must:
+
+- **scale globally**;
+- serve blogs that are **rarely written but often read**;
+- serve some of the site as **static files** and the rest through a **dynamic REST API**;
+- **cache** wherever possible;
+- send every new subscriber a **welcome email**;
+- generate a **thumbnail** for every photo uploaded to the blog.
+
+## Static content and the API
+
+<figure>
+
+![MyBlog.com serverless website: browsers get static files from CloudFront, which reads a private S3 bucket through Origin Access Control, with a bucket policy that allows only that distribution; dynamic requests go to a REST API on API Gateway, which invokes Lambda to query DynamoDB global tables through a DAX cache](/diagrams/arch-serverless-website.light.svg)
+![MyBlog.com serverless website: browsers get static files from CloudFront, which reads a private S3 bucket through Origin Access Control, with a bucket policy that allows only that distribution; dynamic requests go to a REST API on API Gateway, which invokes Lambda to query DynamoDB global tables through a DAX cache](/diagrams/arch-serverless-website.dark.svg)
+
+<figcaption>Static files from the edge, data from a global table.</figcaption>
+</figure>
+
+- **Static content, globally:** **[CloudFront](/docs/edge/cloudfront)** in front of an **S3 bucket** caches the files in edge locations around the world.
+- **Securely:** the bucket stays **private**. CloudFront reads it with **[Origin Access Control](/docs/edge/cloudfront#s3-as-an-origin-with-oac)** (OAC), and the **bucket policy** only allows that CloudFront distribution.
+- **A public REST API:** API Gateway → Lambda → DAX → DynamoDB. The API is public, so it needs no Cognito.
+- **Globally:** **[DynamoDB global tables](/docs/databases/dynamodb-advanced#global-tables)** replicate the data to several Regions, so reads are local everywhere. (**Aurora Global Database** would also work for a relational model.)
+
+## The welcome email flow
+
+<figure>
+
+![The welcome email flow: a new user item in the DynamoDB users table appears in the DynamoDB Stream, which invokes a Lambda function whose IAM role allows it to call Amazon SES, and SES sends the new user a welcome email](/diagrams/arch-blog-welcome.light.svg)
+![The welcome email flow: a new user item in the DynamoDB users table appears in the DynamoDB Stream, which invokes a Lambda function whose IAM role allows it to call Amazon SES, and SES sends the new user a welcome email](/diagrams/arch-blog-welcome.dark.svg)
+
+<figcaption>React to a new item, send an email.</figcaption>
+</figure>
+
+- A new subscriber is a new item in the users table.
+- **[DynamoDB Streams](/docs/databases/dynamodb-advanced#stream-processing)** records the change and **invokes a Lambda** function.
+- The function's **IAM role** allows it to use **[Amazon SES](/docs/integration/ses-pinpoint#amazon-ses)**, which sends the email, with no mail server to run.
+
+## The thumbnail flow
+
+<figure>
+
+![The thumbnail flow: the browser uploads a photo to an S3 bucket, through CloudFront for faster uploads; the S3 event invokes a Lambda function that writes a thumbnail to a second bucket, whose events can also go to SQS or SNS](/diagrams/arch-blog-thumbnail.light.svg)
+![The thumbnail flow: the browser uploads a photo to an S3 bucket, through CloudFront for faster uploads; the S3 event invokes a Lambda function that writes a thumbnail to a second bucket, whose events can also go to SQS or SNS](/diagrams/arch-blog-thumbnail.dark.svg)
+
+<figcaption>Every upload triggers its own thumbnail.</figcaption>
+</figure>
+
+- Photos are uploaded to S3, directly or through CloudFront (or **S3 Transfer Acceleration**) for faster uploads from far away.
+- An **[S3 event notification](/docs/s3/event-notifications)** invokes Lambda, which resizes the image and writes the thumbnail to another bucket (writing back to the same prefix would trigger the function again).
+- The thumbnail bucket's own events can notify **SQS** or **SNS** (optional), for example to update a search index.
+
+## Summary
+
+- Static content is distributed with **CloudFront and S3**.
+- The REST API is **serverless**, and public, so it doesn't need Cognito.
+- A **global DynamoDB table** serves the data worldwide (Aurora Global Database is an alternative).
+- **DynamoDB Streams** triggers a Lambda function, whose IAM role lets it use **SES** to send emails serverlessly.
+- **S3** can trigger **SQS, SNS or Lambda** to react to events.
+
+## Real-world examples
+
+- **A recipe blog** serves its pages from CloudFront and S3 at a few dollars a month, and its search and comments API from Lambda and a DynamoDB global table in `us-east-1` and `eu-west-1`.
+
+## Exam tips
+
+- **"Static website, global, secure, S3 not public"** → CloudFront + S3 with **OAC** and a bucket policy for the distribution.
+- **"Send an email when an item is added to DynamoDB"** → DynamoDB Streams → Lambda → SES.
+- **"Process images when they're uploaded"** → S3 event notification → Lambda.
+- **"Low-latency reads worldwide, NoSQL"** → DynamoDB global tables.
+
+## Common traps
+
+- **"Make the bucket public for CloudFront."** Use OAC and keep Block Public Access on.
+- **"Write thumbnails to the same bucket and prefix that triggers the function."** That creates an endless loop; use another bucket or a filtered prefix.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="A company hosts its static site in a public S3 bucket. Security wants the bucket private while users worldwide keep fast access.">
+
+Create a CloudFront distribution with the bucket as origin and Origin Access Control, update the bucket policy to allow only that distribution, and turn on Block Public Access.
+
+</Accordion>
+<Accordion title="When a customer signs up (a new item in DynamoDB), a welcome email must go out within seconds, with no servers to manage.">
+
+Turn on DynamoDB Streams for the table, add a Lambda trigger that filters for new items, and give the function an IAM role that allows `ses:SendEmail`.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [Restrict access to an Amazon S3 origin](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
+- [DynamoDB Streams and AWS Lambda triggers](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.html)
+- [Tutorial: Using an Amazon S3 trigger to create thumbnail images](https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html)
+- [Global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
