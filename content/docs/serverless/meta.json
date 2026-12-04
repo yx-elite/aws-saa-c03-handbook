@@ -1,0 +1,14 @@
+{
+  "title": "Serverless",
+  "icon": "Zap",
+  "pages": [
+    "---AWS Lambda---",
+    "lambda",
+    "lambda-limits-concurrency",
+    "lambda-networking",
+    "---APIs and apps---",
+    "api-gateway",
+    "amplify",
+    "serverless-application-repository"
+  ]
+}

@@ -1,0 +1,63 @@
+---
+title: AWS Amplify and Device Farm
+description: AWS Amplify for building and hosting full-stack web and mobile apps, and AWS Device Farm for testing apps on real phones and tablets.
+---
+
+## AWS Amplify
+
+**[AWS Amplify](/docs/glossary#term-aws-amplify)** is a set of tools and services that helps **develop and deploy scalable full-stack web and mobile applications**. It is comparable to *Elastic Beanstalk for web and mobile apps*.
+
+<figure>
+
+![AWS Amplify: frontends built with React, Vue, Angular, Next.js, Nuxt, iOS, Android or Flutter use Amplify libraries and tools to connect to a backend of Cognito for auth, S3 for storage, REST or GraphQL APIs, Lambda and DynamoDB; Amplify Hosting builds each git push and serves it from a global CDN](/diagrams/serverless-amplify.light.svg)
+![AWS Amplify: frontends built with React, Vue, Angular, Next.js, Nuxt, iOS, Android or Flutter use Amplify libraries and tools to connect to a backend of Cognito for auth, S3 for storage, REST or GraphQL APIs, Lambda and DynamoDB; Amplify Hosting builds each git push and serves it from a global CDN](/diagrams/serverless-amplify.dark.svg)
+
+<figcaption>A frontend, a serverless backend, and hosting in one place.</figcaption>
+</figure>
+
+- **Backend features:** authentication (Cognito), storage (S3), APIs (REST and GraphQL), CI/CD, pub/sub, analytics, AI/ML predictions, monitoring.
+- **Frontend:** connect web frameworks (React, Vue, Angular, Next.js…) and mobile apps (iOS, Android, Flutter, Ionic…) to the backend with the **Amplify libraries**.
+- **Amplify Hosting:** connect the source code from **GitHub, Bitbucket, GitLab** (or upload it directly). Every push is built and deployed to a **global CDN** (CloudFront), with branch environments, pull request previews and custom domains. It also hosts server-side rendered apps (Next.js, Nuxt).
+
+## AWS Device Farm
+
+**[AWS Device Farm](/docs/glossary#term-aws-device-farm)** tests **Android, iOS and web apps on real phones and tablets** hosted by AWS.
+
+- **Automated testing:** run test suites (such as Appium) across many real devices at once, and get logs, screenshots and videos.
+- **Remote access:** interact with a real device from a browser, to reproduce a bug on a specific phone model.
+- Device Farm runs in the **us-west-2 (Oregon)** Region.
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+Device Farm is on the exam guide's in-scope list but not in the course slides. This section is written from the AWS documentation.
+</Callout>
+
+## Real-world examples
+
+- **A start-up** builds a React app with Amplify: sign-up with Cognito, file uploads to S3, a GraphQL API, and a new deployment on every push to GitHub.
+- **A bank** runs its mobile app's tests on 50 real Android and iOS devices in Device Farm before each release.
+
+## Exam tips
+
+- **"Build and deploy a full-stack web or mobile app quickly, with auth, storage and APIs"** → AWS Amplify.
+- **"Host a static or Next.js site with CI/CD from a Git repository"** → Amplify Hosting.
+- **"Test a mobile app on many real devices"** → AWS Device Farm.
+
+## Common traps
+
+- **"Use Elastic Beanstalk for a mobile app backend with sign-in and storage."** Amplify is the purpose-built option.
+- **"Device Farm uses emulators."** It uses real, physical devices.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="A small team wants to launch a React web app with user sign-in, image uploads and automatic deployments from GitHub, with as little AWS setup as possible.">
+
+AWS Amplify: Cognito-based auth and S3 storage through the Amplify libraries, and Amplify Hosting for CI/CD from GitHub to a global CDN.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is AWS Amplify Hosting?](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html)
+- [What is AWS Device Farm?](https://docs.aws.amazon.com/devicefarm/latest/developerguide/welcome.html)

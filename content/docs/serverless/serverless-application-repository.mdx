@@ -1,0 +1,44 @@
+---
+title: Serverless Application Repository
+description: The AWS Serverless Application Repository for finding, deploying and sharing ready-made serverless applications defined with AWS SAM.
+---
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+The Serverless Application Repository is on the exam guide's in-scope list but not in the course slides. This page is written from the AWS documentation.
+</Callout>
+
+## What it is
+
+The **[AWS Serverless Application Repository](/docs/glossary#term-serverless-application-repository)** (SAR) is a catalogue of **ready-made serverless applications** to **find, deploy and publish**.
+
+- Each application is defined with an **AWS SAM** (Serverless Application Model) template: a CloudFormation-based file that describes Lambda functions, APIs, tables and their permissions.
+- **Deploy** an application into an account in a few clicks, from the Lambda console or the SAR console. The deployer reviews the permissions it needs, sets parameters, and SAR deploys it as a CloudFormation stack.
+- **Publish** custom applications:
+  - **publicly**, to share them with everyone;
+  - **privately**, within the account, with specific accounts, or across the **AWS Organization**.
+- Applications can be **nested** inside other SAM applications, so teams reuse common building blocks.
+
+**Use cases:** reusing common patterns (an image resizer, a Slack notifier, a log processor), and sharing approved serverless components inside a company.
+
+## Exam tips
+
+- **"Share serverless applications across teams or accounts and deploy them easily"** → Serverless Application Repository.
+- **"Find and deploy a ready-made serverless app"** → Serverless Application Repository.
+
+## Common traps
+
+- **"SAR runs the applications."** It only stores and shares them; they run in the deploying account as CloudFormation stacks.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="A platform team builds a standard Lambda-based log shipper and wants every development team in the organization to deploy it in a few clicks.">
+
+Publish it to the AWS Serverless Application Repository as a SAM application shared with the organization; teams deploy it from the Lambda console.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is the AWS Serverless Application Repository?](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/what-is-serverlessrepo.html)
