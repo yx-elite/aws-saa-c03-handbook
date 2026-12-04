@@ -1,0 +1,9 @@
+{
+  "title": "Disaster Recovery & Backup",
+  "icon": "LifeBuoy",
+  "pages": [
+    "dr-strategies",
+    "elastic-disaster-recovery",
+    "aws-backup"
+  ]
+}

@@ -1,0 +1,52 @@
+---
+title: Disaster Recovery & Backup
+description: What a disaster is, the kinds of disaster recovery, RPO and RTO, and the map of this group.
+---
+
+## Disaster recovery overview
+
+- Any event that has a **negative impact** on a company's business continuity or finances is a **disaster**.
+- **Disaster recovery (DR)** is about **preparing for** and **recovering from** a disaster.
+- What kind of disaster recovery?
+  - **On premises → on premises:** traditional DR, and very expensive (a second data center);
+  - **On premises → AWS Cloud:** hybrid recovery;
+  - **AWS Cloud Region A → AWS Cloud Region B.**
+- Two terms need defining: **RPO** and **RTO**.
+
+## RPO and RTO
+
+<figure>
+
+![RPO and RTO on a timeline: the recovery point objective is the last backup before the disaster, so the time between them is the data lost; the recovery time objective is when the workload is back online after the disaster, so the time between them is the downtime](/diagrams/dr-rpo-rto.light.svg)
+![RPO and RTO on a timeline: the recovery point objective is the last backup before the disaster, so the time between them is the data lost; the recovery time objective is when the workload is back online after the disaster, so the time between them is the downtime](/diagrams/dr-rpo-rto.dark.svg)
+
+<figcaption>How much data is lost, and how long the downtime lasts.</figcaption>
+</figure>
+
+- **[RPO](/docs/glossary#term-rpo)** (Recovery Point Objective): how **far back** the last good copy of the data is. With hourly backups, up to an hour of data can be lost. **RPO = data loss.**
+- **[RTO](/docs/glossary#term-rto)** (Recovery Time Objective): how **long** it takes to get back online after the disaster. **RTO = downtime.**
+- Smaller RPO and RTO cost more: more frequent replication, more resources running all the time.
+
+For example, a bank's payments system might need an RPO of seconds and an RTO of minutes; an internal wiki might accept an RPO of 24 hours and an RTO of a day.
+
+## In this group
+
+<Cards>
+  <Card title="DR strategies" href="/docs/dr/dr-strategies" description="Backup and restore, pilot light, warm standby, multi-site." />
+  <Card title="Elastic Disaster Recovery" href="/docs/dr/elastic-disaster-recovery" description="Continuous replication of servers for fast recovery." />
+  <Card title="AWS Backup" href="/docs/dr/aws-backup" description="Central backups, backup plans, Vault Lock." />
+</Cards>
+
+## Exam tips
+
+- **"How much data can we afford to lose?"** → RPO. **"How long can we be down?"** → RTO.
+- Match the strategy to the RPO/RTO and the budget (see [DR strategies](/docs/dr/dr-strategies)).
+
+## Common traps
+
+- **"RTO is how much data we lose."** That's RPO; RTO is the downtime.
+
+## AWS documentation
+
+- [Disaster Recovery of Workloads on AWS](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html)
+- [Business continuity plan (BCP)](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html)

@@ -1,0 +1,51 @@
+---
+title: AWS Elastic Disaster Recovery
+description: AWS Elastic Disaster Recovery (DRS) for recovering physical, virtual and cloud servers into AWS with continuous block-level replication, point-in-time recovery, drills and failback.
+---
+
+## What it is
+
+<figure>
+
+![AWS Elastic Disaster Recovery: a replication agent on each source server continuously replicates its disks at block level, within seconds, to a low-cost staging area of EC2 instances and EBS volumes; on a disaster, recovery instances launch in minutes from the latest or an earlier point in time, and workloads fail back to the source once it is repaired](/diagrams/dr-elastic-dr.light.svg)
+![AWS Elastic Disaster Recovery: a replication agent on each source server continuously replicates its disks at block level, within seconds, to a low-cost staging area of EC2 instances and EBS volumes; on a disaster, recovery instances launch in minutes from the latest or an earlier point in time, and workloads fail back to the source once it is repaired](/diagrams/dr-elastic-dr.dark.svg)
+
+<figcaption>Replicate in seconds, recover in minutes.</figcaption>
+</figure>
+
+**[AWS Elastic Disaster Recovery](/docs/glossary#term-aws-elastic-disaster-recovery)** (DRS) used to be named **CloudEndure Disaster Recovery**.
+
+- Fast, low-effort **recovery** of **physical, virtual and cloud-based servers** into AWS.
+- **Example:** protect the most critical databases (including Oracle, MySQL and SQL Server), enterprise apps (SAP), protect data from **ransomware** attacks…
+- **Continuous block-level replication** for the servers (within seconds), to a **staging area** of low-cost EC2 instances and EBS volumes.
+- **Failover** in **minutes**: launch recovery instances from the latest state or a **previous point in time** (useful against ransomware).
+- Run non-disruptive **recovery drills**, and **fail back** to the source when it's repaired.
+- Cheap while waiting: billing covers low-cost replication servers and storage, not a full standby environment.
+
+**DRS vs MGN:** both use the same replication technology. [Application Migration Service](/docs/migration/application-discovery-mgn#aws-application-migration-service-mgn) moves servers **once** (migration); Elastic Disaster Recovery keeps them **replicated** for recovery.
+
+## Exam tips
+
+- **"Recover on-premises servers into AWS within minutes, low RPO (seconds)"** → Elastic Disaster Recovery.
+- **"CloudEndure Disaster Recovery"** → Elastic Disaster Recovery.
+- **"Recover to a point in time before a ransomware attack"** → DRS point-in-time recovery.
+
+## Common traps
+
+- **"Use DRS to migrate servers."** For a one-time move, use MGN.
+
+## Check yourself
+
+DRS charges per replicated server hour, so instead:
+
+<Accordions>
+<Accordion title="A company needs a DR site for 40 on-premises servers with an RPO of seconds and an RTO of minutes, without paying for a full standby environment.">
+
+AWS Elastic Disaster Recovery: continuous block-level replication to a low-cost staging area, with recovery instances launched in minutes on failover.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is Elastic Disaster Recovery?](https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html)

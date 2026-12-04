@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="310" viewBox="0 0 700 310" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The four disaster recovery strategies: backup and restore recovers in hours from backups; pilot light keeps core data live with servers off and recovers in tens of minutes; warm standby runs a full copy at minimum size and recovers in minutes; multi-site active/active runs full production in both sites with near real-time recovery; cost rises as recovery gets faster</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="668" height="52" rx="12" fill="#60A5FA" fill-opacity="0.08" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1"/>
+<text x="36" y="38" font-size="13" font-weight="600" fill="#60A5FA" text-anchor="start">Backup and restore</text>
+<text x="36" y="56" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">restore from backups after the disaster</text>
+<rect x="561.76" y="33" width="102.24" height="18" rx="9" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1"/><text x="612.88" y="45.8" font-size="11" font-weight="600" fill="#60A5FA" text-anchor="middle">RPO/RTO: hours</text>
+<rect x="16" y="78" width="668" height="52" rx="12" fill="#2BBFC1" fill-opacity="0.08" stroke="#2BBFC1" stroke-opacity="0.6" stroke-width="1"/>
+<text x="36" y="100" font-size="13" font-weight="600" fill="#2BBFC1" text-anchor="start">Pilot light</text>
+<text x="36" y="118" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">core data live, servers off until needed</text>
+<rect x="500.16" y="95" width="163.84" height="18" rx="9" fill="#2BBFC1" fill-opacity="0.16" stroke="#2BBFC1" stroke-opacity="0.45" stroke-width="1"/><text x="582.08" y="107.8" font-size="11" font-weight="600" fill="#2BBFC1" text-anchor="middle">RPO/RTO: tens of minutes</text>
+<rect x="16" y="140" width="668" height="52" rx="12" fill="#F5A524" fill-opacity="0.08" stroke="#F5A524" stroke-opacity="0.6" stroke-width="1"/>
+<text x="36" y="162" font-size="13" font-weight="600" fill="#F5A524" text-anchor="start">Warm standby</text>
+<text x="36" y="180" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">full copy running at minimum size</text>
+<rect x="549.44" y="157" width="114.56" height="18" rx="9" fill="#F5A524" fill-opacity="0.16" stroke="#F5A524" stroke-opacity="0.45" stroke-width="1"/><text x="606.72" y="169.8" font-size="11" font-weight="600" fill="#F5A524" text-anchor="middle">RPO/RTO: minutes</text>
+<rect x="16" y="202" width="668" height="52" rx="12" fill="#F87171" fill-opacity="0.08" stroke="#F87171" stroke-opacity="0.6" stroke-width="1"/>
+<text x="36" y="224" font-size="13" font-weight="600" fill="#F87171" text-anchor="start">Multi-site active/active</text>
+<text x="36" y="242" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">full production running in both sites</text>
+<rect x="506.32" y="219" width="157.68" height="18" rx="9" fill="#F87171" fill-opacity="0.16" stroke="#F87171" stroke-opacity="0.45" stroke-width="1"/><text x="585.16" y="231.8" font-size="11" font-weight="600" fill="#F87171" text-anchor="middle">RPO/RTO: near real time</text>
+<path d="M36,272 L664,272" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="36" y="294" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="start">cheaper, slower recovery</text>
+<text x="664" y="294" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="end">faster recovery, more cost</text>
+</svg>
