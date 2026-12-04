@@ -1,0 +1,23 @@
+{
+  "title": "Identity & Access",
+  "icon": "KeyRound",
+  "pages": [
+    "---IAM basics---",
+    "users-groups-policies",
+    "mfa-password-policy",
+    "access-keys",
+    "roles-and-sts",
+    "security-tools-best-practices",
+    "---Advanced IAM---",
+    "policy-conditions-evaluation",
+    "roles-vs-resource-policies",
+    "---Many accounts---",
+    "organizations-scps",
+    "control-tower",
+    "iam-identity-center",
+    "directory-service",
+    "ram",
+    "---App users---",
+    "cognito"
+  ]
+}

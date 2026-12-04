@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="356" viewBox="0 0 700 356" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Effective permissions are only the actions allowed by all three: the SCP or RCP from the organization, the permissions boundary, and the identity-based policy</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<circle cx="292" cy="110" r="92" fill="#60A5FA" fill-opacity="0.10" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1.25"/>
+<circle cx="408" cy="110" r="92" fill="#F5A524" fill-opacity="0.10" stroke="#F5A524" stroke-opacity="0.6" stroke-width="1.25"/>
+<circle cx="350" cy="206" r="92" fill="#4ADE80" fill-opacity="0.10" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="1.25"/>
+<text x="190" y="100" font-size="13" font-weight="600" fill="#60A5FA" text-anchor="end">SCP / RCP</text>
+<text x="190" y="117" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="end">from the organization</text>
+<text x="510" y="100" font-size="13" font-weight="600" fill="#F5A524" text-anchor="start">Permissions boundary</text>
+<text x="510" y="117" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="start">limit set on the user or role</text>
+<text x="350" y="320" font-size="13" font-weight="600" fill="#4ADE80" text-anchor="middle">Identity-based policy</text>
+<text x="350" y="337" font-size="11" font-weight="400" fill="#A1A1A6" text-anchor="middle">what the user or role is given</text>
+<rect x="314.28" y="139" width="71.44" height="18" rx="9" fill="#0A0A0A" fill-opacity="1" stroke="none"/><rect x="314.28" y="139" width="71.44" height="18" rx="9" fill="#EDEDED" fill-opacity="0.16" stroke="#EDEDED" stroke-opacity="0.45" stroke-width="1"/><text x="350" y="151.8" font-size="11" font-weight="600" fill="#EDEDED" text-anchor="middle">effective</text>
+</svg>

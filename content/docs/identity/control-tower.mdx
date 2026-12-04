@@ -1,0 +1,94 @@
+---
+title: AWS Control Tower
+description: Set up and govern a secure multi-account AWS environment in a few clicks, with controls that prevent, detect and check.
+---
+
+## What it is
+
+[AWS Control Tower](/docs/glossary#term-aws-control-tower) sets up and runs a **secure, compliant multi-account environment** based on AWS best practices. It builds on AWS Organizations: Control Tower creates the organization, the accounts and the policies automatically, then keeps watching them.
+
+It exists because building a good multi-account set-up by hand takes weeks: OUs, a log archive account, an audit account, central CloudTrail, AWS Config everywhere, SCPs, single sign-on. Control Tower does it in under an hour.
+
+## How it works
+
+Control Tower has four main parts:
+
+- **[Landing zone](/docs/glossary#term-landing-zone):** the multi-account environment it builds, with a *Security* OU holding a **log archive account** (central logs) and an **audit account** (security tools), plus OUs for workloads. It turns on CloudTrail and AWS Config across accounts and sets up IAM Identity Center.
+- **Account Factory:** a template for creating new accounts that already follow the company's standards (network settings, Regions, controls). Teams can request accounts that are compliant from day one.
+- **Controls:** rules applied to OUs that keep accounts compliant. *(The course and older material call them **guardrails**; AWS now calls them **controls**.)*
+- **Dashboard:** shows accounts, OUs, enabled controls and any non-compliant resources.
+
+## Controls
+
+<figure>
+
+![Preventive, detective and proactive controls and how each is built](/diagrams/identity-control-tower-controls.light.svg)
+![Preventive, detective and proactive controls and how each is built](/diagrams/identity-control-tower-controls.dark.svg)
+
+<figcaption>The three kinds of Control Tower controls.</figcaption>
+</figure>
+
+- **Preventive controls** stop an action from happening. They're built with **SCPs** (and RCPs). *Example:* deny the use of Regions outside the approved list in every account.
+- **Detective controls** find resources that break a rule after they exist. They're built with **[AWS Config rules](/docs/management/config#config-rules)**. *Example:* find resources without the required tags.
+- **Proactive controls** check resources **before** they're deployed with CloudFormation, using **CloudFormation hooks**. *Example:* reject a template that creates an unencrypted S3 bucket.
+
+Each control is also labelled by guidance:
+
+- **Mandatory:** always on and can't be turned off (for example, protecting the log archive).
+- **Strongly recommended:** best practice for most companies.
+- **Elective:** for specific needs.
+
+Controls apply to a whole OU. The management account isn't covered by them.
+
+### Example: fixing untagged resources
+
+1. A detective control (an AWS Config rule) watches member accounts for untagged resources.
+2. When it finds one, the resource is marked **NON_COMPLIANT** and an SNS notification is sent.
+3. SNS emails the admin and invokes a Lambda function.
+4. The Lambda function adds the missing tags to the resource.
+
+## Organizations vs Control Tower
+
+- **AWS Organizations** is the building block: accounts, OUs, consolidated billing, SCPs. The customer designs and maintains everything.
+- **AWS Control Tower** is the ready-made house built from those blocks: a best-practice landing zone, an account factory and a library of controls, managed by AWS.
+
+## Exam tips
+
+- **"Set up a multi-account environment quickly, following best practices"** → AWS Control Tower.
+- **"Automatically create new accounts that comply with company standards"** → Control Tower Account Factory.
+- **"Preventive guardrail"** → SCP. **"Detective guardrail"** → AWS Config rule. **"Proactive"** → CloudFormation hook.
+- **"Monitor compliance across accounts on a dashboard"** → Control Tower.
+
+## Common traps
+
+- **"Control Tower replaces Organizations."** It runs on top of Organizations.
+- **"Detective controls stop the action."** They only find and report it; preventive controls stop it.
+
+## Check yourself
+
+There's no lab for Control Tower: setting up a landing zone creates extra accounts and turns on paid services (AWS Config, CloudTrail) across them, and it takes time to undo. The questions below stand in for one:
+
+<Accordions>
+<Accordion title="A company wants to make sure nobody can launch resources in non-approved Regions. Which kind of control?">
+
+A preventive control, implemented with an SCP that denies requests to other Regions.
+
+</Accordion>
+<Accordion title="A company wants to know which S3 buckets in all accounts don't have encryption turned on. Which kind of control?">
+
+A detective control, implemented with an AWS Config rule. It finds and reports the buckets; a remediation (for example a Lambda function) can fix them.
+
+</Accordion>
+<Accordion title="New teams need AWS accounts that already have the company's network and security settings. Which feature?">
+
+Control Tower Account Factory.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is AWS Control Tower?](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html)
+- [About controls in AWS Control Tower](https://docs.aws.amazon.com/controltower/latest/userguide/controls.html)
+- [How controls work](https://docs.aws.amazon.com/controltower/latest/userguide/how-controls-work.html)
+- [Provision and manage accounts with Account Factory](https://docs.aws.amazon.com/controltower/latest/userguide/account-factory.html)

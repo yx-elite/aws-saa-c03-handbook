@@ -1,0 +1,146 @@
+---
+title: IAM Identity Center
+description: One sign-in for every AWS account in an organization and its business apps, with permission sets and attribute-based access.
+---
+
+## What it is
+
+[AWS IAM Identity Center](/docs/glossary#term-iam-identity-center) (the successor to **AWS Single Sign-On**) gives a company's workforce **one sign-in** for:
+
+- every **AWS account** in the AWS organization;
+- **business cloud apps** such as Salesforce, Box and Microsoft 365;
+- any app that supports **SAML 2.0**;
+- **EC2 Windows instances** (remote desktop).
+
+It's AWS's recommended way for people to access AWS. Instead of an IAM user in every account, each person has one identity, signs in once to an **AWS access portal**, and picks the account and role they need. The credentials they get are temporary.
+
+IAM Identity Center has no extra charge.
+
+## How it works
+
+<figure>
+
+![An employee signs in once to IAM Identity Center, which gives access to AWS accounts, EC2 Windows and business apps; users come from one identity source](/diagrams/identity-identity-center.light.svg)
+![An employee signs in once to IAM Identity Center, which gives access to AWS accounts, EC2 Windows and business apps; users come from one identity source](/diagrams/identity-identity-center.dark.svg)
+
+<figcaption>One sign-in, many accounts and apps.</figcaption>
+</figure>
+
+1. An employee opens the AWS access portal URL and signs in once.
+2. IAM Identity Center checks their identity against the **identity source** (bottom of the diagram).
+3. Based on their **assignments**, the portal lists the AWS accounts and apps they may use.
+4. They choose an account and a **permission set**, and get either a console session or temporary CLI credentials (`aws configure sso`).
+
+### Identity sources
+
+Identity Center uses **one** source of users and groups:
+
+- **The Identity Center directory:** users and groups created in Identity Center itself. Good for small companies.
+- **Active Directory:** AWS Managed Microsoft AD, or an on-premises AD through an AD Connector. See [Directory Service](/docs/identity/directory-service).
+- **An external identity provider** such as Okta, Microsoft Entra ID or OneLogin, connected with SAML 2.0 (users can be synced automatically with SCIM).
+
+### Organization and account instances
+
+- An **organization instance** is enabled in the management account of an AWS organization. It's the recommended kind and the **only** kind that can give access to AWS accounts.
+- An **account instance** belongs to a single account and is used only for some AWS managed applications in isolated set-ups.
+
+## Permission sets and assignments
+
+A **[permission set](/docs/glossary#term-permission-set)** is a collection of IAM policies (AWS managed, customer managed or inline) that defines a level of access, for example `ReadOnlyAccess` or `DatabaseAdmin`.
+
+An **assignment** links three things: **a user or group**, **a permission set**, and **one or more AWS accounts**.
+
+When a permission set is assigned to an account, Identity Center creates a matching IAM role in that account. Users who sign in assume that role.
+
+*Example:* the *Developers* group gets the `FullAccess` permission set in the two dev accounts and `ReadOnlyAccess` in the two prod accounts. Bob and Alice, both in Developers, see four accounts in the portal, each with the right access.
+
+Session length for a permission set is **1 hour by default and up to 12 hours**.
+
+## Application assignments
+
+For business apps, users or groups are assigned to SAML 2.0 applications (Salesforce, Box, Microsoft 365 and others). Identity Center provides the URLs, certificates and metadata the app needs, so users reach it from the same portal without another password.
+
+## Attribute-based access control (ABAC)
+
+[ABAC](/docs/glossary#term-abac) uses **attributes of the user** stored in the identity source, such as cost center, job title or locale, inside permission policies. Define the permissions once, then change someone's access by changing their attributes, not the policies.
+
+*Example:* a policy allows access to resources whose `CostCenter` tag matches the user's `CostCenter` attribute. Moving someone to another team updates their attribute, and their access follows.
+
+## Real-world examples
+
+- **A company with 40 AWS accounts** connects Identity Center to Microsoft Entra ID. Employees sign in with their work account, and leavers lose access to every AWS account the moment they're disabled in Entra ID.
+- **A database team** gets a `DBAdmin` permission set assigned to the RDS and Aurora accounts only.
+
+## Exam tips
+
+- **"Single sign-on to multiple AWS accounts"**, **"central management of workforce access"** → IAM Identity Center.
+- **"Users already exist in Active Directory / Okta / Entra ID"** → Identity Center with that identity source.
+- **"A collection of policies assigned to users for an account"** → permission set.
+- **"Permissions based on user attributes such as department"** → ABAC.
+- **"Single sign-on to business apps like Salesforce or Microsoft 365"** → Identity Center application assignments.
+
+## Common traps
+
+- **Confusing it with Cognito.** Identity Center is for a company's **employees**; Cognito is for an **app's customers**.
+- **"Create IAM users in every account for each employee."** That's what Identity Center replaces.
+- **"Simple AD can be the identity source."** It can't; use the Identity Center directory, AWS Managed Microsoft AD, AD Connector or an external IdP.
+
+## Hands-on lab: sign in through the access portal
+
+**Goal:** enable IAM Identity Center, create a user with a permission set, and sign in through the portal.
+
+<Callout type="info" title="Free" icon="BadgeCheck" color="green">
+IAM Identity Center has no charge. It needs an AWS organization, which is also free; your account becomes its management account.
+</Callout>
+
+**Before you start:** use `us-east-1`. If you deleted the organization from the [Organizations lab](/docs/identity/organizations-scps#hands-on-lab-create-an-organization-and-an-scp), that's fine: enabling Identity Center creates a new one.
+
+<Steps>
+<Step>
+
+### Enable IAM Identity Center
+
+Open **IAM Identity Center → Enable**, and confirm it should create an organization instance. Note the **AWS access portal URL** on the dashboard.
+
+</Step>
+<Step>
+
+### Create a user and group
+
+Open **Users → Add user**: user name `saa-portal`, your email (the address can use a `+` alias, for example `you+saa@example.com`). Create a group `Readers` and add the user. Accept the email invitation and set a password.
+
+</Step>
+<Step>
+
+### Create a permission set
+
+Open **Permission sets → Create**: predefined `ReadOnlyAccess`, session duration 1 hour.
+
+</Step>
+<Step>
+
+### Assign it
+
+Open **AWS accounts**, tick your account, choose **Assign users or groups**, pick `Readers`, then `ReadOnlyAccess`, and submit.
+
+</Step>
+<Step>
+
+### Sign in
+
+In a private window, open the access portal URL and sign in as `saa-portal` (set up MFA when asked). Your account appears with `ReadOnlyAccess`. Open the console from it: you can view, not change. The **Access keys** link next to it gives temporary CLI credentials.
+
+</Step>
+</Steps>
+
+**Expected result:** one sign-in leads to your account with read-only access, and IAM in your account now has a role named `AWSReservedSSO_ReadOnlyAccess_…` created by Identity Center.
+
+**Clean up:** remove the assignment, delete the permission set, user and group. Optionally delete the instance (**Settings → Delete**) and then the organization.
+
+## AWS documentation
+
+- [What is IAM Identity Center?](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
+- [Manage your identity source](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html)
+- [Permission sets](https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html)
+- [Attribute-based access control](https://docs.aws.amazon.com/singlesignon/latest/userguide/abac.html)
+- [Organization and account instances of IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-instances.html)
