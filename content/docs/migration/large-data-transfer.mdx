@@ -1,0 +1,58 @@
+---
+title: Transferring large amounts of data
+description: Working out how long a large data transfer takes over the internet, Direct Connect or Snowball, and which options suit one-off and ongoing transfers.
+---
+
+## Worked example: 200 TB
+
+<figure>
+
+![Moving 200 TB into AWS: over a 100 Mbps internet connection it takes about 185 days; over a 1 Gbps Direct Connect about 18.5 days, plus more than a month to set up the connection; with Snowball about one week end to end](/diagrams/mig-large-transfer.light.svg)
+![Moving 200 TB into AWS: over a 100 Mbps internet connection it takes about 185 days; over a 1 Gbps Direct Connect about 18.5 days, plus more than a month to set up the connection; with Snowball about one week end to end](/diagrams/mig-large-transfer.dark.svg)
+
+<figcaption>Do the maths before choosing.</figcaption>
+</figure>
+
+**Example:** transfer **200 TB** of data into the cloud over a **100 Mbps** internet connection.
+
+- **Over the internet / Site-to-Site VPN:**
+  - immediate to set up;
+  - takes 200 (TB) × 1,000 (GB) × 1,000 (MB) × 8 (Mb) / 100 Mbps = 16,000,000 s ≈ **185 days**.
+- **Over Direct Connect 1 Gbps:**
+  - long for the one-time setup (**over a month**);
+  - takes 200 (TB) × 1,000 (GB) × 8 (Gb) / 1 Gbps = 1,600,000 s ≈ **18.5 days**.
+- **Over Snowball:**
+  - takes about **1 week** for the end-to-end transfer;
+  - can be combined with **DMS** (the bulk goes by device, changes by network).
+- **For ongoing replication / transfers:** Site-to-Site VPN or Direct Connect, with **DMS** or **DataSync**.
+
+The formula: **seconds = size in bits ÷ bandwidth in bits per second**. Remember the **8** (bytes to bits).
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+Snowball is no longer available to new customers (see [Snowball Edge](/docs/migration/snow-family)). For physical transfers today, AWS points to the **AWS Data Transfer Terminal** or partners. Exam questions may still give Snowball as the answer for "hundreds of TB, slow network, one-off".
+</Callout>
+
+## Exam tips
+
+- **"Hundreds of TB, slow link, needed in weeks"** → Snowball (offline).
+- **"Quick setup, small amounts"** → internet / Site-to-Site VPN.
+- **"Ongoing, consistent, high bandwidth"** → Direct Connect (plus DataSync or DMS).
+
+## Common traps
+
+- **"Direct Connect for an urgent one-time transfer."** Setup takes over a month.
+
+## Check yourself
+
+<Accordions>
+<Accordion title="How long does 50 TB take over a 1 Gbps link at full speed?">
+
+50 × 1,000 × 8 Gb ÷ 1 Gbps = 400,000 seconds ≈ 4.6 days (in practice longer, as full speed is rarely reached).
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [AWS DataSync](https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html)
+- [What is Direct Connect?](https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html)

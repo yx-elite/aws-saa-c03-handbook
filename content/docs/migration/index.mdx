@@ -1,0 +1,72 @@
+---
+title: Migration & Transfer
+description: The 7 Rs of migration, the on-premises strategy with AWS, VM Import/Export, and which migration and transfer service answers which question.
+---
+
+## The 7 Rs of migration
+
+<Callout type="info" title="Not in the course slides" icon="BookOpen" color="slate">
+The 7 Rs are on the exam guide's list of migration topics but not in the course slides. This section is written from AWS Prescriptive Guidance.
+</Callout>
+
+<figure>
+
+![The 7 Rs of migration: retire (turn it off), retain (keep it on premises), rehost (lift and shift, for example with Application Migration Service), relocate (move VMware workloads as they are), repurchase (move to a SaaS product), replatform (lift, tinker and shift) and refactor (re-architect to be cloud native), from least effort to most change](/diagrams/mig-7rs.light.svg)
+![The 7 Rs of migration: retire (turn it off), retain (keep it on premises), rehost (lift and shift, for example with Application Migration Service), relocate (move VMware workloads as they are), repurchase (move to a SaaS product), replatform (lift, tinker and shift) and refactor (re-architect to be cloud native), from least effort to most change](/diagrams/mig-7rs.dark.svg)
+
+<figcaption>Seven ways to handle each application.</figcaption>
+</figure>
+
+A **[migration strategy](/docs/glossary#term-7-rs)** is how one workload moves to AWS. AWS names seven, the **7 Rs**:
+
+- **Retire:** decommission applications nobody needs any more (for example "zombie" servers under 5% CPU). Saves money and reduces risk.
+- **Retain:** keep the application where it is, for now (recently upgraded, compliance, not worth moving yet).
+- **Rehost** ("lift and shift"): move servers as they are to EC2, usually with **[Application Migration Service](/docs/migration/application-discovery-mgn#aws-application-migration-service-mgn)**. Fastest for large migrations.
+- **Relocate:** move a whole platform without changing it, for example VMware workloads to **[VMware Cloud on AWS](/docs/compute/hybrid-edge-compute#vmware-cloud-on-aws)**, or containers to EKS.
+- **Repurchase** ("drop and shop"): replace the application with a SaaS product, for example a self-hosted CRM with Salesforce.
+- **Replatform** ("lift, tinker and shift"): a few optimizations without changing the core architecture, for example moving the database to **RDS** or the app to Elastic Beanstalk.
+- **Refactor / re-architect:** rebuild for the cloud (serverless, microservices). Most effort and most benefit; usually done **after** the migration.
+
+## On-premises strategy with AWS
+
+- **Amazon Linux 2** can be downloaded as a VM image (`.iso` format) to run on VMware, KVM, VirtualBox (Oracle VM) or Microsoft Hyper-V.
+- **[VM Import/Export](/docs/glossary#term-vm-import-export):**
+  - migrate existing applications into EC2;
+  - create a **DR repository** strategy for on-premises VMs;
+  - the VMs can be **exported** back from EC2 to on premises.
+- **AWS Application Discovery Service:** gathers information about on-premises servers to plan a migration (server utilization and dependency mappings).
+- **AWS Database Migration Service (DMS):** replicate on premises → AWS, AWS → AWS, AWS → on premises; works with many database technologies.
+- **AWS Application Migration Service (MGN):** incremental replication of on-premises live servers to AWS.
+
+## Which service for which question
+
+- **Petabytes of data, slow or no network** → [Snowball Edge](/docs/migration/snow-family) (closed to new customers; see the page).
+- **On-premises apps use cloud storage through file, block or tape interfaces** → [Storage Gateway](/docs/migration/storage-gateway).
+- **Partners send files over SFTP, FTPS, FTP or AS2 into S3 or EFS** → [Transfer Family](/docs/migration/transfer-family).
+- **Copy or sync files online, on a schedule, keeping metadata** → [DataSync](/docs/migration/datasync).
+- **Move a database with minimal downtime** → [DMS](/docs/migration/dms-sct) (+ schema conversion for different engines).
+- **Lift and shift servers** → [Application Migration Service](/docs/migration/application-discovery-mgn).
+- **How long will a big transfer take?** → [transferring large amounts of data](/docs/migration/large-data-transfer).
+
+## In this group
+
+<Cards>
+  <Card title="Snowball Edge" href="/docs/migration/snow-family" description="Offline data transfer and edge computing." />
+  <Card title="Storage Gateway" href="/docs/migration/storage-gateway" description="File, volume and tape gateways to the cloud." />
+  <Card title="Transfer Family" href="/docs/migration/transfer-family" description="Managed SFTP, FTPS, FTP and AS2." />
+  <Card title="DataSync" href="/docs/migration/datasync" description="Online data transfer and sync." />
+  <Card title="Large data transfers" href="/docs/migration/large-data-transfer" description="Internet vs Direct Connect vs Snowball." />
+  <Card title="DMS and schema conversion" href="/docs/migration/dms-sct" description="Database migrations and RDS to Aurora." />
+  <Card title="Discovery and Application Migration Service" href="/docs/migration/application-discovery-mgn" description="Plan with discovery, then rehost servers." />
+</Cards>
+
+## Exam tips
+
+- **"Lift and shift", "least effort", "as is"** → rehost (MGN).
+- **"Move to a managed database during migration"** → replatform (RDS, Aurora).
+- **"Replace with SaaS"** → repurchase. **"Rebuild as serverless"** → refactor.
+
+## AWS documentation
+
+- [About the migration strategies (the 7 Rs)](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
+- [What is VM Import/Export?](https://docs.aws.amazon.com/vm-import/latest/userguide/what-is-vmimport.html)

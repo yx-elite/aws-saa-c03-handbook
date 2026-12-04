@@ -1,0 +1,15 @@
+{
+  "title": "Migration & Transfer",
+  "icon": "Truck",
+  "pages": [
+    "---Moving data---",
+    "snow-family",
+    "storage-gateway",
+    "transfer-family",
+    "datasync",
+    "large-data-transfer",
+    "---Moving databases and servers---",
+    "dms-sct",
+    "application-discovery-mgn"
+  ]
+}

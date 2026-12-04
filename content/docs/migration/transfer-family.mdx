@@ -1,0 +1,57 @@
+---
+title: AWS Transfer Family
+description: AWS Transfer Family for managed SFTP, FTPS, FTP and AS2 transfers into Amazon S3 and Amazon EFS, authentication options and common uses.
+---
+
+## What it is
+
+<figure>
+
+![AWS Transfer Family: partners with FTP clients connect to a managed SFTP, FTPS, FTP (inside a VPC only) or AS2 endpoint; users are authenticated by the service or by Active Directory, LDAP, Okta or a custom provider, and files are stored in Amazon S3 or Amazon EFS through an IAM role](/diagrams/mig-transfer-family.light.svg)
+![AWS Transfer Family: partners with FTP clients connect to a managed SFTP, FTPS, FTP (inside a VPC only) or AS2 endpoint; users are authenticated by the service or by Active Directory, LDAP, Okta or a custom provider, and files are stored in Amazon S3 or Amazon EFS through an IAM role](/diagrams/mig-transfer-family.dark.svg)
+
+<figcaption>Classic file transfer protocols, cloud storage behind them.</figcaption>
+</figure>
+
+**[AWS Transfer Family](/docs/glossary#term-aws-transfer-family)** is a fully managed service for **file transfers into and out of Amazon S3 or Amazon EFS** using FTP-style protocols.
+
+- **Supported protocols:**
+  - **AWS Transfer for FTP** (File Transfer Protocol), only within a VPC;
+  - **AWS Transfer for FTPS** (FTP over SSL);
+  - **AWS Transfer for SFTP** (Secure File Transfer Protocol);
+  - **AS2** (for business-to-business EDI) and browser-based **web apps** (newer than the slides).
+- **Managed infrastructure:** scalable, reliable, highly available (Multi-AZ).
+- **Pay per provisioned endpoint per hour + data transfers in GB.**
+- Store and manage **users' credentials** within the service.
+- Integrate with **existing authentication systems:** Microsoft Active Directory, LDAP, Okta, Amazon Cognito, custom (a Lambda function).
+- Files land in S3 or EFS through an **IAM role**; use **Route 53** for a custom domain name.
+- **Usage:** sharing files, public datasets, CRM, ERP…
+
+## Real-world examples
+
+- **A retailer** receives daily inventory files from 200 suppliers who only support SFTP. A Transfer Family SFTP endpoint writes them into an S3 bucket, where an S3 event starts processing.
+
+## Exam tips
+
+- **"Partners send files over SFTP / FTPS / FTP into S3 or EFS, no servers to manage"** → Transfer Family.
+- **"Keep existing FTP clients and scripts"** → Transfer Family.
+
+## Common traps
+
+- **"Public FTP endpoint."** Plain FTP (unencrypted) is only available inside a VPC; use SFTP or FTPS over the internet.
+
+## Check yourself
+
+A Transfer Family endpoint costs about $0.30 an hour, so instead:
+
+<Accordions>
+<Accordion title="A company runs an SFTP server on EC2 for partners to upload files that end up in S3. They want to remove the server management.">
+
+Replace it with an AWS Transfer Family SFTP endpoint backed by the S3 bucket, with the partners' credentials stored in the service (or a custom identity provider), and point the existing DNS name at it with Route 53.
+
+</Accordion>
+</Accordions>
+
+## AWS documentation
+
+- [What is AWS Transfer Family?](https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html)

@@ -1,0 +1,96 @@
+---
+title: AWS Storage Gateway
+description: Hybrid cloud storage with AWS Storage Gateway, the S3 File Gateway, Volume Gateway with cached and stored volumes, Tape Gateway, and how gateways are deployed.
+---
+
+## Hybrid cloud for storage
+
+- AWS is pushing for **"hybrid cloud"**: part of the infrastructure is in the cloud, part is on premises.
+- This can be due to long cloud migrations, security requirements, compliance requirements, or IT strategy.
+- S3 is a proprietary storage technology (unlike EFS / NFS), so **how is S3 data exposed on premises?** With **AWS Storage Gateway**.
+
+AWS storage cloud-native options: **block** (EBS, EC2 instance store), **file** (EFS, FSx) and **object** (S3, Glacier).
+
+## AWS Storage Gateway
+
+<figure>
+
+![AWS Storage Gateway: on premises, file shares use the File Gateway over NFS or SMB, application servers use the Volume Gateway over iSCSI, and backup applications use the Tape Gateway as an iSCSI virtual tape library; Storage Gateway stores the data in S3 buckets, in S3 with EBS snapshots, or in S3 and Glacier for archived tapes](/diagrams/mig-storage-gateway.light.svg)
+![AWS Storage Gateway: on premises, file shares use the File Gateway over NFS or SMB, application servers use the Volume Gateway over iSCSI, and backup applications use the Tape Gateway as an iSCSI virtual tape library; Storage Gateway stores the data in S3 buckets, in S3 with EBS snapshots, or in S3 and Glacier for archived tapes](/diagrams/mig-storage-gateway.dark.svg)
+
+<figcaption>Three gateways, one bridge to AWS storage.</figcaption>
+</figure>
+
+**[AWS Storage Gateway](/docs/glossary#term-aws-storage-gateway)** is a **bridge between on-premises data and cloud data**.
+
+- **Use cases:**
+  - disaster recovery;
+  - backup and restore;
+  - tiered storage;
+  - on-premises cache and low-latency file access.
+- **Types of Storage Gateway:**
+  - **S3 File Gateway**;
+  - **Volume Gateway**;
+  - **Tape Gateway**.
+- Traffic is **encrypted in transit**, over the internet or Direct Connect.
+- **Deployment options:** a VM on premises (**VMware, Hyper-V, KVM**), an EC2 instance, or a hardware appliance.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+**Amazon FSx File Gateway** (on-premises access to FSx for Windows File Server shares) is **no longer available to new customers**. The S3 File Gateway, Volume Gateway and Tape Gateway remain.
+</Callout>
+
+## Amazon S3 File Gateway
+
+<figure>
+
+![Amazon S3 File Gateway: an on-premises application server reads and writes files over NFS or SMB to the File Gateway, which caches recently used data locally and stores the files as objects in S3 over HTTPS; a lifecycle rule can move them to Glacier](/diagrams/mig-s3-file-gateway.light.svg)
+![Amazon S3 File Gateway: an on-premises application server reads and writes files over NFS or SMB to the File Gateway, which caches recently used data locally and stores the files as objects in S3 over HTTPS; a lifecycle rule can move them to Glacier](/diagrams/mig-s3-file-gateway.dark.svg)
+
+<figcaption>Files on premises, objects in S3.</figcaption>
+</figure>
+
+- Configured S3 buckets are accessible using the **NFS and SMB** protocols.
+- **Most recently used data is cached** in the file gateway.
+- Supports **S3 Standard, S3 Standard-IA, S3 One Zone-IA, S3 Intelligent-Tiering**.
+- **Transition to S3 Glacier using a lifecycle rule.**
+- Bucket access using **IAM roles** for each file gateway.
+- The **SMB** protocol integrates with **Active Directory (AD)** for user authentication.
+
+## Volume Gateway
+
+- **Block storage** using the **iSCSI** protocol, backed by S3.
+- Backed by **EBS snapshots**, which can help restore on-premises volumes.
+- **Cached volumes:** low-latency access to the **most recent data**; the full data set lives in S3.
+- **Stored volumes:** the **entire dataset is on premises**, with scheduled backups to S3.
+
+## Tape Gateway
+
+- Some companies have backup processes using **physical tapes** (!).
+- With Tape Gateway, companies use the **same processes, but in the cloud**.
+- **Virtual Tape Library (VTL)** backed by **S3 and Glacier** (Flexible Retrieval or Deep Archive for archived tapes).
+- Back up data using **existing tape-based processes** (and the iSCSI interface).
+- Works with leading **backup software** vendors.
+
+## Real-world examples
+
+- **A media company** keeps working with files on its office NAS, but the S3 File Gateway stores everything in S3 and lifecycle rules archive old projects to Glacier.
+- **A bank** replaces its tape robot with Tape Gateway; its backup software still "writes tapes", which end up in S3 Glacier Deep Archive.
+
+## Exam tips
+
+- **"On-premises access to S3 over NFS or SMB", "local cache"** → S3 File Gateway.
+- **"iSCSI block storage backed by S3"** → Volume Gateway; **"low latency for recent data"** → cached volumes; **"whole dataset on premises, backed up to S3"** → stored volumes.
+- **"Replace physical tapes, keep the backup software"** → Tape Gateway.
+- **"No on-premises virtualization to run the gateway"** → hardware appliance.
+
+## Common traps
+
+- **"Storage Gateway moves data once."** It's an ongoing hybrid bridge; for one-off transfers use DataSync or Snowball.
+- **"Stored volumes keep only recent data locally."** That's cached volumes; stored volumes keep everything locally.
+
+## AWS documentation
+
+- [What is Amazon S3 File Gateway?](https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html)
+- [What is Volume Gateway?](https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html)
+- [What is Tape Gateway?](https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html)
+- [Amazon FSx File Gateway availability](https://docs.aws.amazon.com/filegateway/latest/filefsxw/what-is-file-fsxw.html)

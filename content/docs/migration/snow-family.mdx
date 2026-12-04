@@ -1,0 +1,75 @@
+---
+title: AWS Snowball Edge
+description: AWS Snowball Edge devices for offline data migration and edge computing, when to ship data instead of sending it, importing into Glacier, and Snowball's end of availability.
+---
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+**AWS Snowball Edge is no longer available to new customers**, and AWS ends support for Snowball devices in commercial Regions on **31 December 2026**. For new projects AWS points to **DataSync** for online transfers, the **AWS Data Transfer Terminal** (sites where customers bring their own storage to upload at high speed) for physical transfers, and **AWS Outposts** for edge computing. The exam guide still lists the Snow Family, so learn the ideas below: questions are about "move petabytes with a slow or no network" and "compute in a disconnected location".
+</Callout>
+
+## What it is
+
+**[AWS Snowball Edge](/docs/glossary#term-aws-snowball-edge)** is a family of **highly secure, portable devices** to **collect and process data at the edge**, and **migrate data into and out of AWS**.
+
+- Helps migrate up to **petabytes** of data (order several devices).
+- **Snowball Edge Storage Optimized:** 104 vCPUs, 416 GB memory, **210 TB** of SSD storage.
+- **Snowball Edge Compute Optimized:** 104 vCPUs, 416 GB memory, **28 TB** of NVMe storage, for edge computing.
+
+## Data migrations with Snowball
+
+<figure>
+
+![Moving data with Snowball: a direct upload goes over the internet and can take days to years for large amounts; with Snowball, the data is copied onto the device on site, ship it to AWS, and AWS imports it into Amazon S3](/diagrams/mig-snowball.light.svg)
+![Moving data with Snowball: a direct upload goes over the internet and can take days to years for large amounts; with Snowball, the data is copied onto the device on site, ship it to AWS, and AWS imports it into Amazon S3](/diagrams/mig-snowball.dark.svg)
+
+<figcaption>Sometimes a truck is faster than the network.</figcaption>
+</figure>
+
+Time to transfer over the network:
+
+- **10 TB:** 12 days at 100 Mbps, 30 hours at 1 Gbps, 3 hours at 10 Gbps.
+- **100 TB:** 124 days at 100 Mbps, 12 days at 1 Gbps, 30 hours at 10 Gbps.
+- **1 PB:** 3 years at 100 Mbps, 124 days at 1 Gbps, 12 days at 10 Gbps.
+
+**Challenges** of network transfers: limited connectivity, limited bandwidth, high network cost, shared bandwidth (the whole line isn't available), connection stability.
+
+**AWS Snowball: offline devices to perform data migrations.** If it takes **more than a week** to transfer over the network, use Snowball devices.
+
+## Edge computing
+
+- **Process data while it's being created at an edge location:** a truck on the road, a ship at sea, a mining station underground…
+- These locations may have **limited internet** and **no access to computing power**.
+- A **Snowball Edge** device is set up to do edge computing:
+  - Snowball Edge Compute Optimized (dedicated to that use case) and Storage Optimized;
+  - run **EC2 instances** or **Lambda functions** at the edge.
+- **Use cases:** preprocess data, machine learning, transcoding media.
+
+## Snowball into Glacier
+
+<figure>
+
+![Snowball into Glacier: Snowball can't import into Glacier directly, so data is imported into Amazon S3 first, and an S3 lifecycle rule moves it to an S3 Glacier storage class](/diagrams/mig-snowball-glacier.light.svg)
+![Snowball into Glacier: Snowball can't import into Glacier directly, so data is imported into Amazon S3 first, and an S3 lifecycle rule moves it to an S3 Glacier storage class](/diagrams/mig-snowball-glacier.dark.svg)
+
+<figcaption>Through S3 first, then a lifecycle rule.</figcaption>
+</figure>
+
+- **Snowball can't import to Glacier directly.**
+- **Amazon S3** must be used **first**, in combination with an **[S3 lifecycle rule](/docs/s3/lifecycle-rules)**.
+
+## Exam tips
+
+- **"Petabytes", "limited bandwidth", "would take weeks over the network"** → Snowball Edge.
+- **"Compute in a remote location with no internet"** → Snowball Edge Compute Optimized (today: Outposts).
+- **"Snowball into Glacier"** → import into S3, then a lifecycle rule to Glacier.
+
+## Common traps
+
+- **"Snowball imports straight into Glacier."** It goes to S3 first.
+- **"Snowball for ongoing, continuous replication."** It's a one-off physical transfer; for ongoing use DataSync, DMS, VPN or Direct Connect.
+
+## AWS documentation
+
+- [What is Snowball Edge?](https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html)
+- [Snowball Edge device specifications](https://docs.aws.amazon.com/snowball/latest/developer-guide/device-differences.html)
+- [AWS Snowball](https://aws.amazon.com/snowball/)

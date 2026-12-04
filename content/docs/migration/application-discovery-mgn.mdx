@@ -1,0 +1,63 @@
+---
+title: Application Discovery Service and MGN
+description: AWS Application Discovery Service for planning migrations with agentless and agent-based discovery, AWS Migration Hub, and AWS Application Migration Service (MGN) for lift-and-shift server migrations.
+---
+
+## AWS Application Discovery Service
+
+**[AWS Application Discovery Service](/docs/glossary#term-aws-application-discovery-service)** helps **plan migration projects** by gathering information about **on-premises data centers**.
+
+- **Server utilization data** and **dependency mapping** are important for migrations.
+- **Agentless discovery** (AWS Agentless Discovery Connector / Collector): VM inventory, configuration and performance history such as CPU, memory and disk usage (from VMware vCenter).
+- **Agent-based discovery** (AWS Application Discovery Agent): system configuration, system performance, running processes, and details of the **network connections** between systems.
+- Resulting data can be viewed within **AWS Migration Hub** (and exported to Athena or QuickSight).
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+**AWS Application Discovery Service** and **AWS Migration Hub** are **no longer open to new customers** (since 7 November 2025). AWS now points new migrations to **AWS Transform**, which discovers, plans and migrates with AI agents. The exam guide still lists Application Discovery Service: the idea to remember is "collect server inventory, utilization and dependencies to plan a migration".
+</Callout>
+
+## AWS Application Migration Service (MGN)
+
+<figure>
+
+![AWS Application Migration Service: a replication agent on each source server, in a data center or another cloud, continuously replicates its disks at block level to a low-cost staging area of EC2 instances and EBS volumes in AWS; at cutover, which takes minutes, MGN launches the target EC2 instances in production](/diagrams/mig-mgn.light.svg)
+![AWS Application Migration Service: a replication agent on each source server, in a data center or another cloud, continuously replicates its disks at block level to a low-cost staging area of EC2 instances and EBS volumes in AWS; at cutover, which takes minutes, MGN launches the target EC2 instances in production](/diagrams/mig-mgn.dark.svg)
+
+<figcaption>Replicate continuously, cut over in minutes.</figcaption>
+</figure>
+
+**[AWS Application Migration Service](/docs/glossary#term-aws-application-migration-service)** (MGN) is the AWS evolution of **CloudEndure Migration**, and replaces **AWS Server Migration Service (SMS)**.
+
+- A **lift-and-shift (rehost)** solution that simplifies migrating applications to AWS.
+- Converts **physical, virtual and cloud-based servers** to run natively on AWS.
+- Supports a wide range of platforms, operating systems and databases.
+- **Minimal downtime, reduced costs.**
+- How it works:
+  1. install the **AWS Replication Agent** on each source server;
+  2. it does **continuous block-level replication** to a **staging area** of low-cost EC2 instances and EBS volumes;
+  3. launch **test instances** to check them;
+  4. at **cutover** (minutes), MGN launches the **target EC2 instances and EBS volumes** in production.
+
+The current AWS documentation calls the service **AWS Transform MGN**; it's the same Application Migration Service.
+
+## Real-world examples
+
+- **A company** moving 300 VMware VMs uses discovery data to group servers into waves by dependency, then rehosts each wave with MGN over a weekend each.
+
+## Exam tips
+
+- **"Plan a migration: inventory, utilization, dependencies of on-premises servers"** → Application Discovery Service (agentless for VMware inventory; agent for processes and network connections).
+- **"Lift and shift servers to EC2 with minimal downtime"** → Application Migration Service (MGN).
+- **"CloudEndure Migration" or "Server Migration Service" in an old question** → MGN.
+- **"Track migration progress in one place"** → Migration Hub (closed to new customers).
+
+## Common traps
+
+- **"MGN migrates databases to RDS."** It rehosts whole servers to EC2; for managed databases use DMS.
+- **"Agentless discovery shows network connections between servers."** That needs the agent.
+
+## AWS documentation
+
+- [What is AWS Application Discovery Service?](https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html)
+- [What is AWS Application Migration Service (Transform MGN)?](https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html)
+- [What is AWS Migration Hub?](https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html)

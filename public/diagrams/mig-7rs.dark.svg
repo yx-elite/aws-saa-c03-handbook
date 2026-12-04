@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="242" viewBox="0 0 700 242" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The 7 Rs of migration: retire (turn it off), retain (keep it on premises), rehost (lift and shift, for example with Application Migration Service), relocate (move VMware workloads as they are), repurchase (move to a SaaS product), replatform (lift, tinker and shift) and refactor (re-architect to be cloud native), from least effort to most change</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="158" height="72" rx="12" fill="#A1A1A6" fill-opacity="0.1" stroke="#A1A1A6" stroke-opacity="0.6" stroke-width="1"/>
+<text x="95" y="46" font-size="13" font-weight="600" fill="#A1A1A6" text-anchor="middle">Retire</text>
+<text x="95" y="66" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">turn it off</text>
+<rect x="186" y="16" width="158" height="72" rx="12" fill="#A1A1A6" fill-opacity="0.1" stroke="#A1A1A6" stroke-opacity="0.6" stroke-width="1"/>
+<text x="265" y="46" font-size="13" font-weight="600" fill="#A1A1A6" text-anchor="middle">Retain</text>
+<text x="265" y="66" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">keep on premises</text>
+<rect x="356" y="16" width="158" height="72" rx="12" fill="#60A5FA" fill-opacity="0.1" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1"/>
+<text x="435" y="46" font-size="13" font-weight="600" fill="#60A5FA" text-anchor="middle">Rehost</text>
+<text x="435" y="66" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">lift and shift (MGN)</text>
+<rect x="526" y="16" width="158" height="72" rx="12" fill="#60A5FA" fill-opacity="0.1" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1"/>
+<text x="605" y="46" font-size="13" font-weight="600" fill="#60A5FA" text-anchor="middle">Relocate</text>
+<text x="605" y="66" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">move VMware as is</text>
+<rect x="101" y="104" width="158" height="72" rx="12" fill="#F472B6" fill-opacity="0.1" stroke="#F472B6" stroke-opacity="0.6" stroke-width="1"/>
+<text x="180" y="134" font-size="13" font-weight="600" fill="#F472B6" text-anchor="middle">Repurchase</text>
+<text x="180" y="154" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">move to SaaS</text>
+<rect x="271" y="104" width="158" height="72" rx="12" fill="#4ADE80" fill-opacity="0.1" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="1"/>
+<text x="350" y="134" font-size="13" font-weight="600" fill="#4ADE80" text-anchor="middle">Replatform</text>
+<text x="350" y="154" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">lift, tinker, shift</text>
+<rect x="441" y="104" width="158" height="72" rx="12" fill="#4ADE80" fill-opacity="0.1" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="1"/>
+<text x="520" y="134" font-size="13" font-weight="600" fill="#4ADE80" text-anchor="middle">Refactor</text>
+<text x="520" y="154" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">re-architect, cloud native</text>
+<path d="M40,204 L660,204" fill="none" stroke="#8E949B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="40" y="226" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="start">less effort</text>
+<text x="660" y="226" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="end">more change, more cloud benefit</text>
+</svg>
