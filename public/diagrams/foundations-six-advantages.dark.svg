@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="280" viewBox="0 0 700 280" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The six advantages of cloud computing: trade fixed for variable expense, economies of scale, stop guessing capacity, speed and agility, no data centers to run, go global in minutes</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="212" height="116" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="32" y="32" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="42" y="42" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>
+<text x="32" y="96" font-size="13" font-weight="600" fill="#EDEDED" text-anchor="start">Fixed to variable expense</text>
+<text x="32" y="114" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="start">pay for what you use</text>
+<rect x="244" y="16" width="212" height="116" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="260" y="32" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="270" y="42" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></svg>
+<text x="260" y="96" font-size="13" font-weight="600" fill="#EDEDED" text-anchor="start">Economies of scale</text>
+<text x="260" y="114" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="start">lower prices per unit</text>
+<rect x="472" y="16" width="212" height="116" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="488" y="32" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="498" y="42" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg>
+<text x="488" y="96" font-size="13" font-weight="600" fill="#EDEDED" text-anchor="start">Stop guessing capacity</text>
+<text x="488" y="114" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="start">scale with demand</text>
+<rect x="16" y="148" width="212" height="116" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="32" y="164" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="42" y="174" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg>
+<text x="32" y="228" font-size="13" font-weight="600" fill="#EDEDED" text-anchor="start">Speed and agility</text>
+<text x="32" y="246" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="start">minutes, not weeks</text>
+<rect x="244" y="148" width="212" height="116" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="260" y="164" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="270" y="174" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg>
+<text x="260" y="228" font-size="13" font-weight="600" fill="#EDEDED" text-anchor="start">No data centers to run</text>
+<text x="260" y="246" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="start">focus on your product</text>
+<rect x="472" y="148" width="212" height="116" rx="14" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<rect x="488" y="164" width="44" height="44" rx="11" fill="#1F1F22" stroke="#3A3A3E"/><svg x="498" y="174" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EDEDED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+<text x="488" y="228" font-size="13" font-weight="600" fill="#EDEDED" text-anchor="start">Go global in minutes</text>
+<text x="488" y="246" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="start">Regions worldwide</text>
+</svg>

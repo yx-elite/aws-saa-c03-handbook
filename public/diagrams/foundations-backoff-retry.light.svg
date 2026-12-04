@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="140" viewBox="0 0 700 140" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Exponential backoff: a throttled API call is retried after about 1, 2 and 4 seconds, each wait doubled with a little random jitter, until it succeeds</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="112" height="70" rx="12" fill="#DC2626" fill-opacity="0.12" stroke="#DC2626" stroke-opacity="0.5" stroke-width="1"/>
+<text x="72" y="46" font-size="13" font-weight="600" fill="#18181B" text-anchor="middle">Call 1</text>
+<text x="72" y="65" font-size="11.5" font-weight="500" fill="#DC2626" text-anchor="middle">throttled</text>
+<rect x="201.33" y="16" width="112" height="70" rx="12" fill="#DC2626" fill-opacity="0.12" stroke="#DC2626" stroke-opacity="0.5" stroke-width="1"/>
+<text x="257.33" y="46" font-size="13" font-weight="600" fill="#18181B" text-anchor="middle">Call 2</text>
+<text x="257.33" y="65" font-size="11.5" font-weight="500" fill="#DC2626" text-anchor="middle">throttled</text>
+<rect x="386.67" y="16" width="112" height="70" rx="12" fill="#DC2626" fill-opacity="0.12" stroke="#DC2626" stroke-opacity="0.5" stroke-width="1"/>
+<text x="442.67" y="46" font-size="13" font-weight="600" fill="#18181B" text-anchor="middle">Call 3</text>
+<text x="442.67" y="65" font-size="11.5" font-weight="500" fill="#DC2626" text-anchor="middle">throttled</text>
+<rect x="572" y="16" width="112" height="70" rx="12" fill="#16A34A" fill-opacity="0.12" stroke="#16A34A" stroke-opacity="0.5" stroke-width="1"/>
+<text x="628" y="46" font-size="13" font-weight="600" fill="#18181B" text-anchor="middle">Call 4</text>
+<text x="628" y="65" font-size="11.5" font-weight="500" fill="#16A34A" text-anchor="middle">succeeds</text>
+<path d="M134,51 L195.33,51" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="164.67" y="41" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="middle">wait ~1 s</text>
+<path d="M319.33,51 L380.67,51" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="350" y="41" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="middle">wait ~2 s</text>
+<path d="M504.67,51 L566,51" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="535.33" y="41" font-size="11" font-weight="500" fill="#5B5B66" text-anchor="middle">wait ~4 s</text>
+<rect x="94.98" y="104" width="210.04" height="18" rx="9" fill="#DC2626" fill-opacity="0.16" stroke="#DC2626" stroke-opacity="0.45" stroke-width="1"/><text x="200" y="116.8" font-size="10.5" font-weight="600" fill="#DC2626" text-anchor="middle">error: RequestLimitExceeded / 429</text>
+<rect x="386.16" y="104" width="227.68" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="500" y="116.8" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">each wait doubles, plus a random bit</text>
+</svg>

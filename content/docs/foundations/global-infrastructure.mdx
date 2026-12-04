@@ -1,0 +1,269 @@
+---
+title: Global infrastructure
+description: Regions, Availability Zones, edge locations, Local Zones and Wavelength Zones, and how to choose where to run.
+---
+
+## What it is
+
+AWS's global infrastructure is the physical side of the cloud: buildings full of servers, spread around the world and joined by AWS's own network. It's organised in layers:
+
+- A [Region](/docs/glossary#term-region) is a geographic area, such as Northern Virginia or Sydney.
+- Each Region has several [Availability Zones](/docs/glossary#term-availability-zone) (AZs).
+- Each AZ is one or more data centers.
+- Outside the Regions, [edge locations](/docs/glossary#term-edge-location), [Local Zones](/docs/glossary#term-local-zone) and [Wavelength Zones](/docs/glossary#term-wavelength-zone) bring some services closer to users.
+
+It exists for two reasons. Spreading copies of an application across separate buildings keeps it running when one building fails. And placing it near users makes it faster for them.
+
+## How it works
+
+<figure>
+
+![AWS global infrastructure: a Region with three Availability Zones, plus Local Zones, Wavelength Zones and edge locations](/diagrams/foundations-global-infrastructure.light.svg)
+![AWS global infrastructure: a Region with three Availability Zones, plus Local Zones, Wavelength Zones and edge locations](/diagrams/foundations-global-infrastructure.dark.svg)
+
+<figcaption>A Region, its Availability Zones, and the locations outside it.</figcaption>
+</figure>
+
+The Region `us-east-1` (Northern Virginia) contains three Availability Zones: `us-east-1a`, `us-east-1b` and `us-east-1c`. Each AZ is one or more data centers with its own power and cooling. The AZs are joined to each other by fast private fibre, and all of them sit within 100 km of each other.
+
+Below the Region are three kinds of location outside it:
+
+- a **Local Zone**: compute in a large city, linked to a parent Region;
+- a **Wavelength Zone**: compute inside a mobile carrier's 5G network;
+- **edge locations**: sites used by CloudFront and Route 53 to serve users nearby.
+
+## Regions
+
+A Region is a separate geographic area that contains a cluster of data centers. Each Region has a code and a name, for example:
+
+- `us-east-1`: US East (N. Virginia)
+- `eu-west-3`: Europe (Paris)
+- `ap-southeast-1`: Asia Pacific (Singapore)
+- `ap-southeast-2`: Asia Pacific (Sydney)
+
+Key facts:
+
+- **Most services are Regional.** An EC2 instance, an RDS database or an SQS queue lives in one Region. Choose the Region in the top-right corner of the console before creating anything, or the resource ends up in the wrong place.
+- **Regions are isolated from each other.** A problem in one Region doesn't spread to another. Data stays in the Region it was put in unless the customer copies it out.
+- **Some Regions are opt-in.** Regions launched after 20 March 2019 (for example Cape Town, Hong Kong, Milan, Jakarta) are turned off for new accounts. An administrator enables them in the account settings before anyone can use them. The 17 older Regions are on by default.
+- **Special partitions:** AWS GovCloud (US) and the China Regions need separate accounts and can't be reached from a normal account.
+
+As of November 2026, AWS lists 39 geographic Regions with 124 Availability Zones, and has announced more (including Saudi Arabia and Chile). The numbers grow every year: check the [global infrastructure page](https://aws.amazon.com/about-aws/global-infrastructure/) for today's count.
+
+### How to choose a Region
+
+<figure>
+
+![Choosing a Region: compliance, then latency, then services, then pricing](/diagrams/foundations-choosing-region.light.svg)
+![Choosing a Region: compliance, then latency, then services, then pricing](/diagrams/foundations-choosing-region.dark.svg)
+
+<figcaption>The four factors, in the order they are checked.</figcaption>
+</figure>
+
+When a company launches a new application, four questions decide the Region, in this order:
+
+1. **Compliance: must the data stay in a country?** Laws and contracts can require data to stay in a country or region, and data never leaves a Region unless the customer moves it. A French hospital's patient data must stay in the EU, so it uses `eu-west-3` (Paris). This is a hard rule: if the data can't leave, the other three factors don't matter.
+2. **Latency: where are most of the users?** The closer the Region, the faster the app feels. An app for Australian users runs in `ap-southeast-2` (Sydney).
+3. **Services: does the Region have what is needed?** New services and features don't reach every Region at once; they often launch in `us-east-1` first. The [Regional product services list](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/) shows what each Region offers.
+4. **Pricing: what does it cost there?** Prices vary by Region and are listed on each service's pricing page. The same instance costs more in São Paulo than in Ohio.
+
+## Availability Zones
+
+An Availability Zone is one or more separate data centers inside a Region, with redundant power, networking and connectivity.
+
+- **Every Region has at least three AZs.** Most have three; a few large Regions have more (`us-east-1` has six).
+- **AZ names** are the Region code plus a letter: `ap-southeast-2a`, `ap-southeast-2b`, `ap-southeast-2c`.
+- **AZs are isolated from each other.** Each has its own power, cooling and physical security, many kilometres from the others, so a fire, flood or power cut in one doesn't take down the rest.
+- **AZs are close enough to work together.** All AZs in a Region are within 100 km (60 miles) of each other and joined by high-bandwidth, low-latency private fibre. It's fast enough to copy data between AZs *synchronously*, meaning every write lands in two AZs before it's confirmed. [RDS Multi-AZ](/docs/databases/rds-read-replicas-multi-az#multi-az) relies on this.
+
+### AZ names and AZ IDs
+
+Each AZ also has an [AZ ID](/docs/glossary#term-az-id), such as `use1-az1`. The AZ ID always points to the same physical location, in every account.
+
+The AZ *name* (`us-east-1a`) might not. In older accounts, AWS mapped names to physical AZs at random per account, to spread customers evenly: one account's `us-east-1a` and another account's `us-east-1a` could be different buildings. Accounts created since November 2025 get the same mapping as everyone else.
+
+This matters when two accounts must use the *same* physical AZ, for example to keep traffic between them inside one AZ. Compare AZ IDs, not names.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The slides say a Region has "usually 3, min 3, max 6" AZs. AWS now states only the minimum: every Region has at least three AZs. The mapping of AZ names for new accounts also changed in November 2025, as described above.
+</Callout>
+
+## Edge locations (Points of Presence)
+
+Edge locations are small sites in many more cities than there are Regions. They don't run customer servers. They run a few global services that work best close to users:
+
+- **Amazon CloudFront** caches copies of the application's files there, so users download them from nearby.
+- **Amazon Route 53** answers DNS queries from there.
+- **AWS Global Accelerator**, **AWS WAF** and **AWS Shield** also work at the edge.
+
+CloudFront calls these sites **Points of Presence (PoPs)**. Between the PoPs and the origin servers sit **Regional edge caches**: larger caches that hold files that aren't popular enough to stay at every PoP.
+
+Today AWS has **750+ PoPs in 100+ cities across 50+ countries, and 15 Regional edge caches**.
+
+<Callout type="info" title="Updated since the slides" icon="RefreshCw" color="blue">
+The slides give 400+ PoPs in 90+ cities across 40+ countries, with 10+ Regional edge caches. The figures above are from the CloudFront features page in November 2026.
+</Callout>
+
+How caching at the edge works is covered in the [CloudFront](/docs/edge/cloudfront) notes, in the [DNS & Content Delivery](/docs/edge) group.
+
+## Local Zones and Wavelength Zones
+
+These bring a small part of a Region closer to users who need very low latency. They're on the exam list but not in the course slides.
+
+**Local Zones** place compute, storage, database and some other services in or near large cities and industry centres, far from the nearest Region. Each Local Zone is linked to a parent Region: a VPC from the parent Region is extended by adding a subnet in the Local Zone. Each Local Zone needs an opt-in before use.
+
+- *Uses:* real-time gaming, live video streaming, AR/VR, virtual desktops for media studios, and data that must stay in a city or state.
+- *Example:* a film studio in Los Angeles runs editing workstations in the Los Angeles Local Zone, so artists get a smooth, single-digit-millisecond connection.
+
+**Wavelength Zones** put AWS compute and storage inside a telecom carrier's 5G network. Traffic from phones on that network reaches the app without leaving the carrier's network. A **carrier gateway** connects the Wavelength subnet to the carrier network.
+
+- *Uses:* apps that must respond to mobile devices in milliseconds: connected cars, live video analytics, cloud gaming on phones.
+
+**AWS Outposts** goes one step further: AWS installs its own hardware in *the customer's* data center. It's covered in [Hybrid and edge compute](/docs/compute/hybrid-edge-compute#aws-outposts).
+
+### Region, Local Zone, Wavelength Zone or edge location?
+
+<figure>
+
+![What runs in a Region, a Local Zone, a Wavelength Zone and an edge location](/diagrams/foundations-edge-options.light.svg)
+![What runs in a Region, a Local Zone, a Wavelength Zone and an edge location](/diagrams/foundations-edge-options.dark.svg)
+
+<figcaption>Four kinds of location, from a Region to the edge.</figcaption>
+</figure>
+
+Moving from left to right gets closer to the user, but fewer services run there:
+
+- **A Region** runs every service. It's where the main workload lives.
+- **A Local Zone** runs selected services such as EC2, EBS and some databases, near a big city. Use it when users in that city need the lowest latency.
+- **A Wavelength Zone** runs EC2, EBS and a few others inside a 5G network. Use it for apps on mobile devices.
+- **An edge location** doesn't run customer servers at all. It runs AWS's own caching (CloudFront) and DNS (Route 53) near users.
+
+## Global vs Regional services
+
+Most AWS services are **Regional**: a Region is picked and the resource lives there. A few are **global**: they are configured once, and they work everywhere. In the console, global services show **Global** in the Region menu instead of a Region name.
+
+**Global services:**
+- IAM (users, roles, policies)
+- Amazon Route 53 (DNS)
+- Amazon CloudFront (content delivery network)
+- AWS WAF, when used with CloudFront
+
+**Regional services** (most of them), for example:
+- Amazon EC2 (IaaS)
+- AWS Elastic Beanstalk (PaaS)
+- AWS Lambda (FaaS)
+- Amazon Rekognition (SaaS)
+
+## Real-world examples
+
+- **A news website** runs its servers in `us-east-1`, spread across three AZs so it survives a data center failure. CloudFront serves its images and pages from edge locations, so readers in Tokyo don't wait for every file to cross the Pacific.
+- **A European bank** must keep customer data in the EU. It runs in `eu-central-1` (Frankfurt) and keeps a disaster-recovery copy in `eu-west-1` (Ireland), both inside the EU.
+- **A mobile game** runs its matchmaking in a Region, but its real-time game servers in Local Zones near big cities, so players get low ping.
+
+## Exam tips
+
+- **"Data must not leave the country", "data residency"** → choose a Region in that country. Compliance beats latency and price.
+- **"Highly available", "survive a data center failure"** → spread across **multiple AZs** in one Region.
+- **"Survive the loss of a whole Region", "disaster recovery in another geography"** → **multiple Regions**.
+- **"Users worldwide", "reduce latency for static content"** → edge locations through **CloudFront**.
+- **"Single-digit millisecond latency for users in a specific city"** → **Local Zones**.
+- **"Ultra-low latency for mobile / 5G devices"** → **Wavelength Zones**.
+- **"Run AWS services in our own data center"** → **AWS Outposts**.
+- **"Same physical AZ across two accounts"** → compare **AZ IDs**, not AZ names.
+
+<Callout type="idea" title="Exam tip" icon="GraduationCap" color="purple">
+"Highly available" on the exam almost always means **at least two AZs**. One AZ is a single point of failure, even if it holds many servers.
+</Callout>
+
+## Common traps
+
+- **"Deploy to multiple Regions" for plain high availability.** Multi-AZ is enough and much cheaper. Multi-Region is for Region-wide failures, DR in another geography, or global latency.
+- **"An AZ is one data center."** An AZ is *one or more* data centers.
+- **Running EC2 instances in edge locations.** Edge locations host CloudFront caches and DNS, not customer servers.
+- **"IAM users are created per Region."** IAM is global. Most other services are Regional.
+- **Assuming every service exists in every Region.** New services and features roll out Region by Region.
+
+## Hands-on lab: explore Regions and AZs
+
+**Goal:** see Regions, opt-in status, AZ names and AZ IDs for your own account.
+
+<Callout type="info" title="Free" icon="BadgeCheck" color="green">
+Nothing in this lab creates a billable resource. AWS CloudShell has no charge.
+</Callout>
+
+**Before you start:** sign in to the console. Select **US East (N. Virginia)** in the Region menu at the top right.
+
+<Steps>
+<Step>
+
+### Look at the Region menu
+
+Open the Region menu. Note the Region codes, and that some Regions are greyed out or marked as not enabled: those are opt-in Regions.
+
+</Step>
+<Step>
+
+### See which Regions are enabled
+
+Open the account menu (your account name, top right) and choose **Account**. Scroll to **AWS Regions**. Each Region shows **Enabled by default**, **Enabled** or **Disabled**. Don't change anything.
+
+</Step>
+<Step>
+
+### Open CloudShell
+
+Choose the CloudShell icon (a terminal symbol) in the console's top bar. A terminal opens at the bottom of the page, already signed in as you.
+
+</Step>
+<Step>
+
+### List the Regions your account can use
+
+```bash
+aws ec2 describe-regions --all-regions \
+  --query "Regions[].[RegionName,OptInStatus]" --output table
+```
+
+`opt-in-not-required` means the Region is on by default. `not-opted-in` means it's an opt-in Region you haven't enabled.
+
+</Step>
+<Step>
+
+### Compare AZ names and AZ IDs
+
+```bash
+aws ec2 describe-availability-zones \
+  --query "AvailabilityZones[].[ZoneName,ZoneId,State]" --output table
+```
+
+You'll see six rows for `us-east-1`, each name paired with an ID such as `use1-az4`. If a friend runs the same command in their account, compare: in older accounts the same name can point to a different ID.
+
+</Step>
+<Step>
+
+### Look at a smaller Region
+
+```bash
+aws ec2 describe-availability-zones --region ap-southeast-2 \
+  --query "AvailabilityZones[].[ZoneName,ZoneId]" --output table
+```
+
+Sydney shows three AZs.
+
+</Step>
+</Steps>
+
+**Expected result:** a table of Regions with their opt-in status, and tables of AZ names next to AZ IDs.
+
+**Clean up:** close CloudShell. Nothing else to remove.
+
+## AWS documentation
+
+- [AWS global infrastructure](https://aws.amazon.com/about-aws/global-infrastructure/)
+- [Regions and Availability Zones](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/)
+- [AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html)
+- [AWS Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html)
+- [AWS services by Region](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/)
+- [What is AWS Local Zones?](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html)
+- [What is AWS Wavelength?](https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html)
+- [Amazon CloudFront key features](https://aws.amazon.com/cloudfront/features/)

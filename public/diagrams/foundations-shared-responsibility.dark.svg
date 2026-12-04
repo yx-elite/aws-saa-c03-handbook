@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="408" viewBox="0 0 700 408" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Shared responsibility by service type: on-premises you manage every layer; on EC2 AWS manages hardware and facilities; on RDS AWS also patches the OS and database; on S3, DynamoDB and Lambda AWS runs everything below your data, code and permissions</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#8E949B" stroke="#8E949B" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<text x="298" y="26" font-size="12" font-weight="600" fill="#A1A1A6" text-anchor="middle">On-premises</text>
+<text x="298" y="60" font-size="10.5" font-weight="400" fill="#A1A1A6" text-anchor="middle">you run it all</text>
+<text x="410" y="26" font-size="12" font-weight="600" fill="#A1A1A6" text-anchor="middle">Amazon EC2</text>
+<text x="410" y="60" font-size="10.5" font-weight="400" fill="#A1A1A6" text-anchor="middle">infrastructure</text>
+<text x="522" y="26" font-size="12" font-weight="600" fill="#A1A1A6" text-anchor="middle">Amazon RDS</text>
+<text x="522" y="60" font-size="10.5" font-weight="400" fill="#A1A1A6" text-anchor="middle">managed service</text>
+<text x="634" y="26" font-size="12" font-weight="600" fill="#A1A1A6" text-anchor="middle">S3, DynamoDB,</text>
+<text x="634" y="41" font-size="12" font-weight="600" fill="#A1A1A6" text-anchor="middle">Lambda</text>
+<text x="634" y="60" font-size="10.5" font-weight="400" fill="#A1A1A6" text-anchor="middle">abstracted</text>
+<text x="16" y="95" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="start">Your data, IAM access, encryption</text>
+<rect x="248" y="74" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="298" y="95.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="360" y="74" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="410" y="95.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="472" y="74" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="522" y="95.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="584" y="74" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="634" y="95.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<text x="16" y="135" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="start">Application code and settings</text>
+<rect x="248" y="114" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="298" y="135.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="360" y="114" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="410" y="135.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="472" y="114" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="522" y="135.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="584" y="114" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="634" y="135.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<text x="16" y="175" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="start">Firewall rules (security groups)</text>
+<rect x="248" y="154" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="298" y="175.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="360" y="154" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="410" y="175.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="472" y="154" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="522" y="175.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="584" y="154" width="100" height="34" rx="9" fill="#18181B" fill-opacity="1" stroke="#2E2E33" stroke-opacity="1" stroke-width="1"/>
+<text x="634" y="174.94" font-size="11" font-weight="500" fill="#A1A1A6" text-anchor="middle">n/a</text>
+<text x="16" y="215" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="start">Operating system patches</text>
+<rect x="248" y="194" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="298" y="215.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="360" y="194" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="410" y="215.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="472" y="194" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="522" y="215.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<rect x="584" y="194" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="634" y="215.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<text x="16" y="255" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="start">Database engine or runtime patches</text>
+<rect x="248" y="234" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="298" y="255.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="360" y="234" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="410" y="255.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="472" y="234" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="522" y="255.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<rect x="584" y="234" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="634" y="255.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<text x="16" y="295" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="start">Servers, storage, network hardware</text>
+<rect x="248" y="274" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="298" y="295.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="360" y="274" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="410" y="295.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<rect x="472" y="274" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="522" y="295.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<rect x="584" y="274" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="634" y="295.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<text x="16" y="335" font-size="11.5" font-weight="500" fill="#EDEDED" text-anchor="start">Buildings, power, cooling</text>
+<rect x="248" y="314" width="100" height="34" rx="9" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.5" stroke-width="1"/>
+<text x="298" y="335.3" font-size="12" font-weight="600" fill="#F5A524" text-anchor="middle">You</text>
+<rect x="360" y="314" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="410" y="335.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<rect x="472" y="314" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="522" y="335.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<rect x="584" y="314" width="100" height="34" rx="9" fill="#2BBFC1" fill-opacity="0.14" stroke="#2BBFC1" stroke-opacity="0.5" stroke-width="1"/>
+<text x="634" y="335.3" font-size="12" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS</text>
+<rect x="289.12" y="369" width="168.88" height="18" rx="9" fill="#F5A524" fill-opacity="0.16" stroke="#F5A524" stroke-opacity="0.45" stroke-width="1"/><text x="373.56" y="381.8" font-size="10.5" font-weight="600" fill="#F5A524" text-anchor="middle">You: security IN the cloud</text>
+<rect x="474" y="369" width="168.88" height="18" rx="9" fill="#2BBFC1" fill-opacity="0.16" stroke="#2BBFC1" stroke-opacity="0.45" stroke-width="1"/><text x="558.44" y="381.8" font-size="10.5" font-weight="600" fill="#2BBFC1" text-anchor="middle">AWS: security OF the cloud</text>
+</svg>

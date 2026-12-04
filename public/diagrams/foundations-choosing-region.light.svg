@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="182" viewBox="0 0 700 182" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Choosing a Region, in order: 1 compliance (must the data stay in a country), 2 latency (where are the users), 3 service availability, 4 pricing</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="16" y="16" width="148" height="150" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<circle cx="38" cy="38" r="12" fill="#DC2626" fill-opacity="0.16" stroke="#DC2626" stroke-opacity="0.45"/><text x="38.48" y="42.3" font-size="12" font-weight="700" fill="#DC2626" text-anchor="middle">1</text>
+<rect x="68" y="36" width="44" height="44" rx="11" fill="#FFFFFF" stroke="#D4D4DA"/><svg x="78" y="46" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+<text x="90" y="104" font-size="13" font-weight="600" fill="#18181B" text-anchor="middle">Compliance</text>
+<text x="90" y="122" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">Must the data stay</text>
+<text x="90" y="137" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">in a country?</text>
+<path d="M168,91 L185.33,91" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="189.33" y="16" width="148" height="150" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<circle cx="211.33" cy="38" r="12" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45"/><text x="211.33" y="42.3" font-size="12" font-weight="700" fill="#2563EB" text-anchor="middle">2</text>
+<rect x="241.33" y="36" width="44" height="44" rx="11" fill="#FFFFFF" stroke="#D4D4DA"/><svg x="251.33" y="46" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
+<text x="263.33" y="104" font-size="13" font-weight="600" fill="#18181B" text-anchor="middle">Latency</text>
+<text x="263.33" y="122" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">Where are most</text>
+<text x="263.33" y="137" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">of the users?</text>
+<path d="M341.33,91 L358.67,91" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="362.67" y="16" width="148" height="150" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<circle cx="384.67" cy="38" r="12" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45"/><text x="384.67" y="42.3" font-size="12" font-weight="700" fill="#2563EB" text-anchor="middle">3</text>
+<rect x="414.67" y="36" width="44" height="44" rx="11" fill="#FFFFFF" stroke="#D4D4DA"/><svg x="424.67" y="46" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>
+<text x="436.67" y="104" font-size="13" font-weight="600" fill="#18181B" text-anchor="middle">Services</text>
+<text x="436.67" y="122" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">Does the Region have</text>
+<text x="436.67" y="137" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">what we need?</text>
+<path d="M514.67,91 L532,91" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="536" y="16" width="148" height="150" rx="14" fill="#F6F6F7" fill-opacity="1" stroke="#E2E2E6" stroke-opacity="1" stroke-width="1"/>
+<circle cx="558" cy="38" r="12" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45"/><text x="558" y="42.3" font-size="12" font-weight="700" fill="#2563EB" text-anchor="middle">4</text>
+<rect x="588" y="36" width="44" height="44" rx="11" fill="#FFFFFF" stroke="#D4D4DA"/><svg x="598" y="46" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /><path d="M12 18V6" /></svg>
+<text x="610" y="104" font-size="13" font-weight="600" fill="#18181B" text-anchor="middle">Pricing</text>
+<text x="610" y="122" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">What does it</text>
+<text x="610" y="137" font-size="11" font-weight="400" fill="#5B5B66" text-anchor="middle">cost there?</text>
+</svg>

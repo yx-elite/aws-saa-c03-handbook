@@ -1,0 +1,5 @@
+{
+  "title": "Cloud Foundations",
+  "icon": "Cloud",
+  "pages": ["global-infrastructure", "shared-responsibility", "console-cli-sdk", "service-quotas"]
+}

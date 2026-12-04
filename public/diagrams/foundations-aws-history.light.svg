@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="124" viewBox="0 0 700 124" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>AWS timeline: launched inside Amazon in 2002, the idea to sell infrastructure in 2003, first public service SQS in 2004, relaunch with SQS, S3 and EC2 in 2006, launch in Europe in 2007</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5,1.5 L8.5,5 L1.5,8.5 Z" fill="#6B7280" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<path d="M16,60 L680,60" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="52.56" y="17" width="42.88" height="18" rx="9" fill="#FFFFFF" fill-opacity="1" stroke="none"/><rect x="52.56" y="17" width="42.88" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="74" y="29.8" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">2002</text>
+<circle cx="74" cy="60" r="5" fill="#2563EB"/>
+<text x="74" y="92" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">Launched inside</text>
+<text x="74" y="109" font-size="11.5" font-weight="400" fill="#5B5B66" text-anchor="middle">Amazon</text>
+<rect x="190.56" y="17" width="42.88" height="18" rx="9" fill="#FFFFFF" fill-opacity="1" stroke="none"/><rect x="190.56" y="17" width="42.88" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="212" y="29.8" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">2003</text>
+<circle cx="212" cy="60" r="5" fill="#2563EB"/>
+<text x="212" y="92" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">Idea: sell the</text>
+<text x="212" y="109" font-size="11.5" font-weight="400" fill="#5B5B66" text-anchor="middle">infrastructure</text>
+<rect x="328.56" y="17" width="42.88" height="18" rx="9" fill="#FFFFFF" fill-opacity="1" stroke="none"/><rect x="328.56" y="17" width="42.88" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="350" y="29.8" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">2004</text>
+<circle cx="350" cy="60" r="5" fill="#2563EB"/>
+<text x="350" y="92" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">First public</text>
+<text x="350" y="109" font-size="11.5" font-weight="400" fill="#5B5B66" text-anchor="middle">service: SQS</text>
+<rect x="466.56" y="17" width="42.88" height="18" rx="9" fill="#FFFFFF" fill-opacity="1" stroke="none"/><rect x="466.56" y="17" width="42.88" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="488" y="29.8" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">2006</text>
+<circle cx="488" cy="60" r="5" fill="#2563EB"/>
+<text x="488" y="92" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">Relaunch with</text>
+<text x="488" y="109" font-size="11.5" font-weight="400" fill="#5B5B66" text-anchor="middle">SQS, S3, EC2</text>
+<rect x="604.56" y="17" width="42.88" height="18" rx="9" fill="#FFFFFF" fill-opacity="1" stroke="none"/><rect x="604.56" y="17" width="42.88" height="18" rx="9" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1"/><text x="626" y="29.8" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle">2007</text>
+<circle cx="626" cy="60" r="5" fill="#2563EB"/>
+<text x="626" y="92" font-size="12" font-weight="600" fill="#18181B" text-anchor="middle">Launch in</text>
+<text x="626" y="109" font-size="11.5" font-weight="400" fill="#5B5B66" text-anchor="middle">Europe</text>
+</svg>
